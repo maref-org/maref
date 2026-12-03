@@ -1,3 +1,15 @@
+"""Fail fast when `maref` resolves outside this repository.
+
+Background: an editable install of another checkout (e.g. openclaw/src) can
+shadow this repo's src/ when PYTHONPATH is missing or relative and does not
+expand. Tests then exercise the wrong code and fail in confusing ways.
+
+Always use an ABSOLUTE PYTHONPATH:
+    PYTHONPATH=/abs/path/to/this/repo/src python -m pytest ...
+"""
+
+from __future__ import annotations
+
 import os
 from pathlib import Path
 
@@ -20,6 +32,27 @@ os.environ["MAREF_GAAS_AUDIT_DIR"] = "/tmp/maref-test-audit"
 
 
 import pytest
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _assert_maref_from_repo_root() -> None:
+    import maref
+
+    maref_init = Path(maref.__file__).resolve()
+    try:
+        maref_init.relative_to(_REPO_ROOT)
+        return
+    except ValueError:
+        pass
+    raise pytest.UsageError(
+        f"maref imported from {maref_init}, which is outside the repository root "
+        f"{_REPO_ROOT}. You are testing another checkout's code. "
+        f"Run with an ABSOLUTE path: PYTHONPATH={_REPO_ROOT}/src python -m pytest ..."
+    )
+
+
+_assert_maref_from_repo_root()
 
 
 @pytest.fixture(autouse=True)
