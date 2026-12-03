@@ -44,8 +44,8 @@
 | DECIDE → EVALUATE | Tier C | 纯内部，不涉及 ACT/HALT |
 | DECIDE → ACT | Tier A | to_state == ACT，进入执行产生外部效果 |
 | DECIDE → STABILIZE | Tier C | 纯内部，不涉及 ACT/HALT |
-| ACT → ANALYZE | Tier A | from_state == ACT，离开执行是对外可见回滚动作 |
-| ACT → DECIDE | Tier A | from_state == ACT，离开执行是对外可见回滚动作 |
+| ACT → ANALYZE | Tier C | 已决定（2026-12-03）：仅重新分析/决策，无外部效果，降 C |
+| ACT → DECIDE | Tier C | 已决定（2026-12-03）：仅重新分析/决策，无外部效果，降 C |
 | ACT → VERIFY | Tier A | from_state == ACT，离开执行是对外可见回滚动作 |
 | VERIFY → OBSERVE | Tier C | 纯内部，不涉及 ACT/HALT |
 | VERIFY → ACT | Tier A | to_state == ACT，进入执行产生外部效果 |
@@ -60,7 +60,7 @@
 
 HALT 无出边，不存在 HALT → * 的转换。
 
-Tier 统计：Tier A = 8（3 条 →ACT + 3 条 ACT→ + 2 条 →HALT），Tier B = 0（空集），Tier C = 20。
+Tier 统计：Tier A = 6（3 条 →ACT + 1 条 ACT→ + 2 条 →HALT），Tier B = 0（空集），Tier C = 22。
 ---
 ## 4. 每个 tier 的期望行为
 审计写入失败（mock OSError / 真实写盘失败）时：
@@ -99,7 +99,7 @@ def audit_tier(from_state: GovernanceState, to_state: GovernanceState) -> str:
 | 项目 | 说明 | 默认值 |
 |---|---|---|
 | `forced` 参数是否新增 | 已决定：新增 `forced: bool = False`，且 `forced=True` 时必须通过 `_check_force_authorization`（与 `force_stabilize`/`force_halt` 同一套授权门禁）。 | 已决定 |
-| ACT 外部效果确认 | 人工需确认：ACT 在生产中是否真的产生外部效果。若 ACT 仅是内部标记，则 →ACT 三类边应降为 C。 | 未定 |
-| ACT→ 回滚动作过严确认 | 人工需确认：`from_state == ACT` 归 A 是否过严（回滚动作是否也需要 fail-closed）。 | 未定 |
+| ACT 外部效果确认 | 已决定（2026-12-03）：ACT 生产中产生对外执行效果，→ACT 三条边留 Tier A。 | 已决定 |
+| ACT→ 回滚动作过严确认 | 已决定（2026-12-03）：ACT→VERIFY 留 Tier A（「操作执行完毕」凭证不可丢）；ACT→ANALYZE/DECIDE 降 Tier C（仅重新分析/决策，无外部效果）。 | 已决定 |
 | Tier B 的 `audit_degraded` 载体 | 是在 `StateTransition.metadata` 中标记，还是在状态机上单独维护计数器/标志 | 未定 |
 | Tier B 告警通道 | 写 stderr、notification 文件，还是调用回调 | 未定 |

@@ -30,6 +30,7 @@ from maref.governance.audit_signer import (
     LocalHmacSigner,
     resolve_audit_signer,
 )
+from maref.governance import GovernanceDeniedError
 from maref.governance.constants import (
     ENTROPY_LEVELS as _ENTROPY_LEVELS_INT,
 )
@@ -203,7 +204,26 @@ def _write_hmac_missing_alert() -> None:
         pass
 
 
-def _write_state_transition(event: StateTransition, actor: str = "state_machine") -> None:
+def audit_tier(from_state: "GovernanceState", to_state: "GovernanceState") -> str:
+    """Return the audit tier ("A" | "B" | "C") for a transition edge.
+
+    2026-12-03 人类决定（Q1/Q2）：
+    - 进入 ACT 的边留 Tier A（审计失败不得开始未记录的执行）
+    - ACT -> VERIFY 留 Tier A（「操作执行完毕」凭证不可丢）
+    - ACT -> ANALYZE / ACT -> DECIDE 降 Tier C（仅重新分析/决策，无外部效果）
+    - 进入 HALT 的边一律 Tier A
+    - 其余 Tier C；Tier B 暂为空集
+    """
+    if to_state is GovernanceState.HALT:
+        return "A"
+    if to_state is GovernanceState.ACT:
+        return "A"
+    if from_state is GovernanceState.ACT:
+        return "A" if to_state is GovernanceState.VERIFY else "C"
+    return "C"
+
+
+def _write_state_transition(event: StateTransition, actor: str = "state_machine") -> bool:
     """Append a state_transition record to the audit log (best-effort).
 
     Writes to both the global log and a per-actor shard for isolation.
@@ -299,7 +319,7 @@ def _write_state_transition(event: StateTransition, actor: str = "state_machine"
             "route through AuditLogger with an Ed25519 keypair."
         ) from None
     except (OSError, IOError):
-        logger.exception("Audit write failed, falling back to stdout")
+        logger.exception("Audit write failed, degraded; falling back to stdout")
         import sys
 
         if record is None:
@@ -310,7 +330,11 @@ def _write_state_transition(event: StateTransition, actor: str = "state_machine"
                 "chain_hash": "",
                 "previous_hash": "",
             }
-        _append_record_locked(sys.stdout, record)
+        try:
+            _append_record_locked(sys.stdout, record)
+        except Exception:  # 兜底本身失败也不能影响主流程
+            logger.exception("stdout audit fallback failed")
+        return False
 
 
 _ENTROPY_LEVELS: dict[GovernanceState, int] = {
@@ -350,6 +374,8 @@ class GovernanceStateMachine:
         self._lock: RLock = RLock()
         self._force_authorizer: Callable[[str, str], bool] | None = None
         self._enforce_force_authorization: bool = False
+        self._audit_degraded: bool = False
+        self._audit_degraded_count: int = 0
 
     # --- Properties ---
 
@@ -408,6 +434,22 @@ class GovernanceStateMachine:
         is committed, so a fail-closed (missing HMAC key) audit write aborts
         the transition without mutating the state machine.
 
+        Args:
+            forced: When True, bypasses ``can_transition`` restrictions and
+                executes the transition even across edges not in
+                ``_VALID_TRANSITIONS``. Requires force authorization via
+                ``_check_force_authorization`` (the same gate used by
+                ``force_stabilize``/``force_halt``); authorization failure
+                raises :class:`PermissionError` and no transition is
+                performed. When False, behavior is byte-for-byte identical
+                to the historical implementation: illegal transitions return
+                False with no exception and no side effect.
+            actor: Audit actor recorded on the written
+                :class:`StateTransition`. Defaults to ``"state_machine"``,
+                matching ``_write_state_transition``'s existing default.
+                Only when the caller passes an explicit actor does the
+                recorded actor differ.
+
         Force semantics (v0.50 W1-S2 / A12):
         - forced=False: historical behavior unchanged; invalid edges return False.
         - forced=True with HALT as current state: always False (HALT is terminal).
@@ -419,6 +461,7 @@ class GovernanceStateMachine:
         """
         with self._lock:
             if forced and self._state == GovernanceState.HALT:
+                # HALT 为终止态，不可通过 forced 复活
                 return False
             if forced:
                 if not self._enforce_force_authorization:
@@ -436,7 +479,29 @@ class GovernanceStateMachine:
                 reason=reason,
             )
 
-            _write_state_transition(event, actor=actor)
+            try:
+                wrote = _write_state_transition(event, actor=actor)
+            except (OSError, IOError):
+                wrote = False
+            if wrote is False:
+                tier = audit_tier(self._state, target)
+                if tier == "A":
+                    raise GovernanceDeniedError(
+                        f"Audit write failed for tier-A transition "
+                        f"{self._state.name}->{target.name}; transition denied"
+                    )
+                if tier == "B":
+                    self._audit_degraded = True
+                    self._audit_degraded_count = getattr(self, "_audit_degraded_count", 0) + 1
+                    logger.warning(
+                        "Audit write failed for tier-B transition %s->%s; state change allowed (degraded)",
+                        self._state.name, target.name,
+                    )
+                else:  # Tier C
+                    logger.warning(
+                        "Audit write failed for tier-C transition %s->%s; state change allowed",
+                        self._state.name, target.name,
+                    )
 
             self._state = target
             self._history.append(event)

@@ -5,6 +5,7 @@
 """
 from unittest.mock import patch
 import pytest
+from maref.governance import GovernanceDeniedError
 from maref.governance.state_machine import (
     GovernanceState,
     GovernanceStateMachine,
@@ -12,13 +13,11 @@ from maref.governance.state_machine import (
 )
 
 # Tier A：to_state == ACT 或 from_state == ACT 或 to_state == HALT
-# 3 条 →ACT + 3 条 ACT→ + 2 条 →HALT = 8 条
+# 3 条 →ACT + 1 条 ACT→（ACT→VERIFY）+ 2 条 →HALT = 6 条
 TIER_A_CASES = [
     (GovernanceState.ANALYZE, GovernanceState.ACT, "A"),      # →ACT
     (GovernanceState.DECIDE, GovernanceState.ACT, "A"),       # →ACT
     (GovernanceState.VERIFY, GovernanceState.ACT, "A"),       # →ACT
-    (GovernanceState.ACT, GovernanceState.ANALYZE, "A"),      # ACT→
-    (GovernanceState.ACT, GovernanceState.DECIDE, "A"),       # ACT→
     (GovernanceState.ACT, GovernanceState.VERIFY, "A"),       # ACT→
     (GovernanceState.VERIFY, GovernanceState.HALT, "A"),      # →HALT
     (GovernanceState.REPORT, GovernanceState.HALT, "A"),      # →HALT
@@ -28,7 +27,7 @@ TIER_A_CASES = [
 # 当前状态机为空集，保留用于扩展。
 TIER_B_CASES = []
 
-# Tier C：其余（纯内部、无外部副作用）= 20 条
+# Tier C：其余（纯内部、无外部副作用）= 22 条
 TIER_C_CASES = [
     (GovernanceState.INIT, GovernanceState.OBSERVE, "C"),
     (GovernanceState.INIT, GovernanceState.EVALUATE, "C"),
@@ -50,6 +49,8 @@ TIER_C_CASES = [
     (GovernanceState.STABILIZE, GovernanceState.VERIFY, "C"),
     (GovernanceState.STABILIZE, GovernanceState.REPORT, "C"),
     (GovernanceState.REPORT, GovernanceState.STABILIZE, "C"),
+    (GovernanceState.ACT, GovernanceState.ANALYZE, "C"),      # ACT→
+    (GovernanceState.ACT, GovernanceState.DECIDE, "C"),       # ACT→
 ]
 
 ALL_CASES = TIER_A_CASES + TIER_B_CASES + TIER_C_CASES
@@ -59,7 +60,6 @@ ALL_CASES = TIER_A_CASES + TIER_B_CASES + TIER_C_CASES
     TIER_A_CASES,
     ids=[f"A_{f.name}_to_{t.name}" for f, t, _ in TIER_A_CASES],
 )
-@pytest.mark.skip(reason="pending P0-1a step-2 implementation")
 def test_tier_a_audit_write_fails_raises_denied_and_state_unchanged(
     from_state: GovernanceState, to_state: GovernanceState, expected_tier: str
 ):
@@ -70,7 +70,7 @@ def test_tier_a_audit_write_fails_raises_denied_and_state_unchanged(
         "maref.governance.state_machine._write_state_transition",
         side_effect=OSError("audit disk full"),
     ):
-        with pytest.raises(Exception):  # 实现后改为 GovernanceDeniedError
+        with pytest.raises(GovernanceDeniedError):
             sm.transition(to_state, reason="tier_a_test")
     assert sm.current_state == from_state, "Tier A 审计写失败时状态不应变更"
 
@@ -79,7 +79,6 @@ def test_tier_a_audit_write_fails_raises_denied_and_state_unchanged(
     TIER_B_CASES,
     ids=[f"B_{f.name}_to_{t.name}" for f, t, _ in TIER_B_CASES],
 )
-@pytest.mark.skip(reason="pending P0-1a step-2 implementation")
 def test_tier_b_audit_write_fails_state_changes_with_degraded(
     from_state: GovernanceState, to_state: GovernanceState, expected_tier: str
 ):
@@ -101,7 +100,6 @@ def test_tier_b_audit_write_fails_state_changes_with_degraded(
     TIER_C_CASES,
     ids=[f"C_{f.name}_to_{t.name}" for f, t, _ in TIER_C_CASES],
 )
-@pytest.mark.skip(reason="pending P0-1a step-2 implementation")
 def test_tier_c_audit_write_fails_state_changes_no_degraded(
     from_state: GovernanceState, to_state: GovernanceState, expected_tier: str
 ):
@@ -121,7 +119,6 @@ def test_tier_c_audit_write_fails_state_changes_no_degraded(
     ALL_CASES,
     ids=[f"{et}_{f.name}_to_{t.name}" for f, t, et in ALL_CASES],
 )
-@pytest.mark.skip(reason="pending P0-1a step-2 implementation")
 def test_all_tiers_normal_path_state_changes(
     from_state: GovernanceState, to_state: GovernanceState, expected_tier: str
 ):
@@ -136,7 +133,6 @@ def test_all_tiers_normal_path_state_changes(
     assert result is True
     assert sm.current_state == to_state
 
-@pytest.mark.skip(reason="pending P0-1a step-2 implementation")
 def test_halt_is_terminal_no_outgoing():
     """HALT 为终止态，can_transition 从 HALT 返回 False。"""
     sm = GovernanceStateMachine()
@@ -144,10 +140,18 @@ def test_halt_is_terminal_no_outgoing():
     assert sm.can_transition(GovernanceState.INIT) is False
     assert sm.can_transition(GovernanceState.HALT) is False
 
-@pytest.mark.skip(reason="pending P0-1a step-2: Tier A semantics (abort on audit write failure) not implemented")
 def test_forced_transition_is_tier_a():
-    """forced 参数待新增，见规格第 7 节。"""
-    pass
+    """forced 跨越到 HALT 属 Tier A：审计失败即拒绝，状态不变。"""
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.ANALYZE  # noqa: SLF001
+    sm.configure_force_authorization(enforce=True, authorizer=lambda a, r: True)
+    with patch(
+        "maref.governance.state_machine._write_state_transition",
+        side_effect=OSError("audit disk full"),
+    ):
+        with pytest.raises(GovernanceDeniedError):
+            sm.transition(GovernanceState.HALT, reason="forced_tier_a", forced=True)
+    assert sm.current_state == GovernanceState.ANALYZE
 
 
 def test_forced_transition_requires_authorization_config():
