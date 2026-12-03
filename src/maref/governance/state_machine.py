@@ -298,7 +298,7 @@ def _write_state_transition(event: StateTransition, actor: str = "state_machine"
             "governance audit chain (fail-closed). Set MAREF_HMAC_SECRET_KEY or "
             "route through AuditLogger with an Ed25519 keypair."
         ) from None
-    except Exception:
+    except (OSError, IOError):
         logger.exception("Audit write failed, falling back to stdout")
         import sys
 
