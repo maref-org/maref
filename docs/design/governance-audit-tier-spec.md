@@ -98,7 +98,7 @@ def audit_tier(from_state: GovernanceState, to_state: GovernanceState) -> str:
 ## 7. 未决项（需人类决定）
 | 项目 | 说明 | 默认值 |
 |---|---|---|
-| `forced` 参数在源码中不存在 | `transition()` 签名为 `transition(self, target, reason="")`，无 `forced` 参数。本规格将其列为待新增能力；若不新增，覆盖规则作废，矩阵中不含 forced 边。 | 未定 |
+| `forced` 参数是否新增 | 已决定：新增 `forced: bool = False`，且 `forced=True` 时必须通过 `_check_force_authorization`（与 `force_stabilize`/`force_halt` 同一套授权门禁）。 | 已决定 |
 | ACT 外部效果确认 | 人工需确认：ACT 在生产中是否真的产生外部效果。若 ACT 仅是内部标记，则 →ACT 三类边应降为 C。 | 未定 |
 | ACT→ 回滚动作过严确认 | 人工需确认：`from_state == ACT` 归 A 是否过严（回滚动作是否也需要 fail-closed）。 | 未定 |
 | Tier B 的 `audit_degraded` 载体 | 是在 `StateTransition.metadata` 中标记，还是在状态机上单独维护计数器/标志 | 未定 |

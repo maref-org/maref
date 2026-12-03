@@ -392,7 +392,13 @@ class GovernanceStateMachine:
             return False
         return target in _VALID_TRANSITIONS[self._state]
 
-    def transition(self, target: GovernanceState, reason: str = "") -> bool:
+    def transition(
+        self,
+        target: GovernanceState,
+        reason: str = "",
+        forced: bool = False,
+        actor: str = "state_machine",
+    ) -> bool:
         """
         Attempt to transition to target state.
 
@@ -401,9 +407,27 @@ class GovernanceStateMachine:
         v0.50 W1-S1 (A9): the audit chain is written before the state change
         is committed, so a fail-closed (missing HMAC key) audit write aborts
         the transition without mutating the state machine.
+
+        Force semantics (v0.50 W1-S2 / A12):
+        - forced=False: historical behavior unchanged; invalid edges return False.
+        - forced=True with HALT as current state: always False (HALT is terminal).
+        - forced=True otherwise: requires configure_force_authorization(enforce=True,
+          authorizer=...); if not configured raises RuntimeError; if denied raises
+          PermissionError; if allowed bypasses can_transition but still writes audit.
+        - actor defaults to "state_machine" to keep audit records unchanged for
+          ordinary transitions.
         """
         with self._lock:
-            if not self.can_transition(target):
+            if forced and self._state == GovernanceState.HALT:
+                return False
+            if forced:
+                if not self._enforce_force_authorization:
+                    raise RuntimeError(
+                        "forced transition requires force authorization to be configured; "
+                        "call configure_force_authorization(enforce=True, authorizer=...) first"
+                    )
+                self._check_force_authorization(actor, reason)
+            elif not self.can_transition(target):
                 return False
 
             event = StateTransition(
@@ -412,7 +436,7 @@ class GovernanceStateMachine:
                 reason=reason,
             )
 
-            _write_state_transition(event)
+            _write_state_transition(event, actor=actor)
 
             self._state = target
             self._history.append(event)

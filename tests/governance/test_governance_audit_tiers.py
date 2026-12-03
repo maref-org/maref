@@ -144,7 +144,79 @@ def test_halt_is_terminal_no_outgoing():
     assert sm.can_transition(GovernanceState.INIT) is False
     assert sm.can_transition(GovernanceState.HALT) is False
 
-@pytest.mark.skip(reason="forced 参数待新增，见规格第 7 节")
+@pytest.mark.skip(reason="pending P0-1a step-2: Tier A semantics (abort on audit write failure) not implemented")
 def test_forced_transition_is_tier_a():
     """forced 参数待新增，见规格第 7 节。"""
     pass
+
+
+def test_forced_transition_requires_authorization_config():
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.ANALYZE
+    with pytest.raises(RuntimeError):
+        sm.transition(GovernanceState.ACT, reason="forced-no-config", forced=True)
+    assert sm.current_state == GovernanceState.ANALYZE
+
+
+def test_forced_transition_cannot_leave_halt():
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.HALT
+    assert sm.transition(GovernanceState.INIT, reason="resurrect", forced=True) is False
+    assert sm.current_state == GovernanceState.HALT
+
+
+def test_forced_transition_crosses_illegal_edge_when_authorized():
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.INIT
+    target = next(
+        s for s in GovernanceState
+        if s is not GovernanceState.HALT and not sm.can_transition(s)
+    )
+    sm.configure_force_authorization(enforce=True, authorizer=lambda a, r: True)
+    assert sm.transition(target, reason="forced", forced=True, actor="ops-1") is True
+    assert sm.current_state == target
+
+
+def test_forced_transition_denied_keeps_state():
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.ANALYZE
+    sm.configure_force_authorization(enforce=True, authorizer=lambda a, r: False)
+    with pytest.raises(PermissionError):
+        sm.transition(GovernanceState.STABILIZE, reason="denied", forced=True, actor="ops-2")
+    assert sm.current_state == GovernanceState.ANALYZE
+
+
+def test_forced_transition_passes_actor_to_authorizer():
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.ANALYZE
+    seen = {}
+
+    def allow(actor, reason):
+        seen["actor"] = actor
+        seen["reason"] = reason
+        return True
+
+    sm.configure_force_authorization(enforce=True, authorizer=allow)
+    target = next(
+        s for s in GovernanceState
+        if s is not GovernanceState.HALT and not sm.can_transition(s)
+    )
+    assert sm.transition(target, reason="r-42", forced=True, actor="审计员甲") is True
+    assert seen["actor"] == "审计员甲"
+    assert seen["reason"] == "r-42"
+
+
+def test_default_transition_audit_actor_is_state_machine(monkeypatch):
+    import maref.governance.state_machine as sm_mod
+
+    captured = {}
+
+    def fake_write(event, actor="state_machine"):
+        captured["actor"] = actor
+        captured["event"] = event
+
+    monkeypatch.setattr(sm_mod, "_write_state_transition", fake_write)
+    sm = GovernanceStateMachine()
+    valid = next(s for s in GovernanceState if sm.can_transition(s))
+    assert sm.transition(valid, reason="normal") is True
+    assert captured["actor"] == "state_machine"
