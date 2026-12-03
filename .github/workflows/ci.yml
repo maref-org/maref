@@ -67,6 +67,8 @@ jobs:
       - name: Prepare report directory
         run: mkdir -p reports
       - name: Run unit tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
         run: |
           # 排除 slow(依赖本机 git tags/历史等环境) / real(需硬件/权限) /
           # integration / chaos / benchmark。
@@ -188,6 +190,8 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev,sidecar,otel,a2a,orchestration,identity]"
       - name: Run cryptography tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
         run: |
           # --no-cov：crypto-test 只验证密码学功能，addopts 的 --cov=src
           # (pytest-cov) 会因仅 8 个测试覆盖率 0.1% < fail_under=50 误失败。
@@ -205,6 +209,8 @@ jobs:
       - name: Install dependencies
         run: pip install -e ".[dev,sidecar,otel,a2a,orchestration,identity]"
       - name: Run chaos tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
         run: |
           # simulate 类 chaos(引擎/guardrails 故障注入)在无真实系统破坏下可跑，
           # 52 测试本地 ~11s。主 test job 排除 chaos marker，此处专门防回归。
