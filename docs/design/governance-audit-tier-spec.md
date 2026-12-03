@@ -101,5 +101,5 @@ def audit_tier(from_state: GovernanceState, to_state: GovernanceState) -> str:
 | `forced` 参数是否新增 | 已决定：新增 `forced: bool = False`，且 `forced=True` 时必须通过 `_check_force_authorization`（与 `force_stabilize`/`force_halt` 同一套授权门禁）。 | 已决定 |
 | ACT 外部效果确认 | 已决定（2026-12-03）：ACT 生产中产生对外执行效果，→ACT 三条边留 Tier A。 | 已决定 |
 | ACT→ 回滚动作过严确认 | 已决定（2026-12-03）：ACT→VERIFY 留 Tier A（「操作执行完毕」凭证不可丢）；ACT→ANALYZE/DECIDE 降 Tier C（仅重新分析/决策，无外部效果）。 | 已决定 |
-| Tier B 的 `audit_degraded` 载体 | 是在 `StateTransition.metadata` 中标记，还是在状态机上单独维护计数器/标志 | 未定 |
+| Tier B 的 `audit_degraded` 载体 | 已决定（2026-12-03）：状态机字段 `_audit_degraded`(bool) + `_audit_degraded_count`(int)，并在 `StateTransition.metadata` 写入 `{"audit_degraded": true, "audit_tier": "B"}` | 已决定 |
 | Tier B 告警通道 | 写 stderr、notification 文件，还是调用回调 | 未定 |

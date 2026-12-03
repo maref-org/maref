@@ -224,3 +224,38 @@ def test_default_transition_audit_actor_is_state_machine(monkeypatch):
     valid = next(s for s in GovernanceState if sm.can_transition(s))
     assert sm.transition(valid, reason="normal") is True
     assert captured["actor"] == "state_machine"
+
+
+def test_tier_b_audit_failure_marks_event_and_machine(monkeypatch):
+    """Tier B 审计失败：状态变更 + 状态机标记/计数 + 事件 metadata 双记。"""
+    import maref.governance.state_machine as sm_mod
+
+    monkeypatch.setattr(sm_mod, "audit_tier", lambda f, t: "B")
+    monkeypatch.setattr(sm_mod, "_write_state_transition", lambda event, actor="state_machine": False)
+
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.INIT  # noqa: SLF001
+    assert sm.transition(GovernanceState.OBSERVE, reason="tier_b_degraded") is True
+
+    assert sm.current_state == GovernanceState.OBSERVE
+    assert sm._audit_degraded is True  # noqa: SLF001
+    assert sm._audit_degraded_count == 1  # noqa: SLF001
+    last = sm._history[-1]  # noqa: SLF001
+    assert last.metadata.get("audit_degraded") is True
+    assert last.metadata.get("audit_tier") == "B"
+
+
+def test_tier_c_audit_failure_does_not_mark_degraded(monkeypatch):
+    """Tier C 审计失败：状态变更，但不得置 degraded 标记或写 metadata。"""
+    import maref.governance.state_machine as sm_mod
+
+    monkeypatch.setattr(sm_mod, "_write_state_transition", lambda event, actor="state_machine": False)
+
+    sm = GovernanceStateMachine()
+    sm._state = GovernanceState.INIT  # noqa: SLF001
+    assert sm.transition(GovernanceState.OBSERVE, reason="tier_c_degraded") is True
+
+    assert sm.current_state == GovernanceState.OBSERVE
+    assert sm._audit_degraded is False  # noqa: SLF001
+    assert sm._audit_degraded_count == 0  # noqa: SLF001
+    assert "audit_degraded" not in sm._history[-1].metadata  # noqa: SLF001

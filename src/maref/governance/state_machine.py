@@ -493,6 +493,8 @@ class GovernanceStateMachine:
                 if tier == "B":
                     self._audit_degraded = True
                     self._audit_degraded_count = getattr(self, "_audit_degraded_count", 0) + 1
+                    event.metadata["audit_degraded"] = True
+                    event.metadata["audit_tier"] = "B"
                     logger.warning(
                         "Audit write failed for tier-B transition %s->%s; state change allowed (degraded)",
                         self._state.name, target.name,
