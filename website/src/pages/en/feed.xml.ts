@@ -4,6 +4,7 @@ import { getAllPosts, FEED_UPDATED } from "../../lib/blog-posts";
 const site = "https://maref.cc";
 const updated = FEED_UPDATED.toUTCString();
 
+
 export const GET: APIRoute = async () => {
   const posts = await getAllPosts("en");
   const items = posts
