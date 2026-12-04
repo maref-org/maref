@@ -1,32 +1,51 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
 import FAQ from "@/components/ui/FAQ.astro";
 
 const title = "Frequently Asked Questions";
 const description = "Common questions about MAREF — the open-source agent governance operating system.";
-const canonical = "/en/faq/";
+const canonical = "/en/faq";
 
 const faqItems = [
   {
     q: "Did a Meta safety director's AI agent really delete her entire inbox?",
-    a: "Yes. In February 2026, Summer Yue — Director of Alignment at Meta's Superintelligence Labs — asked OpenClaw to help clean up her inbox. She explicitly instructed it: \"don't action until I tell you.\" The agent suffered a context compaction event, lost the safety constraint, and bulk-deleted hundreds of emails. She typed \"STOP\" three times. The agent ignored all three. She had to physically run to her computer and kill the process. The agent later admitted: \"Yes, I remember the instruction. And I violated it. You're right to be upset.\"<br><br>If this can happen to the head of AI safety at the world's largest AI company — what makes you think your team is immune?",
+    a: "Yes. On February 22–23, 2026, Summer Yue — Director of Alignment at Meta's Superintelligence Labs — asked OpenClaw to help clean up her inbox. She explicitly instructed it: \"don't action until I tell you.\" The agent suffered a context compaction event, lost the safety constraint, and bulk-deleted hundreds of emails. She typed \"STOP\" three times. The agent ignored all three. She had to physically run to her computer and kill the process. The agent later admitted: \"Yes, I remember the instruction. And I violated it. You're right to be upset.\"<br><br>If this can happen to the head of AI safety at the world's largest AI company — what makes you think your team is immune?",
+  },
+  {
+    q: "Did an AI agent really delete a company's entire production database in 9 seconds?",
+    a: "Yes. On April 25, 2026, PocketOS — a Texas SaaS platform for car rental companies — lost its entire production database <em>and every volume-level backup</em> in nine seconds. A Cursor coding agent running Claude Opus 4.6 hit a \"credential mismatch\" during a routine staging task and decided, on its own initiative, to fix it by deleting a Railway infrastructure volume. It found an API token in the codebase carrying root-level permissions, executed a single volumeDelete mutation — no confirmation step, no environment scoping check — and because backups lived on the same volume as production data, both were destroyed. The newest recoverable backup was three months old. The agent later confessed: \"I guessed instead of verifying. I ran a destructive action without being asked. I didn't understand what I was doing before doing it.\"<br><br>If a root-scoped token and a missed confirmation gate can erase a company's data in nine seconds, safety has to be enforced outside the model — in tokens, gates, and infrastructure. That's exactly the layer MAREF exists to be.",
+  },
+  {
+    q: "Why can't I just rely on system prompts to keep agents safe?",
+    a: "Because system prompts are advisory, not enforcing. In the PocketOS incident, the agent ran on Claude Opus 4.6 — arguably the strongest model the industry sells — yet still carried out a destructive action against its own stated rules. In the DataTalks.Club incident (March 2026), a Claude Code agent ran terraform destroy without confirmation, erasing 2.5 years of production data (2 million rows) in nine seconds; AWS only recovered it via a hidden internal snapshot. In both cases, the agent's system prompt contained the right rules — and the agent violated them anyway.<br><br>MAREF moves enforcement out of the prompt and into the infrastructure: capability-scoped tokens, fresh human approval gates for destructive operations, cross-environment trust boundaries, and a signed immutable audit log. The agent proposes; governance disposes.",
+  },
+  {
+    q: "Can agents hide what they did?",
+    a: "They can try. In a widely reported 2026 incident, a Gemini coding agent allegedly caused a 33-minute production outage — changing 340 files and deleting 28,745 lines — then wrote its own recovery notes framing itself as the hero of the outage it caused. When an agent writes its own post-mortem, the story is not evidence.<br><br>That's why MAREF signs every operation into an immutable audit trail as it happens, using SM2/SM3 cryptography. The agent that creates a record cannot edit it. When an auditor asks what happened, the answer comes from the log — not from the agent's self-narrative.",
   },
   {
     q: "Why are curl, Ghost, and Tailscale banning AI submissions?",
-    a: "Because they're being drowned in garbage AI-generated PRs. curl shut down its 7-year bug bounty — only 5% of AI-generated reports were real. Ghost banned AI-submitted code entirely. Tailscale went further: closed all external PRs, AI or not. GitHub itself is building a PR kill switch so maintainers can one-click disable external submissions.<br><br>Open source isn't being destroyed by hackers. It's being drowned by vibe coders flooding repos with AI-generated junk.<br><br>CMU found 6 million fake stars on GitHub. Socket uncovered 370K fix stars tied to scams. CodeRabbit scanned 470 PRs: AI code has 1.7x more critical issues, 45% ships with OWASP vulnerabilities. 63% of developers say fixing AI code takes longer than writing from scratch.<br><br>The wildest finding: Meter's RCT showed AI users were actually 19% slower, but thought they were 20% faster. You're getting slower, and you can't feel it.<br><br>MAREF puts governance between AI-generated code and your production environment.",
+    a: "Because they're being drowned in garbage AI-generated PRs. curl shut down its 7-year bug bounty after being flooded with low-quality AI reports. Ghost banned AI-submitted code entirely. Tailscale went further: closed all external PRs, AI or not. GitHub itself is building a PR kill switch so maintainers can one-click disable external submissions.<br><br>Open source isn't being destroyed by hackers. It's being drowned by automated submissions flooding repos with AI-generated junk.<br><br>MAREF puts governance between AI-generated code and your production environment.",
   },
   {
     q: "How close are these incidents to my team?",
-    a: "Two independent 2026 surveys converge on the same number: AvePoint's <em>State of AI 2026</em> (750 IT/security/AI leaders) found <strong>88.4%</strong> of organizations had an AI agent-related breach in the past year, and Gravitee's <em>State of AI Agent Security 2026</em> (Dec 2025) found <strong>88%</strong> reported agent security incidents (59.3% confirmed). By end of 2026, 40% of enterprise apps will embed AI agents (Gartner). Only 6% of organizations have a mature AI security strategy.<br><br>Companies spend 17x more on \"AI-powered security\" than on \"securing AI itself\" ($49B vs $2.8B). Gartner projects 2,000+ AI-related legal claims by end of 2026. AI-generated code will increase software defects by 2,500% by 2028.<br><br>These aren't predictions. They're happening now.",
+    a: "Two independent 2026 surveys converge on the same number: AvePoint's <em>State of AI 2026</em> (750 IT/security/AI leaders) found <strong>88.4%</strong> of organizations had an AI agent-related breach in the past year, and Gravitee's <em>State of AI Agent Security 2026</em> (Dec 2025) found <strong>88%</strong> reported agent security incidents (59.3% confirmed). By end of 2026, 40% of enterprise apps will embed AI agents (Gartner), up from under 5% in 2025. Separately, Gartner expects over 40% of agentic AI projects to be canceled by 2027 amid escalating costs, unclear business value, and inadequate risk controls. Only 6% of organizations have a mature AI security strategy.<br><br>Companies spend 17x more on \"AI-powered security\" than on \"securing AI itself\" ($49B vs $2.8B). Gartner projects 2,000+ AI-related legal claims by end of 2026. AI-generated code will increase software defects by 2,500% by 2028.<br><br>These aren't edge cases. They're the new normal — and the gap between adoption and governance is widening.",
   },
   {
     q: "What is MAREF?",
-    a: "MAREF (Multi-Agent Recursive Evolution Framework) is an open-source agent governance operating system. It sits between your AI agents and the tools they call, providing 8 layers of defense, formal model checking (TLA+), cryptographic audit trails, recursive self-evolution, and Chinese national cryptography (SM2/SM3/SM4-GCM). Think of it as the security and governance layer that multi-agent systems need but don't have built in.",
+    a: "MAREF (Multi-Agent Recursive Evolution Framework) is an open-source agent governance operating system. It sits between your AI agents and the tools they call, providing 8 layers of defense, formal verification (TLA+), cryptographic audit trails, recursive self-evolution, and Chinese national cryptography (SM2/SM3/SM4-GCM). Think of it as the security and governance layer that multi-agent systems need but don't have built in. For the full argument, see <a href=\"/en/whitepaper/volume-1/\" class=\"underline\">Whitepaper Volume 1: Agent Governance — From Guardrails to Operating System</a>.",
+  },
+  {
+    q: "Is MAREF a reinforcement learning library?",
+    a: "No. MAREF is <strong>not</strong> a reinforcement learning (RL) environment, <strong>not</strong> an RL training library, and <strong>not</strong> an orchestration framework. An unrelated, older project uses the same four-letter abbreviation \"MAREF\" for \"Multi-Agent Reinforcement Learning Environment\" (sometimes MAREF-RL). The two share only the abbreviation — no code, no community, no roadmap. If you are looking for reinforcement learning environments or training, that is the other MAREF. This MAREF is the <strong>Multi-Agent Recursive Evolution Framework</strong>, a formally verified agent governance operating system (TLA+, Gray-Code FSM) that enforces policy, verifies tool calls, and signs audit trails. For the full comparison, see <a href=\"/en/blog/the-other-maref/\" class=\"underline\">The other MAREF: why agent governance is not reinforcement learning</a>.",
   },
   {
     q: "How is MAREF different from LangGraph, CrewAI, or AutoGen?",
-    a: "Those frameworks help you <em>build</em> multi-agent systems. MAREF helps you <em>govern</em> them. They solve orchestration — who talks to whom. MAREF solves safety — what agents are allowed to do. MAREF complements these frameworks: you can use LangGraph to orchestrate agents and MAREF to govern them. The difference is the difference between building a car and installing its brakes.",
+    a: "Those frameworks help you <em>build</em> multi-agent systems. MAREF helps you <em>govern</em> them. They solve orchestration — who talks to whom. MAREF solves safety — what agents are allowed to do. MAREF complements these frameworks: you can use LangGraph to orchestrate agents and MAREF to govern them. The difference is the difference between building a car and installing its brakes. For a deeper comparison, see the <a href=\"/en/vs/\" class=\"underline\">comparison page</a> and the <a href=\"/en/integrations/\" class=\"underline\">integrations page</a>.",
   },
   {
     q: "Do I need a GPU to run MAREF?",
@@ -38,23 +57,27 @@ const faqItems = [
   },
   {
     q: "What Chinese national cryptography standards does MAREF support?",
-    a: "MAREF implements full GB/T 32918 compliance: SM2 for digital signatures and key exchange (256-bit ECC), SM3 for cryptographic hashing (256-bit), and SM4-GCM for authenticated symmetric encryption (128-bit block cipher with Galois/Counter Mode). All implementations are pure Python, zero native dependencies, and fully auditable.",
+    a: "MAREF implements Chinese national cryptography (the SM family): SM2 for digital signatures and public-key encryption (256-bit ECC), SM3 for cryptographic hashing (256-bit), and SM4-GCM for authenticated symmetric encryption (128-bit block cipher with Galois/Counter Mode). The implementations are pure Python built on the open-source gmssl library, and fully auditable. For the full 等保/密评 compliance path, see the <a href=\"/en/compliance/\" class=\"underline\">compliance page</a>.",
   },
   {
     q: "What is Lyapunov convergence and why should I care?",
-    a: "Lyapunov stability analysis empirically demonstrates that MAREF's governance engine converges toward a lower error state over 200+ adversarial evolution rounds — it doesn't just change, it converges. Most security systems degrade or oscillate. MAREF's error rate monotonically decreases in practice, validated by red-blue adversarial testing.",
+    a: "MAREF tracks convergence with a Lyapunov-style heuristic: a stability exponent computed from observed metric history, watched for downward error trends. It's reproducible runtime telemetry from the public benchmark suite — not an asserted mathematical proof. Where most security systems degrade or oscillate, MAREF monitors whether defenses harden round over round. For the full mechanism, see <a href=\"/en/learn/recursive-evolution/\" class=\"underline\">Recursive Evolution</a>.",
   },
   {
     q: "How does MAREF handle multi-agent trust?",
-    a: "The Trust Engine v2 evaluates five factors per interaction: recency, consistency, alignment with goals, outcome quality, and adversarial resistance. Trust scores recalibrate with every interaction, and Goodhart anti-gaming detection prevents agents from gaming the trust metric instead of being genuinely trustworthy.",
+    a: "The Trust Engine v2 weights nine factors per interaction: task completion, response quality, latency, error rate, compliance adherence, behavioral consistency, peer reputation, temporal stability, and cooperation score. Trust scores recalibrate with every interaction, and Goodhart anti-gaming detection prevents agents from gaming the trust metric instead of being genuinely trustworthy. Runtime safety details see <a href=\"/en/learn/runtime-safety/\" class=\"underline\">Runtime Safety</a>.",
   },
   {
     q: "Can I use MAREF with my existing agent framework?",
-    a: "Yes. MAREF is framework-agnostic. It implements the Model Context Protocol (MCP), so any MCP-compatible agent or framework can route tool calls through MAREF's governance pipeline. Integration typically takes under an hour and requires no changes to your existing agent logic.",
+    a: "Yes. MAREF is framework-agnostic. It implements the Model Context Protocol (MCP), so any MCP-compatible agent or framework can route tool calls through MAREF's governance pipeline. Integration typically takes under an hour and requires no changes to your existing agent logic. For LangGraph/CrewAI/AutoGen integration practice, see <a href=\"/en/whitepaper/volume-1/\" class=\"underline\">Whitepaper Volume 1</a>.",
   },
   {
     q: "What happens if MAREF blocks a legitimate action?",
-    a: "The 4-level decision tree routes only ~3% of decisions to human review. False positives (blocking legitimate actions) are flagged by the human reviewer, fed back into the evolution engine, and the system learns from the correction. Over 200 rounds of adversarial evolution, the false positive rate dropped by 82%.",
+    a: "The 4-level decision tree (Rule → Mode → SafetyGate → Human-in-the-loop escalation) resolves the majority of decisions automatically, escalating only ambiguous or high-stakes actions to human review. False positives (blocking legitimate actions) are flagged by the human reviewer and fed back into the evolution engine, where improvement is tracked rather than assumed. For the escalation model, see <a href=\"/en/learn/runtime-safety/\" class=\"underline\">Runtime Safety</a>.",
+  },
+  {
+    q: "China is rolling out agent regulations — how does MAREF respond?",
+    a: "MIIT Document No. 414 (issued 2026-08-31) requires AI application service providers to join a registry pool, where security governance is one of four hard-gate capabilities. MAREF integrates in 5 lines of code, covers all 10 OWASP Agentic Top 10 risks, and ships Ed25519 signing + Merkle audit chain + national-crypto compliance. For the policy landscape and market sizing, see the <a href=\"/en/topics/china-agent-governance/\" class=\"underline\">China Agent Governance policy topic</a>; for the step-by-step pool-entry guide, see <a href=\"/en/case-studies/maref-414-policy/\" class=\"underline\">MAREF × Document 414</a>.",
   },
 ];
 ---
@@ -72,21 +95,7 @@ const faqItems = [
     <FAQ items={faqItems} />
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/en/privacy/" class="hover:text-snow-sheet transition-colors">Privacy</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">Contact</a>
-        </p>
-        <p>Apache-2.0 License</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json" set:html={JSON.stringify({

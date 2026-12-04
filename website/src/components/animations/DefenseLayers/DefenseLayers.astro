@@ -1,11 +1,14 @@
 ---
 import DefenseLayers from "./DefenseLayers";
+import { GOLD, GOLD_BRIGHT, GOLD_DIM, HALT_RED, INK_DIM } from "../shared/gold";
 
 export interface Props {
   locale?: string;
+  /** 受控模式：由首页场景链总线注入进度（方案 A） */
+  controlled?: boolean;
 }
 
-const { locale = "en" } = Astro.props;
+const { locale = "en", controlled = false } = Astro.props;
 
 const content = locale === "zh" ? {
   badge: "纵深防御",
@@ -14,14 +17,14 @@ const content = locale === "zh" ? {
   attackLabel: "恶意攻击",
   blockedLabel: "攻击已被拦截",
   layers: [
-    { name: "输入净化", color: "var(--color-brand-accent-cyan)" },
-    { name: "工具调用审计", color: "var(--color-brand-accent-cyan)" },
-    { name: "权限检查", color: "var(--color-brand-accent-blue)" },
-    { name: "沙箱隔离", color: "var(--color-brand-accent-blue)" },
-    { name: "安全门控", color: "var(--color-brand-accent-green)", interceptable: true },
-    { name: "策略决策树", color: "var(--color-brand-accent-green)" },
-    { name: "威胁检测", color: "var(--color-brand-accent-purple)" },
-    { name: "遥测审计", color: "var(--color-brand-text-muted)" },
+    { name: "输入净化", color: GOLD_DIM },
+    { name: "工具调用审计", color: GOLD_DIM },
+    { name: "权限检查", color: GOLD },
+    { name: "沙箱隔离", color: GOLD },
+    { name: "安全门控", color: HALT_RED, interceptable: true },
+    { name: "策略决策树", color: GOLD },
+    { name: "威胁检测", color: GOLD_BRIGHT },
+    { name: "遥测审计", color: INK_DIM },
   ],
 } : {
   badge: "Defense-in-Depth",
@@ -30,16 +33,16 @@ const content = locale === "zh" ? {
   attackLabel: "MALICIOUS ATTACK",
   blockedLabel: "ATTACK BLOCKED",
   layers: [
-    { name: "Input Sanitization", color: "var(--color-brand-accent-cyan)" },
-    { name: "Tool Call Audit", color: "var(--color-brand-accent-cyan)" },
-    { name: "Permission Check", color: "var(--color-brand-accent-blue)" },
-    { name: "Sandbox Isolation", color: "var(--color-brand-accent-blue)" },
-    { name: "Safety Gate", color: "var(--color-brand-accent-green)", interceptable: true },
-    { name: "Policy Decision Tree", color: "var(--color-brand-accent-green)" },
-    { name: "Threat Detection", color: "var(--color-brand-accent-purple)" },
-    { name: "Telemetry & Audit", color: "var(--color-brand-text-muted)" },
+    { name: "Input Sanitization", color: GOLD_DIM },
+    { name: "Tool Call Audit", color: GOLD_DIM },
+    { name: "Permission Check", color: GOLD },
+    { name: "Sandbox Isolation", color: GOLD },
+    { name: "Safety Gate", color: HALT_RED, interceptable: true },
+    { name: "Policy Decision Tree", color: GOLD },
+    { name: "Threat Detection", color: GOLD_BRIGHT },
+    { name: "Telemetry & Audit", color: INK_DIM },
   ],
 };
 ---
 
-<DefenseLayers client:visible content={content} />
+<DefenseLayers client:visible content={content} controlled={controlled} />

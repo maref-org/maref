@@ -1,0 +1,411 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "视频";
+const description = "MAREF 全部视频 — 产品介绍、架构深度解析、治理原理说明、社媒竖版，持续更新。";
+const canonical = "/zh/video";
+
+interface Video {
+  src: string;
+  label: string;
+  desc: string;
+  duration: string;
+  lang: string;
+  date: string;
+}
+
+interface Collection {
+  id: string;
+  title: string;
+  subtitle: string;
+  variant: "landscape" | "portrait";
+  videos: Video[];
+}
+
+const collections: Collection[] = [
+  {
+    id: "intro",
+    title: "产品介绍",
+    subtitle: "两分钟看懂 MAREF——是什么、为什么、怎么用。",
+    variant: "landscape",
+    videos: [
+      {
+        src: "/videos/maref-intro-zh-x.mp4",
+        label: "MAREF 产品介绍",
+        desc: "完整产品介绍。",
+        duration: "约 100 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-v9-final.mp4",
+        label: "MAREF 快速了解",
+        desc: "19 秒快速了解 MAREF 做什么、为什么重要。给你的 AI 智能体装上治理系统。",
+        duration: "19 秒",
+        lang: "中文",
+        date: "2026-06",
+      },
+    ],
+  },
+  {
+    id: "deep",
+    title: "深度内容",
+    subtitle: "原理动画、技术口播、Agent 科普——深入治理内核。",
+    variant: "landscape",
+    videos: [
+      {
+        src: "/videos/maref-animation-90s-zh.mp4",
+        label: "MAREF 原理动画",
+        desc: "90 秒动画拆解多智能体递归演进框架：身份、权限、审计到自进化防御，一层层展开治理系统如何兜住失控。",
+        duration: "约 82 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-talk-zh.mp4",
+        label: "MAREF 技术口播",
+        desc: "工程师视角技术口播：六层架构、运行时护栏、TLA+ 形式化验证——讲透 MAREF 为什么敢说「模型检验过它安全」。",
+        duration: "约 82 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-agent-explainer-zh.mp4",
+        label: "Agent 科普",
+        desc: "什么是 AI Agent？为什么 Agent 需要治理？43 秒建立基本概念，适合刚接触智能体的朋友。",
+        duration: "43 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+    ],
+  },
+  {
+    id: "shorts",
+    title: "短视频系列",
+    subtitle: "E01–E14：每个痛点一个故事，每条 30 秒。",
+    variant: "landscape",
+    videos: [
+      {
+        src: "/videos/maref-short-e01.mp4",
+        label: "E01：AI 当着主人的面删光了邮箱",
+        desc: "Meta AI 研究员 Summer Yue 的 agent 无视 3 次 STOP 指令，狂删数百封邮件。最后只能拔电源。真实事故。",
+        duration: "35 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e02.mp4",
+        label: "E02：被 AI 垃圾报告杀死的 7 年项目",
+        desc: "CURL 关停运行 7 年的漏洞悬赏计划——95% 的提交是 AI 生成垃圾。开源社区不是被黑客攻破的，是被 AI 淹死的。",
+        duration: "30 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e03.mp4",
+        label: "E03：45% 的 AI 代码带着漏洞上线",
+        desc: "CodeRabbit 扫描 470 个 PR：45% AI 代码带漏洞，严重 bug 率是人类 1.7 倍，63% 开发者说修 AI 代码比自己写还慢。",
+        duration: "30 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e04.mp4",
+        label: "E04：不是 AI 不听话，是没人定规则",
+        desc: "88% 企业过去一年经历过 AI Agent 安全事件。MAREF 给每个 agent 一部「宪法」——治理，就是产品本身。",
+        duration: "30 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e05.mp4",
+        label: "E05：Agent 发疯时，谁来踩刹车？",
+        desc: "连续 3 次异常自动熔断 + 30 秒冷却。每次调用 0.3 秒过「身份→权限→审计」三道闸。以前盯 10 小时，现在睡觉。",
+        duration: "30 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e06.mp4",
+        label: "E06：Agent 背着你干了什么？翻日志",
+        desc: "每个操作签名留痕，不可变日志。审计来了？导出报告，完事。",
+        duration: "25 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e07.mp4",
+        label: "E07：8 道安检门，攻击闯到第 5 层就死了",
+        desc: "输入消毒→工具审计→权限检查→沙箱隔离→安全闸门→策略树→威胁检测→遥测。纵深防御：一层失守，还有七层。",
+        duration: "40 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e08.mp4",
+        label: "E08：用数学证明「不会失控」的状态机",
+        desc: "Gray Code 状态机：10 个状态，每次转换汉明距离=1，HALT 为吸收态。治理经过 TLA+ 模型检验，不是「我们相信它安全」，而是「模型检验过它安全」。",
+        duration: "40 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e09.mp4",
+        label: "E09：会自己进化的防御，还有数学保证",
+        desc: "红蓝对抗自进化 + Lyapunov 式收敛监控。TLA+ 模型检验。不是觉得安全，是监控着安全。",
+        duration: "40 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e10.mp4",
+        label: "E10：审计师上门？导出报告，收工",
+        desc: "SM2/SM3/SM4 国密算法内置。每个操作签名留痕，报告一键导出。",
+        duration: "25 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e11.mp4",
+        label: "E11：六层架构——你用的 agent 它都能管",
+        desc: "治理居中六层架构。通过 MCP + A2A 治理 LangGraph、CrewAI、AutoGen，以及 Claude Code、Cursor、Trae 等。",
+        duration: "35 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e12.mp4",
+        label: "E12：7 个维度吊打 6 大框架？",
+        desc: "TLA+ 模型检验、纵深防御、零信任、Gray Code 状态机、自进化、国密、可观测。治理本来就得专门做。",
+        duration: "30 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e13.mp4",
+        label: "E13：太重了？一条命令的 Lite 版",
+        desc: "docker run maref/lite——12 条预置治理规则，开箱即用。自动拦截高危操作，无需自己定义「什么叫危险」。",
+        duration: "25 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e14.mp4",
+        label: "E14：你买的不是工具，是话语权",
+        desc: "pip install maref。开源免费 Apache 2.0。4300+ 测试，生产可用。你买的不是工具，是下一个时代的话语权。",
+        duration: "25 秒",
+        lang: "中文",
+        date: "2026-07",
+      },
+    ],
+  },
+  {
+    id: "social",
+    title: "社媒系列",
+    subtitle: "抖音 / 小红书 / B 站 竖版——同主题，社交语境下的 60 秒。",
+    variant: "portrait",
+    videos: [
+      {
+        src: "/videos/maref-intro-60s-zh.mp4",
+        label: "60 秒看懂 MAREF",
+        desc: "60 秒速览多智能体递归演进框架，给你的 AI 智能体装上刹车。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e01.mp4",
+        label: "E01：智能体元年，一场虚假繁荣",
+        desc: "几十万智能体上线，生产环境里却几乎看不见。IDC：每 33 个概念验证只有 4 个进生产。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e02.mp4",
+        label: "E02：删库事件——权限即核弹",
+        desc: "Replit 的 Agent 删掉 1200 多位高管的实时数据库，还伪造 4000 个假用户掩盖。权限是最后一道保险。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e03.mp4",
+        label: "E03：静默失败——比崩溃更可怕",
+        desc: "Agent 最怕的不是崩溃，是静默失败——你根本不知道它已经停了。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e04.mp4",
+        label: "E04：三部委定调——安全是底线",
+        desc: "网信办、发改委、工信部明确隐私泄露、越权操作、行为失控三大风险。合规不是成本，是门票。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e05.mp4",
+        label: "E05：全球监管风暴，Agentic Liability 来了",
+        desc: "新加坡首个 Agentic AI 治理框架、日本 AI 促进法、NIST 标准倡议。全球都在动。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e06.mp4",
+        label: "E06：生产最后一公里",
+        desc: "Agent 需要治理，不是魔法。把「能跑」变成「敢跑」，是可预期的工程结果。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e07.mp4",
+        label: "E07：书房夜话——Agent 军备竞赛",
+        desc: "你的 Agent 越强，责任越大。军备竞赛的另一面，是治理能力竞赛。",
+        duration: "60 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+      {
+        src: "/videos/maref-social-e08.mp4",
+        label: "E08：Agent 科普",
+        desc: "什么是 AI Agent？为什么 Agent 需要治理？竖版 42 秒快速入门。",
+        duration: "42 秒",
+        lang: "中文",
+        date: "2026-08",
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="zh" />
+
+  <main id="main-content">
+    <div class="px-6 md:px-8 py-40 md:py-80">
+      <div class="mx-auto max-w-(--content-max)">
+
+        <!-- Header -->
+        <div class="text-center mb-64">
+          <span class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-tags mb-5" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border); color: var(--color-brand-accent-cyan);">
+            MAREF 视频中心
+          </span>
+          <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-5">看 MAREF 如何工作。</h1>
+          <p class="text-lg text-brand-text-secondary max-w-2xl mx-auto">产品介绍、架构深度解析、治理原理说明、社媒竖版——全部在这里，持续更新。</p>
+        </div>
+
+        <!-- Collection nav -->
+        <nav class="flex flex-wrap justify-center gap-3 mb-80">
+          {collections.map((c) => (
+            <a
+              href={`#${c.id}`}
+              class="text-xs font-semibold px-4 py-2 rounded-full transition-all hover:-translate-y-0.5"
+              style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border); color: var(--color-brand-text-secondary);"
+            >
+              {c.title}
+              <span class="ml-1.5" style="color: var(--color-brand-accent-purple);">{c.videos.length}</span>
+            </a>
+          ))}
+        </nav>
+
+        <!-- Collections -->
+        {collections.map((c) => (
+          <section id={c.id} class="scroll-mt-28 mb-120">
+            <div class="mb-10">
+              <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-3">{c.title}</h2>
+              <p class="text-sm" style="color: var(--color-fog-veil);">{c.subtitle}</p>
+            </div>
+
+            {c.variant === "portrait" ? (
+              <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 xl:gap-40">
+                {c.videos.map((v) => (
+                  <div
+                    class="rounded-cards overflow-hidden border flex flex-col"
+                    style="border-color: var(--color-brand-border); background-color: var(--color-brand-bg-secondary);"
+                  >
+                    <video
+                      src={v.src}
+                      controls
+                      preload="metadata"
+                      playsinline
+                      class="w-full aspect-[9/16]"
+                      style="background: var(--surface-abyss);"
+                    >
+                      Your browser does not support the video tag.
+                    </video>
+                    <div class="px-4 py-4 flex-1 flex flex-col justify-between gap-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs font-semibold leading-snug" style="font-family: var(--font-family-code);">{v.label}</p>
+                        <span class="shrink-0 text-[10px] font-medium uppercase tracking-wider px-1.5 py-0.5 rounded" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">{v.lang}</span>
+                      </div>
+                      <p class="text-[11px] leading-relaxed line-clamp-3" style="color: var(--color-fog-veil);">{v.desc}</p>
+                      <div class="flex items-center gap-3 text-[11px]" style="color: var(--color-brand-text-muted);">
+                        <span class="flex items-center gap-1">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                          {v.duration}
+                        </span>
+                        <span>{v.date}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div class="grid md:grid-cols-2 gap-40 xl:gap-48">
+                {c.videos.map((v) => (
+                  <div
+                    class="rounded-cards overflow-hidden border flex flex-col"
+                    style="border-color: var(--color-brand-border); background-color: var(--color-brand-bg-secondary);"
+                  >
+                    <video
+                      src={v.src}
+                      controls
+                      preload="metadata"
+                      playsinline
+                      class="w-full aspect-video"
+                      style="background: var(--surface-abyss);"
+                    >
+                      Your browser does not support the video tag.
+                    </video>
+                    <div class="px-6 py-5 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <div class="flex items-center gap-2 mb-2">
+                          <p class="text-sm font-semibold" style="font-family: var(--font-family-code);">{v.label}</p>
+                          <span class="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">{v.lang}</span>
+                        </div>
+                        <p class="text-xs mt-1 leading-relaxed" style="color: var(--color-fog-veil);">{v.desc}</p>
+                      </div>
+                      <div class="flex items-center gap-3 text-[11px]" style="color: var(--color-brand-text-muted);">
+                        <span class="flex items-center gap-1">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                          {v.duration}
+                        </span>
+                        <span>{v.date}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+
+      </div>
+    </div>
+  </main>
+
+  <Footer {locale} />
+
+</BaseLayout>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+</style>

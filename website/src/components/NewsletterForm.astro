@@ -1,0 +1,116 @@
+---
+interface Props {
+  locale: "en" | "zh";
+}
+
+const { locale } = Astro.props;
+const t =
+  locale === "zh"
+    ? {
+        label: "邮箱",
+        placeholder: "you@example.com",
+        button: "订阅更新",
+        ok: "已收到。若服务已配置，你会收到一封确认邮件。",
+        invalid: "邮箱格式不正确。",
+        notConfigured: "订阅服务尚未配置，请稍后再试。",
+        rateLimited: "提交太频繁，请稍后再试。",
+        error: "提交失败，请稍后再试。",
+      }
+    : {
+        label: "Email",
+        placeholder: "you@example.com",
+        button: "Subscribe",
+        ok: "Received. If the service is configured, you will get a confirmation email.",
+        invalid: "That email address looks invalid.",
+        notConfigured: "Subscription service is not configured yet. Please try later.",
+        rateLimited: "Too many attempts. Please try again later.",
+        error: "Something went wrong. Please try again.",
+      };
+---
+
+<form
+  id="subscribe-form"
+  class="mt-8 space-y-4"
+  novalidate
+  data-msg-ok={t.ok}
+  data-msg-invalid={t.invalid}
+  data-msg-not-configured={t.notConfigured}
+  data-msg-rate-limited={t.rateLimited}
+  data-msg-error={t.error}
+>
+  <div>
+    <label for="subscribe-email" class="block text-sm text-brand-text-muted mb-2">{t.label}</label>
+    <input
+      id="subscribe-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder={t.placeholder}
+      class="w-full rounded-lg border border-fog-veil/20 bg-black/30 px-4 py-3 text-brand-text-primary outline-none focus:border-brand-accent-blue"
+    />
+  </div>
+  <input
+    type="text"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+    class="hidden"
+  />
+  <button
+    type="submit"
+    class="rounded-lg bg-brand-accent-blue px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+  >
+    {t.button}
+  </button>
+  <p id="subscribe-status" role="status" aria-live="polite" class="text-sm text-brand-text-muted"></p>
+</form>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById("subscribe-form");
+    if (!form) return;
+    const status = document.getElementById("subscribe-status");
+    const button = form.querySelector("button[type=submit]");
+    const messages = {
+      ok: form.dataset.msgOk || "OK",
+      invalid_email: form.dataset.msgInvalid || "Invalid email",
+      not_configured: form.dataset.msgNotConfigured || "Not configured",
+      rate_limited: form.dataset.msgRateLimited || "Too many attempts",
+      error: form.dataset.msgError || "Error",
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = form.querySelector("#subscribe-email").value.trim();
+      const website = form.querySelector("input[name=website]").value;
+      if (button) button.disabled = true;
+      status.textContent = "";
+      try {
+        const res = await fetch("/subscribe", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email, website }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          status.textContent = messages.ok;
+          form.reset();
+        } else if (data.error === "invalid_email") {
+          status.textContent = messages.invalid_email;
+        } else if (data.error === "not_configured") {
+          status.textContent = messages.not_configured;
+        } else if (data.error === "rate_limited") {
+          status.textContent = messages.rate_limited;
+        } else {
+          status.textContent = messages.error;
+        }
+      } catch {
+        status.textContent = messages.error;
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  })();
+</script>

@@ -46,25 +46,13 @@ const t = content[(locale as Lang) || "en"];
           preload="metadata"
           playsinline
           class="w-full aspect-video"
-          style="background: #000;"
+          style="background: var(--surface-abyss);"
         >
           Your browser does not support the video tag.
         </video>
         <div class="px-4 py-3">
-          <p class="text-sm font-semibold text-brand-text" style="font-family: var(--font-mono);">{t.label}</p>
+          <p class="text-sm font-semibold text-brand-text" style="font-family: var(--font-family-code);">{t.label}</p>
           <p class="text-xs mt-1" style="color: var(--color-fog-veil);">{t.desc}</p>
-        </div>
-        <div class="text-center mt-6">
-          <a
-            href="https://github.com/maref-org/maref/discussions"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 text-xs font-medium tracking-wider uppercase px-4 py-2 rounded-full transition-all hover:opacity-80"
-            style="color: var(--color-brand-accent-cyan); border: 1px solid var(--color-brand-border);"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Join the Discussion
-          </a>
         </div>
       </div>
     </div>

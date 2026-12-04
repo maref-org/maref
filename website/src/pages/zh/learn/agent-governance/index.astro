@@ -1,0 +1,130 @@
+---
+import DocLayout from "@/layouts/DocLayout.astro";
+import CodeBlock from "@/components/ui/CodeBlock.astro";
+---
+
+<DocLayout
+  locale="zh"
+  title="Agent治理框架 — 它是什么以及为什么需要"
+  description="Agent治理是运行时护栏、信任验证和安全执行的系统，确保AI Agent在预期边界内运行。了解MAREF如何实现模型检查的治理。"
+  section="features"
+>
+
+<h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+  生产AI系统的Agent治理
+</h1>
+<p class="text-lg text-brand-text-secondary mb-10">
+  多Agent部署的运行时安全、信任执行和模型检查护栏。MAREF是首个专为Agent治理构建的开源框架。
+</p>
+
+<!-- Quick answers for AI extraction -->
+<div class="my-16 space-y-16">
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">什么是Agent治理？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Agent治理是在运行时控制、验证和审计自主AI Agent行为的学科。与保护静态代码的应用安全（AppSec）不同，Agent治理必须处理动态的、LLM驱动的行为，这些行为在部署时无法完全预测。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Agent治理框架提供：每个Agent的身份验证、具有模型检查转换的状态机、在执行前拦截不安全操作的运行时安全门、捕获模型退化的漂移检测，以及自动停止失控行为的断路器。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed">
+  <a href="https://maref.cc/zh/" class="text-brand-accent-cyan hover:underline">MAREF</a>框架将所有这些实现为一个统一的治理操作系统——而非附加到编排工具上的功能。
+</p>
+</div>
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">为什么生产Agent需要治理？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  生产Agent系统面临编排框架本身无法处理的风险。LangGraph或CrewAI部署可以编排复杂的工作流，但没有治理，就没有在运行时强制执行安全边界的机制。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  <a href="https://owasp.org/www-project-top-10-for-llm-applications/" class="text-brand-accent-cyan hover:underline" rel="external">OWASP Agentic Top 10</a>识别了关键风险，包括：未授权工具访问、通过Agent间通信的提示注入、拒绝钱包攻击、过度代理（Agent采取超出预期范围的操作），以及Agent能力中的供应链漏洞。这些风险并非理论上的——真实事件已导致数据泄露、财务损失和监管处罚。
+</p>
+</div>
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">MAREF的治理与其他框架有何不同？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  每个主要Agent框架（LangGraph、CrewAI、AutoGen、Anthropic的Agent协议）都将安全视为次要关注点。它们的重点是编排——让Agent高效协作。MAREF反转了这一优先级：治理是基础，编排构建在其之上。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  具体差异化：
+</p>
+<ul class="list-disc pl-6 space-y-2 text-base text-brand-text-secondary mb-4">
+  <li><strong class="text-brand-text-primary">TLA+模型检查</strong> — 治理FSM针对其宪法红线不变量的TLA+规范进行模型检查。</li>
+  <li><strong class="text-brand-text-primary">10态Gray Code FSM</strong> — Hamming距离=1确保每次转换只改变信任状态的一个维度。没有模糊的中间状态。</li>
+  <li><strong class="text-brand-text-primary">4级安全决策树</strong> — 规则→模式→安全门→人工升级，自动解决常规决策，将边缘案例升级到人工判断，带有清晰的审计跟踪。</li>
+  <li><strong class="text-brand-text-primary">运行时漂移检测</strong> — LoRA/本体论双重检测在模型漂移导致安全故障之前捕获它。</li>
+  <li><strong class="text-brand-text-primary">带HALT吸收的断路器</strong> — 三次连续失败触发不可逆停止，只有人工覆盖才能释放。</li>
+</ul>
+</div>
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">治理状态机如何工作？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  MAREF的治理引擎使用4位Gray码编码的10态有限状态机。每个状态代表不同的信任级别，从完全自主到完全停止。Gray码编码确保相邻状态恰好相差一位——消除模糊转换。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  状态机包含一个吸收HALT状态。当在可配置的时间窗口内发生三次连续安全失败时，系统转换到HALT。没有Agent、管道或自动化流程可以覆盖此状态。只有显式的人工认证才能释放它。
+</p>
+<CodeBlock
+  lang="python"
+  title="状态机集成示例"
+  code={`from maref import GovernanceStateMachine, GovernanceState
+
+sm = GovernanceStateMachine()
+sm.transition(GovernanceState.OBSERVE, "start monitoring")
+
+# HALT (state 9) is absorbing — no outgoing edges.
+# Leaving it requires an explicit, authenticated human override.`}
+/>
+</div>
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">我可以将MAREF与现有框架一起使用吗？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  可以。MAREF设计为治理覆盖层——它位于现有编排框架的<em>上方</em>或<em>旁边</em>。集成现在通过MCP（用于工具调用）和A2A（用于Agent间交接）在协议级别工作。原生sidecar适配器正在推出——AutoGen适配器已发布；LangGraph的已规范但尚未合并（参见docs/quickstart §3.3）。治理层在执行前拦截Agent操作、验证信任状态、应用安全规则，然后才将批准的操作转发给您的编排器。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed">
+  这种互补架构意味着您保留现有的Agent工作流，无需重写任何内容即可添加治理。<strong class="text-brand-text-primary">pip install maref</strong>即可开始。
+</p>
+</div>
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">治理保护免受哪些威胁？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  MAREF的治理引擎覆盖OWASP Agentic Top 10的所有10个类别，包括：
+</p>
+<ul class="list-disc pl-6 space-y-2 text-base text-brand-text-secondary mb-4">
+  <li><strong class="text-brand-text-primary">过度代理</strong> — Agent不能提升自己的权限或采取超出其声明范围的操作。</li>
+  <li><strong class="text-brand-text-primary">工具访问滥用</strong> — 每个工具调用在执行前都根据Agent的权限矩阵进行验证。</li>
+  <li><strong class="text-brand-text-primary">Agent间注入</strong> — 跨Agent通信按SubAgent隔离，防止提示注入传播。</li>
+  <li><strong class="text-brand-text-primary">拒绝钱包</strong> — Gas计量和成本预算防止失控LLM调用超出财务限制。</li>
+  <li><strong class="text-brand-text-primary">供应链攻击</strong> — 每个Skill和能力都有带完整性验证的签名清单。</li>
+  <li><strong class="text-brand-text-primary">非人类身份滥用</strong> — 每Agent零信任身份，SM2/SM3/SM4-GCM加密绑定。</li>
+</ul>
+</div>
+
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-4">在哪里可以了解更多信息？</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed">
+  阅读<a href="/zh/features/governance/" class="text-brand-accent-cyan hover:underline">治理功能页面</a>了解Gray Code FSM和TLA+验证的技术细节。参见<a href="/zh/learn/runtime-safety/" class="text-brand-accent-cyan hover:underline">运行时安全</a>了解操作部署指南。查看<a href="/zh/learn/recursive-evolution/" class="text-brand-accent-cyan hover:underline">递归自进化</a>页面了解自主自改进能力。
+</p>
+</div>
+
+</div>
+
+<div class="glass-card my-20 p-8">
+  <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-text-muted mb-6">关键概念</h3>
+  <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
+    <div class="text-brand-text-muted">定义</div><div class="text-brand-text-primary">AI Agent的运行时治理</div>
+    <div class="text-brand-text-muted">主要功能</div><div class="text-brand-text-primary">验证、执行和审计Agent行为</div>
+    <div class="text-brand-text-muted">关键技术</div><div class="text-brand-text-primary">10态Gray Code FSM + TLA+验证</div>
+    <div class="text-brand-text-muted">OWASP覆盖</div><div class="text-brand-text-primary">10/10 Agentic Top 10类别</div>
+    <div class="text-brand-text-muted">决策树</div><div class="text-brand-text-primary">规则→模式→安全门→人工升级</div>
+    <div class="text-brand-text-muted">集成</div><div class="text-brand-text-primary">pip install maref，适用于任何框架</div>
+  </div>
+</div>
+
+</DocLayout>

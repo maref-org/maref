@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+import NewsletterForm from "@/components/NewsletterForm.astro";
+
+const locale = "en";
+const title = "Subscribe";
+const description = "Get MAREF product updates, releases, and governance research.";
+const canonical = "/en/subscribe";
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <NavBar locale={locale} />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 640px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Subscribe</h1>
+    <p class="text-brand-text-secondary leading-relaxed">
+      Product updates, releases, and governance research. Low frequency, no ads, unsubscribe anytime.
+    </p>
+
+    <NewsletterForm locale={locale} />
+
+    <p class="mt-10 text-sm text-brand-text-muted leading-relaxed">
+      We only collect your email when you submit it, to send the content above. We do not sell or share it.
+      See the <a href="/en/privacy" class="text-brand-accent-blue hover:underline">privacy policy</a>.
+    </p>
+  </main>
+
+  <Footer locale={locale} />
+</BaseLayout>

@@ -5,7 +5,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <BlogLayout
   locale="en"
   title="OWASP Agentic Top 10: How MAREF Covers All 10 Critical Risks"
-  description="OWASP published the Agentic Top 10 in 2025 — the definitive threat model for multi-agent systems. MAREF is the first open-source framework to cover all 10. Here's how each risk is addressed."
+  description="OWASP published the Agentic Top 10 in 2025 — the definitive threat model for multi-agent systems. MAREF maps its governance controls to all 10. Here's how each risk is addressed."
   date="2026-06-16"
   author="MAREF Engineering"
   tags={["OWASP", "Agentic Top 10", "security", "threat model", "agent governance"]}
@@ -104,7 +104,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 
 <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
   <li>Each risk is addressed by <strong>multiple defensive layers</strong>, not a single control</li>
-  <li>Controls are <strong>formally verified</strong> (TLA+) or <strong>provably convergent</strong> (Lyapunov)</li>
+  <li>Controls are <strong>model-checked</strong> (TLA+ red-line invariants), with <strong>convergence monitored</strong> via a Lyapunov-style heuristic</li>
   <li>Defenses <strong>evolve over time</strong> — the system learns from adversarial attacks and gets stronger</li>
   <li><strong>Zero-trust identity</strong> per agent makes every action attributable and auditable</li>
 </ul>

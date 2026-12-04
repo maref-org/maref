@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
 
 const title = "Privacy Policy";
 const description = "MAREF privacy policy — what data we collect, how we use it, and your rights.";
@@ -12,39 +15,55 @@ const canonical = "/en/privacy";
 
   <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
     <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-    <p class="text-sm text-brand-text-muted mb-12">Last updated: June 13, 2026</p>
+    <p class="text-sm text-brand-text-muted mb-12">Last updated: August 17, 2026</p>
 
     <div class="prose-custom text-brand-text-secondary leading-relaxed space-y-6 text-base">
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">1. What we collect</h2>
         <p>MAREF the open-source framework collects nothing. The software runs entirely on your infrastructure and no telemetry is sent anywhere.</p>
-        <p>This website (maref.cc) collects standard web server logs: page requests, referring URLs, browser user-agent strings, and IP addresses. We use this data for aggregate traffic analysis only.</p>
+        <p>This website (maref.cc) collects:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>Standard web server logs: page requests, referring URLs, browser user-agent strings, IP addresses</li>
+          <li>Network-level information provided by Cloudflare: country/region, timezone, network ownership (ASN / organization name)</li>
+          <li>A session identifier: a randomly generated ID used to group page views from the same browsing session (see section 2)</li>
+        </ul>
+        <p class="mt-4">Email subscription (only when you submit it): your email address. Used solely to send the updates you subscribed to, unsubscribe anytime; never used for ads or shared with third parties.</p>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">2. Cookies</h2>
-        <p>This website does not use tracking cookies, analytics cookies, or any form of persistent client-side storage for tracking purposes. Cloudflare may set essential cookies for CDN functionality and security (e.g., bot mitigation). These are strictly operational.</p>
+        <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">2. Cookies and client-side storage</h2>
+        <p>This website sets <strong class="text-brand-text-primary">no cookies</strong>. We use the browser's <code>sessionStorage</code> and <code>localStorage</code> for exactly two purposes:</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li><strong class="text-brand-text-primary">Session ID</strong> (<code>sessionStorage</code>) — a random string used to recognize multiple page views within a single browsing session, so we can understand how visitors move through the site. It contains <strong class="text-brand-text-primary">no personally identifiable information</strong>, is never shared across sites, is never used for advertising, and is discarded by your browser when you close the tab.</li>
+          <li><strong class="text-brand-text-primary">Interface preference</strong> (<code>localStorage</code>) — remembers your light/dark theme choice. Purely functional, never used for analytics.</li>
+        </ul>
+        <p>Cloudflare may set essential cookies for CDN functionality and security (e.g., bot mitigation). These are strictly operational and outside our control.</p>
+        <p class="mt-4"><strong class="text-brand-text-primary">How to opt out:</strong> if your browser sends "Do Not Track" or Global Privacy Control (GPC), we generate no session ID and send no analytics requests at all. You can also opt out permanently by running the following in your browser console:</p>
+        <pre class="text-sm bg-black/30 rounded px-4 py-3 overflow-x-auto"><code>localStorage.setItem('maref-analytics-optout', '1')</code></pre>
       </section>
 
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">3. How we use data</h2>
-        <p>Server log data is used exclusively for:</p>
+        <p>The data above is used exclusively for:</p>
         <ul class="list-disc pl-6 space-y-1">
           <li>Diagnosing and fixing website issues</li>
-          <li>Understanding aggregate traffic patterns (which pages are visited, from which regions)</li>
+          <li>Understanding traffic patterns (which pages are visited, from which regions, and how visitors navigate)</li>
           <li>Protecting the website from abuse and attacks</li>
+          <li>Understanding what kinds of organizations follow MAREF, so we can prioritize whose problems to solve first</li>
         </ul>
-        <p>We do not sell, share, or otherwise transfer your data to third parties.</p>
+        <p>We do not sell, share, or otherwise transfer your data to third parties. We do no cross-site tracking, serve no ads, and build no individual profiles.</p>
       </section>
 
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">4. Data retention</h2>
-        <p>Web server logs are retained for a maximum of 30 days and then automatically deleted.</p>
+        <p>Web server logs and visit records are retained for a maximum of 30 days and then automatically deleted.</p>
       </section>
 
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">5. Third-party services</h2>
-        <p>This website is hosted on Cloudflare Pages. Cloudflare's privacy policy applies to data processed by their infrastructure. We do not use any additional third-party analytics, tracking, or advertising services.</p>
+        <p>This website is hosted on Cloudflare Pages, and analytics data is stored in Cloudflare D1 (self-hosted — no third-party analytics platform is involved). Cloudflare's privacy policy applies to data processed by their infrastructure.</p>
+        <p>This website loads one third-party script: <strong class="text-brand-text-primary">Baidu's search link-submission script</strong> (<code>zz.bdstatic.com/linksubmit/push.js</code>), used to submit pages for Baidu search indexing. It is provided by Baidu and its data handling is governed by Baidu's privacy policy.</p>
+        <p>Beyond that, we use no third-party analytics, tracking, or advertising services (no Google Analytics, no ad pixels, no social tracking code).</p>
       </section>
 
       <section>
@@ -59,19 +78,5 @@ const canonical = "/en/privacy";
     </div>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/en/privacy/" class="hover:text-snow-sheet transition-colors">Privacy</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">Contact</a>
-        </p>
-        <p>Apache-2.0 License</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>

@@ -1,4 +1,9 @@
 import { useState, useEffect, useRef } from "react";
+import {
+  GOLD, GOLD_BRIGHT, GOLD_TRACK, BG_CARD, BG_ELEV, BG_DEEP,
+  INK, INK_DIM, HALT_RED,
+} from "../shared/gold";
+import { GoldBgDefs, GoldBgRect } from "../shared/GoldDiorama";
 
 interface Content {
   badge: string;
@@ -81,8 +86,8 @@ export default function GovernanceShowcase({ content }: Props) {
       ref={containerRef}
       className="relative w-full overflow-hidden rounded-xl"
       style={{
-        background: "radial-gradient(ellipse at center, var(--color-brand-bg-secondary) 0%, var(--color-brand-bg-primary) 100%)",
-        border: "1px solid var(--color-brand-border)",
+        background: `radial-gradient(ellipse at center, ${BG_ELEV} 0%, ${BG_DEEP} 100%)`,
+        border: `1px solid ${GOLD_TRACK}`,
         minHeight: "360px",
         aspectRatio: "1.6 / 1",
       }}
@@ -90,6 +95,8 @@ export default function GovernanceShowcase({ content }: Props) {
       aria-label={content.subtitle}
     >
       <svg viewBox={`0 0 ${dim.w} ${dim.h}`} className="w-full h-full" style={{ overflow: "visible" }}>
+        <GoldBgDefs id="gs" />
+        <GoldBgRect id="gs" w={dim.w} h={dim.h} />
         {/* Connecting lines */}
         {agentPositions.map((pos, i) => {
           const angle = Math.atan2(pos.y - cy, pos.x - cx);
@@ -105,7 +112,7 @@ export default function GovernanceShowcase({ content }: Props) {
               y1={startY}
               x2={endX}
               y2={endY}
-              stroke="var(--color-brand-border)"
+              stroke={GOLD_TRACK}
               strokeWidth="1.5"
               strokeDasharray="6 4"
               opacity={0.6}
@@ -122,8 +129,8 @@ export default function GovernanceShowcase({ content }: Props) {
               width="56"
               height="28"
               rx="14"
-              fill="var(--color-brand-bg-tertiary)"
-              stroke="var(--color-brand-accent-blue)"
+              fill={BG_ELEV}
+              stroke={GOLD}
               strokeWidth="1.5"
               opacity={0.9}
             />
@@ -132,7 +139,7 @@ export default function GovernanceShowcase({ content }: Props) {
               y={pos.y + 1}
               textAnchor="middle"
               dominantBaseline="central"
-              fill="var(--color-brand-text-primary)"
+              fill={INK}
               fontSize={isSmall ? 8 : 10}
               fontWeight={600}
             >
@@ -143,7 +150,7 @@ export default function GovernanceShowcase({ content }: Props) {
               y={pos.y + (isSmall ? 10 : 12)}
               textAnchor="middle"
               dominantBaseline="central"
-              fill="var(--color-brand-text-muted)"
+              fill={INK_DIM}
               fontSize={isSmall ? 6 : 7}
             >
               {content.agents[i].type}
@@ -164,7 +171,7 @@ export default function GovernanceShowcase({ content }: Props) {
           const isBlock = d.type === "BLOCK";
           return (
             <g key={d.id}>
-              <circle cx={px} cy={py} r={5} fill={isBlock ? "#ef4444" : "#22c55e"} opacity={0.9}>
+              <circle cx={px} cy={py} r={5} fill={isBlock ? HALT_RED : GOLD_BRIGHT} opacity={0.9}>
                 <animate attributeName="r" values="5;7;5" dur="0.8s" repeatCount="indefinite" />
               </circle>
               <text
@@ -172,7 +179,7 @@ export default function GovernanceShowcase({ content }: Props) {
                 y={py - 10}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill={isBlock ? "#ef4444" : "#22c55e"}
+                fill={isBlock ? HALT_RED : GOLD_BRIGHT}
                 fontSize={7}
                 fontWeight={700}
               >
@@ -188,9 +195,9 @@ export default function GovernanceShowcase({ content }: Props) {
             const a = (Math.PI / 3) * i - Math.PI / 6;
             return `${cx + hubR * Math.cos(a)},${cy + hubR * Math.sin(a)}`;
           }).join(" ")}
-          fill="var(--color-brand-accent-blue)"
+          fill={GOLD}
           opacity="0.15"
-          stroke="var(--color-brand-accent-blue)"
+          stroke={GOLD}
           strokeWidth="2"
         >
           <animateTransform attributeName="transform" type="rotate" from={`0 ${cx} ${cy}`} to={`360 ${cx} ${cy}`} dur="20s" repeatCount="indefinite" />
@@ -201,7 +208,7 @@ export default function GovernanceShowcase({ content }: Props) {
             return `${cx + (hubR - 8) * Math.cos(a)},${cy + (hubR - 8) * Math.sin(a)}`;
           }).join(" ")}
           fill="none"
-          stroke="var(--color-brand-accent-cyan)"
+          stroke={GOLD_BRIGHT}
           strokeWidth="1"
           opacity="0.4"
         >
@@ -212,7 +219,7 @@ export default function GovernanceShowcase({ content }: Props) {
           y={cy - 4}
           textAnchor="middle"
           dominantBaseline="central"
-          fill="var(--color-brand-accent-blue)"
+          fill={GOLD}
           fontSize={isSmall ? 10 : 13}
           fontWeight={800}
         >
@@ -223,37 +230,37 @@ export default function GovernanceShowcase({ content }: Props) {
           y={cy + (isSmall ? 10 : 12)}
           textAnchor="middle"
           dominantBaseline="central"
-          fill="var(--color-brand-text-muted)"
+          fill={INK_DIM}
           fontSize={isSmall ? 6 : 7}
         >
           {content.marefLabel}
         </text>
 
         {/* Pulsing ring around hub */}
-        <circle cx={cx} cy={cy} r={hubR + 10} fill="none" stroke="var(--color-brand-accent-blue)" strokeWidth="1" opacity="0.3">
+        <circle cx={cx} cy={cy} r={hubR + 10} fill="none" stroke={GOLD} strokeWidth="1" opacity="0.3">
           <animate attributeName="r" values={`${hubR + 10};${hubR + 30};${hubR + 10}`} dur="3s" repeatCount="indefinite" />
           <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite" />
         </circle>
 
         {/* Stats bar at bottom */}
         <g>
-          <rect x={cx - 140} y={dim.h - 50} width="280" height="36" rx="8" fill="var(--color-brand-bg-code)" stroke="var(--color-brand-border)" strokeWidth="1" opacity="0.8" />
-          <text x={cx - 120} y={dim.h - 34} dominantBaseline="central" fill="var(--color-brand-text-muted)" fontSize={isSmall ? 7 : 9}>
+          <rect x={cx - 140} y={dim.h - 50} width="280" height="36" rx="8" fill={BG_CARD} stroke={GOLD_TRACK} strokeWidth="1" opacity="0.8" />
+          <text x={cx - 120} y={dim.h - 34} dominantBaseline="central" fill={INK_DIM} fontSize={isSmall ? 7 : 9}>
             {content.decisionsLabel}
           </text>
-          <text x={cx - 56} y={dim.h - 34} dominantBaseline="central" fill="var(--color-brand-accent-cyan)" fontSize={isSmall ? 10 : 13} fontWeight={700}>
+          <text x={cx - 56} y={dim.h - 34} dominantBaseline="central" fill={GOLD_BRIGHT} fontSize={isSmall ? 10 : 13} fontWeight={700}>
             {stats.decisions}
           </text>
-          <text x={cx - 20} y={dim.h - 34} dominantBaseline="central" fill="var(--color-brand-text-muted)" fontSize={isSmall ? 7 : 9}>
+          <text x={cx - 20} y={dim.h - 34} dominantBaseline="central" fill={INK_DIM} fontSize={isSmall ? 7 : 9}>
             {content.blockedLabel}
           </text>
-          <text x={cx + 45} y={dim.h - 34} dominantBaseline="central" fill="#ef4444" fontSize={isSmall ? 10 : 13} fontWeight={700}>
+          <text x={cx + 45} y={dim.h - 34} dominantBaseline="central" fill={HALT_RED} fontSize={isSmall ? 10 : 13} fontWeight={700}>
             {stats.blocked}
           </text>
-          <text x={cx + 75} y={dim.h - 34} dominantBaseline="central" fill="var(--color-brand-text-muted)" fontSize={isSmall ? 7 : 9}>
+          <text x={cx + 75} y={dim.h - 34} dominantBaseline="central" fill={INK_DIM} fontSize={isSmall ? 7 : 9}>
             {content.agentsLabel}
           </text>
-          <text x={cx + 125} y={dim.h - 34} dominantBaseline="central" fill="var(--color-brand-text-primary)" fontSize={isSmall ? 10 : 13} fontWeight={700}>
+          <text x={cx + 125} y={dim.h - 34} dominantBaseline="central" fill={INK} fontSize={isSmall ? 10 : 13} fontWeight={700}>
             {content.agents.length}
           </text>
         </g>

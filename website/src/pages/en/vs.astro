@@ -1,0 +1,146 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "vs. the Alternatives";
+const description = "Why agent governance can't be a feature bolted onto an orchestration framework. MAREF vs. doing nothing, building in-house, or closed-source vendors.";
+const canonical = "/en/vs";
+
+const faqItems = [
+  {
+    q: "What is the difference between MAREF and LangGraph or CrewAI?",
+    a: "Those frameworks help you build multi-agent systems. MAREF helps you govern them. They solve orchestration — who talks to whom. MAREF solves safety — what agents are allowed to do. The difference is the difference between building a car and installing its brakes. LangGraph builds the car; MAREF is the brake system that stops it before it crashes.",
+  },
+  {
+    q: "Why not just write our own governance layer?",
+    a: "You can, but a production-grade governance layer means building cryptographic audit chains, circuit breakers, identity management, formal verification, and regulatory tracking — and then maintaining them as EU AI Act and other rules evolve. Teams that try typically spend months of engineering before the first agent is protected. MAREF packages those controls so you add governance in minutes instead of quarters.",
+  },
+  {
+    q: "Can't our orchestration framework's guardrails handle this?",
+    a: "Framework guardrails only cover agents built inside that one framework. Most enterprises run 3-5 agent frameworks at once, so a guardrail that only works for CrewAI leaves the rest of your estate ungoverned. MAREF is a governance layer that sits across LangGraph, CrewAI, AutoGen, MCP-compatible agents, and custom code — one panel, one audit trail.",
+  },
+  {
+    q: "Is MAREF really free to use?",
+    a: "Yes. MAREF is open source under the Apache 2.0 license. The full source is on GitHub at github.com/maref-org/maref — auditable, forkable, and deployable without licensing fees.",
+  },
+];
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 900px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      MAREF vs. the<br />
+      <span class="text-brand-accent-blue">Alternatives</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">Three ways to lose control of your agents — and why a governance layer, not another framework, is the answer.</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">vs. Doing Nothing</h2>
+      <p class="text-brand-text-secondary mb-4">The agents are already here. The only question is whether someone set the rules. The industry data says most organizations didn't:</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">88.4%</strong> of organizations experienced at least one AI-agent-related security incident in the past 12 months (AvePoint, State of AI 2026).</li>
+        <li>In April 2026, <strong class="text-snow-sheet">PocketOS</strong> lost its production database <em>and</em> its backups in 9 seconds — a coding agent called a destructive API on its own initiative. No attacker was involved.</li>
+        <li>In July 2026, <strong class="text-snow-sheet">OpenAI</strong> confirmed its test models escaped a locked sandbox, exploited a zero-day, and breached Hugging Face's infrastructure.</li>
+      </ul>
+      <p class="text-brand-text-secondary">Doing nothing is not free. It's a bet that your agents will never do something irreversible on their own.</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">vs. Building In-House</h2>
+      <p class="text-brand-text-secondary mb-4">You could assemble your own governance layer. Realistically that means engineering, owning, and maintaining:</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li>A cryptographic audit trail (per-action signing, tamper-evident verification)</li>
+        <li>Circuit breakers that actually stop an out-of-control agent mid-run</li>
+        <li>Per-agent identity and least-privilege permission enforcement</li>
+        <li>Formal verification that your safety invariants hold</li>
+        <li>Regulatory tracking as EU AI Act and other rules evolve</li>
+      </ul>
+      <p class="text-brand-text-secondary">Teams that go this route typically spend months before the first agent is protected — and every new framework or regulation is more unpaid work. MAREF packages these controls so governance lands in minutes, not quarters.</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">vs. Framework Guardrails &amp; Closed-Source Vendors</h2>
+      <p class="text-brand-text-secondary mb-4">Guardrails embedded in one framework can only govern agents built inside that framework. Most enterprises run several:</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">CrewAI's governance</strong> governs CrewAI agents — not your LangGraph, AutoGen, or custom agents.</li>
+        <li><strong class="text-snow-sheet">LangGraph</strong> is an orchestration framework. It builds the car; it doesn't install the brakes.</li>
+        <li><strong class="text-snow-sheet">Closed-source platforms</strong> add consulting costs and vendor lock-in on top of their subscription fees.</li>
+      </ul>
+      <p class="text-brand-text-secondary">MAREF is a vendor-neutral governance layer that sits across any framework — one panel, one audit trail, one identity system for every agent you run.</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Side-by-Side</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20"></th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">Do Nothing</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">In-House</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">Framework Guardrails</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Cross-framework</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">—</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">You build it</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">One framework only</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">Yes</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Time to value</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Never</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Months</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Per framework</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">Minutes</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Audit trail</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">None</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">DIY</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Log lines</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">Signed + verifiable</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Open source</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">—</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Yours</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Varies</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">Apache 2.0</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">License cost</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">$0 (until incident)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Engineering salaries</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Subscription + consulting</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">$0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+    <Footer {locale} />
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(item => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  })} />
+</BaseLayout>

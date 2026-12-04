@@ -1,0 +1,166 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import CodeBlock from "@/components/ui/CodeBlock.astro";
+---
+
+<BlogLayout
+  locale="zh"
+  title="如何通过 MCP 把 MAREF 接入你的 Agent —— 分步教程"
+  description="Model Context Protocol（MCP）是 Claude Code、Cursor、Windsurf 调用工具的标准协议。本文展示 MAREF 如何嵌入这条链路——同时作为 MCP client 和 MCP server——让每一次工具调用都经过治理层。"
+  date="2026-08-14"
+  author="MAREF Engineering"
+  tags={["MCP", "教程", "Model Context Protocol", "集成", "智能体治理"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  <strong>Model Context Protocol（MCP）</strong>已成为智能体与工具通信的事实接口。Claude Code、Cursor、Windsurf 都在说这门语言。问题从来不是你的 Agent 会不会用 MCP——而是它调用的工具有没有人盯着。MAREF 在对话的两端都说 MCP，让治理成为一个层，而不是事后加上的补丁。
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  本教程基于 MAREF 真实 API 编写（<code class="text-brand-accent-blue">maref.integration.mcp_client</code> 与 <code class="text-brand-accent-blue">maref.integration.mcp_bridge</code>）。以下全部代码在标准的 <code class="text-brand-accent-blue">pip install maref</code> 环境即可运行。
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">两个角色，一个协议</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  MAREF 在 MCP 上有两个方向的工作方式，搞清楚你要哪个，整个配置就完成了一半：
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+  <li><strong>MAREF 作为 MCP client</strong>——MAREF 主动连接外部 MCP server（file、shell、browser、email 或第三方工具服务器），列出它们的工具，并在每一次调用真正发出之前，让工具通过它的安全门（security gate）。</li>
+  <li><strong>MAREF 作为 MCP server</strong>——Claude Code / Cursor / Windsurf 把 MAREF 当作一个工具服务器来连接。Agent 想调用的每一个工具，都会变成 MAREF 注册表里受治理的工具。</li>
+</ul>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-8">
+  大多数团队从第一种开始，再进阶到第二种。下面两种都会讲到。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">1. MAREF 作为 MCP client —— 治理外部工具</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  入口是 <code class="text-brand-accent-blue">MCPClient</code>。你用 <code class="text-brand-accent-blue">MCPServerConfig</code> 注册一个外部服务器，MAREF 帮你管理连接生命周期——初始化、能力协商、重连：
+</p>
+
+<CodeBlock lang="python" title="连接外部 MCP server" code={`from maref.integration.mcp_client import MCPClient, MCPServerConfig
+
+client = MCPClient()
+
+config = MCPServerConfig(
+    command=["npx", "-y", "@some/tool-server"],
+    transport_type="stdio",          # 或 "sse"，配合 url=
+    server_name="my-tool-server",
+    env={"TOOL_API_KEY": "..."},
+)
+
+conn = client.register_server(config)   # 返回 MCPConnection
+tools = client.list_tools(conn)         # list[MCPToolDef]`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  现在到了关键点。裸的 <code class="text-brand-accent-blue">MCPClient.call_tool</code> 会跳过治理。安全路径是 <code class="text-brand-accent-blue">MCPBridge</code>——它把每一次调用都包进安全门：
+</p>
+
+<CodeBlock lang="python" title="每一次工具调用都经过安全门" code={`from maref.integration.mcp_bridge import MCPBridge
+
+bridge = MCPBridge(client)               # 可选：传入你自己的 MCPSecurityGate
+
+# 监听治理事件
+bridge.on("maref.mcp.invoke", lambda e: print("governed:", e.data))
+
+bridge.discover_tools(conn)              # 给每个工具做一次安全检查
+
+result = bridge.invoke_tool(
+    conn,
+    tool_name="create_file",
+    args={"path": "/tmp/demo.txt", "content": "hello"},
+)
+# 如果安全门返回 DENY，invoke_tool 会返回
+# {"error": "Tool blocked by security gate", "tool": ...} ——
+# 外部服务器甚至不会被触达。`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  这一行——<code class="text-brand-accent-blue">bridge.invoke_tool</code>——就是"能调用任何工具的 Agent"与"只能调用策略允许的工具的 Agent"之间的分水岭。每一次调用都会发出 <code class="text-brand-accent-blue">maref.mcp.invoke</code> 事件，你可以把它接到审计日志、SIEM 或仪表盘。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">2. MAREF 作为 MCP server —— 治理 Claude Code / Cursor</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  如果你的 Agent 宿主已经会说 MCP，把 MAREF 自己的工具注册表暴露成一个 MCP server 即可。<code class="text-brand-accent-blue">MCPServerAdapter</code> 把 MAREF 的 <code class="text-brand-accent-blue">ToolRegistry</code> 桥接到 MCP 线上协议——<code class="text-brand-accent-blue">list_tools</code> 和 <code class="text-brand-accent-blue">handle_tool_call</code> 就是协议需要的两个方法：
+</p>
+
+<CodeBlock lang="python" title="把 MAREF 注册表暴露为 MCP server" code={`from maref.mcp.router import MCPServerAdapter
+from maref.tools import ToolRegistry
+
+registry = ToolRegistry()                # 你的受治理工具都在这里
+adapter = MCPServerAdapter(registry)
+
+# MCP JSON-RPC 请求进来，受治理的响应出去
+adapter.handle_tool_call("send_email", {"to": "x@example.com"})`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  实践中你通常会把它挂到完整的 <code class="text-brand-accent-blue">MCPServer</code> 实现（<code class="text-brand-accent-blue">maref.integration.mcp_server</code>）后面，那会在工具之上再给你 resources、prompts 和 sampling 回调。MAREF 没有内置 <code class="text-brand-accent-blue">maref mcp serve</code> 这样的 CLI 命令——stdio 入口是一个约 15 行的启动脚本，直接接在真实的 <code class="text-brand-accent-blue">MCPServer</code> API 上：
+</p>
+
+<CodeBlock lang="python" title="mcp_stdio.py —— MAREF stdio 启动器" code={`import json, sys
+from maref.integration.mcp_transport import JSONRPCRequest
+from maref.integration.mcp_server import MCPServer
+
+server = MCPServer(name="maref-mcp-server", security_gate=gate)  # gate: 你的安全门
+# ... server.register_tool(...) 注册受治理工具 ...
+
+for line in sys.stdin:                     # newline-delimited JSON-RPC 2.0
+    msg = json.loads(line)
+    req = JSONRPCRequest(method=msg["method"], params=msg.get("params"), id=msg.get("id", 0))
+    resp = server.handle_request(req)
+    sys.stdout.write(json.dumps({"jsonrpc": resp.jsonrpc, "result": resp.result, "error": resp.error, "id": resp.id}, ensure_ascii=False) + "\n")
+    sys.stdout.flush()`} />
+
+<CodeBlock lang="json" title="Claude Code 配置 —— 指向启动器" code={`{
+  "mcpServers": {
+    "maref": {
+      "command": "python3",
+      "args": ["/path/to/mcp_stdio.py"]
+    }
+  }
+}`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  从那一刻起，当 Claude Code 或 Cursor 调用任何工具，调用都会先经过 MAREF 的治理状态机——策略决策树、安全门、审计追踪——然后才触达外部世界。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">3. 治理真正拦截什么</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  治理不是建议，而是决策。决策树按四层做出——<strong>Rule → Mode → SafetyGate → User</strong>：
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+  <li><strong>硬规则</strong>（绝不碰 <code class="text-brand-accent-blue">/etc</code>）立刻拦截，不咨询模型。</li>
+  <li><strong>当前模式</strong>（只读 / 分诊 / 全权）收窄允许范围。</li>
+  <li><strong>安全门</strong>捕获高风险操作——高爆炸半径、不可信目标、异常模式。</li>
+  <li><strong>人工升级</strong>用于真正危险的情况，有具名审批人、有审计记录。</li>
+</ul>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  又因为每一个决策都按 Agent 签名（Ed25519）并写入审计日志，"这是哪个 Agent 干的？"永远不会成为争论。
+</p>
+
+<hr class="my-12 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">现在就试</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  看到这个闭环运转起来最快的方式是本地 demo——它会启动一个受治理的玩具 Agent 和一个实时仪表盘，让你看着 BLOCK/ALLOW 决策一条条流出来：
+</p>
+
+<CodeBlock lang="bash" title="本地受治理 demo" code={`pip install maref
+maref demo --port 8080
+# 打开 http://localhost:8080 —— 仪表盘实时展示 8 层防御
+# 流水线、信任分和审计日志。`} />
+
+<p class="text-sm text-brand-text-muted">
+  <em>🛡️ 来源：MAREF 源码 —— <code class="text-brand-accent-blue">src/maref/integration/mcp_client.py</code>（MCPClient、MCPServerConfig、register_server）、<code class="text-brand-accent-blue">src/maref/integration/mcp_bridge.py</code>（MCPBridge.discover_tools / invoke_tool）、<code class="text-brand-accent-blue">src/maref/integration/mcp_server.py</code>（MCPServer）、<code class="text-brand-accent-blue">src/maref/mcp/router.py</code>（MCPServerAdapter）。<a href="/zh/integrations/" class="text-brand-accent-blue hover:underline">查看全部集成方式</a>。</em>
+</p>
+
+</BlogLayout>

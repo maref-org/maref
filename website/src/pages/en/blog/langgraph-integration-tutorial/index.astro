@@ -1,0 +1,114 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import CodeBlock from "@/components/ui/CodeBlock.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="Integrating LangGraph with MAREF — Protocol-Level Governance That Works Today"
+  description="LangGraph is the most popular graph-based agent orchestration framework. Here's how to put MAREF governance on LangGraph nodes today — over MCP and A2A — and an honest look at where the native sidecar adapter stands."
+  date="2026-08-14"
+  author="MAREF Engineering"
+  tags={["LangGraph", "tutorial", "A2A", "integration", "agent governance"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  If you're building production agents in 2026, there's a good chance they're a <strong>LangGraph</strong> state graph. Nodes, edges, conditional routing — elegant, testable, and — until you add a governance layer — completely unsupervised. This guide shows the two ways to govern a LangGraph app with MAREF, and it's honest about which is ready today.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  TL;DR: the <strong>protocol-level path (MCP + A2A) is live and tested</strong>; the native <code class="text-brand-accent-blue">LangGraphAdapter</code> documented in the quickstart is on the roadmap, with the AutoGen sidecar adapter already shipped.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">The honest status, first</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  MAREF's <a href="/en/docs/quickstart/" class="text-brand-accent-blue hover:underline">quickstart</a> documents a <code class="text-brand-accent-blue">sidecar.adapters.langgraph.LangGraphAdapter</code> with three methods — <code class="text-brand-accent-blue">evaluate_node_safety</code>, <code class="text-brand-accent-blue">observe_transition</code>, and <code class="text-brand-accent-blue">inject_governance</code>. We want to be direct with you: <strong>that adapter is specified but not yet merged.</strong> The AutoGen adapter (<code class="text-brand-accent-blue">sidecar.adapters.autogen.AutoGenAdapter</code>) is live; LangGraph's native adapter is being built to the same contract.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-8">
+  What that means for you: you should not block on the adapter. The protocol-level integration below uses only shipped, tested code paths and gives you the same governance guarantees today.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Path 1 — Govern tool calls inside a LangGraph node (MCP)</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  LangGraph nodes call tools. Those tools are where the blast radius lives. Wrap them with <code class="text-brand-accent-blue">MCPBridge</code> and every call from any node goes through the security gate — with the same event stream you can feed your audit log:
+</p>
+
+<CodeBlock lang="python" title="LangGraph node behind the MAREF security gate" code={`from langgraph.graph import StateGraph
+from maref.integration.mcp_client import MCPClient, MCPServerConfig
+from maref.integration.mcp_bridge import MCPBridge
+
+client = MCPClient()
+conn = client.register_server(MCPServerConfig(
+    command=["npx", "-y", "@your/tool-server"],
+    transport_type="stdio",
+    server_name="tool-server",
+))
+bridge = MCPBridge(client)                      # wraps calls in the security gate
+
+def tool_node(state):
+    # every node that touches the world goes through governance
+    return bridge.invoke_tool(
+        conn,
+        tool_name=state["tool"],
+        args=state["args"],
+    )
+
+graph = StateGraph(dict)
+graph.add_node("tools", tool_node)
+graph.add_edge("__start__", "tools")`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  A DENY verdict returns <code class="text-brand-accent-blue">&#123;"error": "Tool blocked by security gate", ...&#125;</code> — the external server is never called, and the node's <code class="text-brand-accent-blue">__error__</code> edge or fallback logic can route around it. Your LangGraph topology stays exactly as designed; MAREF just sits at every tool boundary.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Path 2 — Govern whole tasks across agents (A2A)</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  For multi-agent LangGraph deployments — several graphs, maybe a supervisor — the <code class="text-brand-accent-blue">A2ABridge</code> makes MAREF itself an A2A-governed agent that creates, delegates, and halts tasks across the federation:
+</p>
+
+<CodeBlock lang="python" title="MAREF as the governed agent in an A2A federation" code={`from maref_lite.state_machine import GovernanceStateMachine
+from maref.governance.audit import AuditLogger
+from maref.integration.a2a_bridge import A2ABridge
+
+bridge = A2ABridge(
+    state_machine=GovernanceStateMachine(),
+    audit_logger=AuditLogger(log_path="maref-audit.jsonl"),
+    agent_name="langgraph-supervisor",
+)
+
+task_id = bridge.create_task("Summarize Q3 report")    # governed lifecycle
+# another agent can delegate into us:
+bridge.delegate_task(task_id, "https://other-agent.local:8000")
+
+# any authorized human can halt a task outright:
+bridge.force_halt_task(task_id, reason="scope change")`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Every <code class="text-brand-accent-blue">create_task</code>, delegation, and state change is HMAC-signed into the audit log and runs through the same governance state machine — <code class="text-brand-accent-blue">OBSERVE → ANALYZE → EVALUATE → DECIDE → ACT → VERIFY → STABILIZE → REPORT</code>, with <code class="text-brand-accent-blue">HALT</code> reachable by any authorized human or the circuit breaker.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-8">
+  The result: your LangGraph graphs keep their orchestration logic, while MAREF owns the "is this safe?" decision at every boundary — tool calls, inter-agent handoffs, and task lifecycle.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Which path should you pick?</h2>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+  <li><strong>Single graph, several tools</strong> → Path 1 (MCP bridge on tool calls). Minimal change, immediate audit trail.</li>
+  <li><strong>Multiple graphs / supervisor pattern</strong> → Path 2 (A2A). You get task lifecycle governance, delegation, and a kill-switch across the whole fleet.</li>
+  <li><strong>Both</strong> → They compose. MAREF governs tool calls <em>and</em> task orchestration simultaneously — that's the 8-layer architecture working as designed.</li>
+</ul>
+
+<hr class="my-12 border-brand-border" />
+
+<p class="text-sm text-brand-text-muted">
+  <em>🛡️ Sources: MAREF source — <code class="text-brand-accent-blue">src/maref/integration/mcp_bridge.py</code> (MCPBridge.invoke_tool), <code class="text-brand-accent-blue">src/maref/integration/a2a_bridge.py</code> (A2ABridge.create_task / delegate_task / force_halt_task), <code class="text-brand-accent-blue">src/sidecar/adapters/autogen.py</code> (shipped sidecar adapter). LangGraph adapter contract defined in <code class="text-brand-accent-blue">docs/quickstart.md</code> §3.3 (roadmap — AutoGen adapter shipped). <a href="/en/docs/quickstart/" class="text-brand-accent-blue hover:underline">Quickstart</a> · <a href="/en/integrations/" class="text-brand-accent-blue hover:underline">Integrations</a>.</em>
+</p>
+
+</BlogLayout>

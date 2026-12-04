@@ -7,44 +7,44 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 <DocLayout
   locale="en"
   title="Agent Governance — Gray Code FSM"
-  description="A mathematically verifiable governance state machine — TLA+ model-checked, Hamming distance = 1, 10 states, HALT absorbing state."
+  description="A governance state machine verified with TLA+ formal methods — 10 states, Hamming distance = 1, HALT absorbing state."
   section="features"
 >
 
   <!-- Zone 1: Hook -->
   <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-    Safety you can prove.<br />
+    Safety you can verify.<br />
     <span class="text-brand-accent-blue">Not just promise.</span>
   </h1>
   <p class="text-lg text-brand-text-secondary mb-10">
     A governance state machine verified with TLA+ formal methods.
-    Ten states, four bits, zero ambiguity. Every transition model-checked.
+    Ten states, six bits, zero ambiguity. Every transition single-bit by construction.
   </p>
 
   <GrayCodeFSM locale="en" />
 
   <!-- Zone 2: Why it matters -->
-  <div class="my-20 px-6 py-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+  <div class="glass-card my-20 px-6 py-8">
     <p class="text-base text-brand-text-secondary leading-relaxed">
       Every agent framework has a "safety" checkbox. None of them can prove it works.
-      MAREF's governance state machine is the first with TLA+ model checking:
-      <strong class="text-brand-text-primary">five invariants verified, zero unreachable states, every transition deterministic by construction.</strong>
+      MAREF's governance state machine verifies its constitutional red-line invariants with TLA+ model checking:
+      <strong class="text-brand-text-primary">invariants checked across the state space, HALT absorbing, every transition single-bit by construction.</strong>
     </p>
   </div>
 
   <!-- Zone 3: Feature columns -->
   <div class="grid md:grid-cols-3 gap-8 my-20">
-    <div class="p-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+    <div class="glass-card p-8">
       <h3 class="font-semibold text-brand-accent-cyan mb-2">Unambiguous state. Always.</h3>
-      <p class="text-sm text-brand-text-secondary">Four-bit Gray code encoding guarantees Hamming distance = 1 between adjacent states. No transition is ever ambiguous.</p>
+      <p class="text-sm text-brand-text-secondary">Six-bit Gray code encoding guarantees Hamming distance = 1 between adjacent states. No transition is ever ambiguous.</p>
     </div>
-    <div class="p-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+    <div class="glass-card p-8">
       <h3 class="font-semibold text-brand-accent-green mb-2">HALT. And nothing can undo it.</h3>
       <p class="text-sm text-brand-text-secondary">Three consecutive failures trigger an absorbing halt state. No agent, process, or race condition can override it.</p>
     </div>
-    <div class="p-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
-      <h3 class="font-semibold text-brand-accent-purple mb-2">Verified, not assumed.</h3>
-      <p class="text-sm text-brand-text-secondary">Five invariants verified via TLA+ model checking: state reachability, transition determinism, halt absorption, safety gate integrity, and red line immutability.</p>
+    <div class="glass-card p-8">
+      <h3 class="font-semibold text-brand-accent-purple mb-2">Checked, not claimed.</h3>
+      <p class="text-sm text-brand-text-secondary">TLA+ model checking verifies constitutional red-line invariants. Convergence is tracked with a Lyapunov-style heuristic. The claims are reproducible, not asserted.</p>
     </div>
   </div>
 
@@ -54,12 +54,12 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
     <div>
       <h2 class="text-2xl font-bold tracking-tight mb-6">A state machine a mathematician would trust.</h2>
       <p class="text-base text-brand-text-secondary leading-relaxed mb-6">
-        Ten states, each with a 4-bit Gray code encoding. Because adjacent states differ by exactly one bit,
+        Ten states, each with a 6-bit Gray code encoding. Because adjacent states differ by exactly one bit,
         no transition can land in an ambiguous middle ground. TLA+ model checking verified this across
         every possible path. The state space is finite, complete, and fully explored.
       </p>
       <p class="text-sm text-brand-accent-cyan font-code">
-        Formal verification: 5 invariants, 10 states, 0 unreachable states
+        Formal verification: 5 theorems, 10 states, 0 unreachable states
       </p>
     </div>
 
@@ -80,21 +80,21 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 
     <!-- Deep dive 3 -->
     <div>
-      <h2 class="text-2xl font-bold tracking-tight mb-6">Convergence validated over 200 rounds.</h2>
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Convergence that comes with a receipt.</h2>
       <p class="text-base text-brand-text-secondary leading-relaxed mb-6">
-        Lyapunov stability analysis empirically validates that the governance engine converges toward
-        a safer state over 200+ adversarial evolution rounds. Experimental data shows the error rate
-        decreases monotonically — not oscillating, not diverging. The Lyapunov function V(x) = xᵀPx
-        provides a stability framework validated by red-blue adversarial testing.
+        Lyapunov-style convergence monitoring computes a heuristic stability exponent from observed metric history,
+        and the governance engine tracks whether error metrics trend downward over time.
+        It is reproducible runtime telemetry from the public benchmark suite — not an asserted mathematical proof.<br />
+        What is formally verified: the constitutional red-line invariants, checked with TLA+ model checking.
       </p>
       <p class="text-sm text-brand-accent-cyan font-code">
-        Lyapunov function: V(x) = xᵀPx, validated over 200 red-blue evolution rounds
+        Convergence tracking: Lyapunov-style stability exponent from metric history, monotonic downward trend
       </p>
     </div>
   </div>
 
   <!-- Zone 5: Spec sheet -->
-  <div class="my-20 p-8 rounded-xl" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
+  <div class="glass-card my-20 p-8">
     <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-text-muted mb-6">
       Technical Specifications
     </h3>
@@ -102,11 +102,11 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
       <div class="text-brand-text-muted">State machine</div>
       <div class="text-brand-text-primary">10 operational states + HALT absorbing state</div>
       <div class="text-brand-text-muted">Encoding</div>
-      <div class="text-brand-text-primary">4-bit Gray code, Hamming distance = 1</div>
+      <div class="text-brand-text-primary">6-bit Gray code, Hamming distance = 1</div>
       <div class="text-brand-text-muted">Formal methods</div>
       <div class="text-brand-text-primary">TLA+ (Temporal Logic of Actions) model checking</div>
-      <div class="text-brand-text-muted">Verified invariants</div>
-      <div class="text-brand-text-primary">5 — state reachability, transition determinism, halt absorption, safety gate integrity, red line immutability</div>
+      <div class="text-brand-text-muted">Verified properties</div>
+      <div class="text-brand-text-primary">Red-line invariance, safety-gate integrity, audit completeness, HALT absorption</div>
       <div class="text-brand-text-muted">Integration</div>
       <div class="text-brand-text-primary">GovernanceOverlay class, pip install maref</div>
     </div>

@@ -6,7 +6,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 <DocLayout
   locale="en"
   title="Recursive Self-Evolution for AI Agents — Autonomous Improvement"
-  description="Recursive self-evolution lets AI systems improve their own safety, efficiency, and capabilities through autonomous observation, optimization, and convergence cycles. MAREF implements the first production-grade recursive evolution engine with Lyapunov-validated convergence."
+  description="Recursive self-evolution lets AI systems improve their own safety, efficiency, and capabilities through autonomous observation, optimization, and convergence cycles. MAREF implements a recursive evolution engine with Lyapunov-style convergence monitoring."
   section="features"
 >
 
@@ -14,7 +14,8 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   Recursive Self-Evolution for Autonomous AI Systems
 </h1>
 <p class="text-lg text-brand-text-secondary mb-10">
-  A system that protects itself — and gets empirically better at it. MAREF's recursive evolution engine is the first with Lyapunov-validated convergence.
+  A system that protects itself — and gets better at it, measurably. MAREF's recursive evolution
+  engine tracks convergence with a Lyapunov-style heuristic over observed metric history.
 </p>
 
 <div class="my-16 space-y-16">
@@ -44,40 +45,53 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 </div>
 
 <div>
-<h2 class="text-2xl font-bold tracking-tight mb-4">What is Lyapunov convergence and why does it matter?</h2>
+<h2 class="text-2xl font-bold tracking-tight mb-4">What is Lyapunov-style convergence monitoring and why does it matter?</h2>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  Lyapunov stability is a mathematical framework for analyzing whether a dynamic system converges toward a desired state over time. In MAREF, the Lyapunov function V(x) = xᵀPx is used to empirically validate that the governance error rate decreases monotonically across 200+ adversarial evolution rounds.
+  In control theory, Lyapunov stability is a mathematical framework for proving that a dynamic
+  system converges toward a desired state. MAREF adapts the <em>spirit</em> of that idea as a
+  runtime monitoring heuristic: it computes a stability exponent from the observed history of
+  error metrics and watches whether those metrics trend downward over time.
 </p>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  The Lyapunov framework provides a theoretical stability lens, and MAREF validates it empirically through red-blue adversarial testing. Over 200 rounds, the error rate consistently descends — validated by measurement, not assumed by proof. For safety-critical agent deployments, this empirical validation combined with TLA+ model checking of the state machine provides production-grade confidence.
+  This is runtime telemetry, not a formal proof. MAREF does not assert that error rates
+  monotonically decrease — it instruments the metrics and lets the public benchmark suite
+  reproduce the trend. That reproducibility is what makes the claim checkable rather than a
+  marketing assertion, which matters for safety-critical agent deployments.
 </p>
 <p class="text-sm text-brand-accent-cyan font-code">
-  Lyapunov function: V(x) = xᵀPx, empirically validated over 200 adversarial evolution rounds
+  convergence monitoring: heuristic Lyapunov exponent over metric history (see tests/benchmark/)
 </p>
 </div>
 
 <div>
 <h2 class="text-2xl font-bold tracking-tight mb-4">How does red-blue adversarial evolution work?</h2>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  Red-blue evolution pits adversarial attack agents (red) against defensive agents (blue) in structured rounds. Each round has five stages: reconnaissance, exploitation, escalation, persistence, and exfiltration. The red team's attack intensity escalates over 200 rounds, while the blue team learns from each attack and strengthens its defenses.
+  Red-blue evolution pits adversarial attack agents (red) against defensive agents (blue) in
+  structured rounds. Each round has five stages: reconnaissance, exploitation, escalation,
+  persistence, and exfiltration. Red agents probe the defense at a configured level, blue agents
+  learn from each attack and strengthen their defenses, and every round scores detection,
+  mitigation, recovery, and adaptation.
 </p>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  In MAREF's production runs, attack intensity escalated from 2.47 to 18.98 (7.7× increase). The false negative rate (FNR) dropped by 60%. The false positive rate (FPR) dropped by 82%. Every attack made the system statistically stronger.
+  Convergence is monitored rather than assumed: the engine tracks whether error metrics trend
+  downward across rounds and reports the delta, which you can reproduce from the public benchmark suite.
 </p>
 <CodeBlock
   lang="python"
-  title="Running adversarial evolution"
-  code={`from maref import RedBlueEvolution
+  title="Running a red-blue defense round"
+  code={`from maref.redblue import RedBlueEngine, PHASE1_ATTACKS
+from maref.redblue import RedLevel, BlueLevel
 
-evolution = RedBlueEvolution(
-    rounds=200,
-    attack_escalation="adaptive",
-    blue_team_strategy="lyapunov"
+engine = RedBlueEngine()
+result = engine.run_round(
+    round_id="learn-1",
+    phase=1,
+    attack=PHASE1_ATTACKS[0],
+    red_level=RedLevel.R3,
+    blue_level=BlueLevel.B2,
 )
-result = evolution.run()
-print(f"FNR: {result.fnr_delta}%")   # -60%
-print(f"FPR: {result.fpr_delta}%")   # -82%
-print(f"Attack peak: {result.attack_peak}")  # 18.98`}
+
+print(f"defense score: {result.total_score:.0f}/100")`}
 />
 </div>
 
@@ -113,15 +127,14 @@ print(f"Attack peak: {result.attack_peak}")  # 18.98`}
 
 </div>
 
-<div class="my-20 p-8 rounded-xl" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
+<div class="glass-card my-20 p-8">
   <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-text-muted mb-6">Evolution Engine Specifications</h3>
   <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
     <div class="text-brand-text-muted">Type</div><div class="text-brand-text-primary">Recursive Self-Evolution with Red-Blue adversarial training</div>
     <div class="text-brand-text-muted">Self-* components</div><div class="text-brand-text-primary">8 (Observer, Knowledge, Diagnostician, Architect, Executor, Healer, Optimizer, Version)</div>
-    <div class="text-brand-text-muted">Convergence validation</div><div class="text-brand-text-primary">Lyapunov stability analysis (empirical), 5 TLA+ model-checked invariants</div>
-    <div class="text-brand-text-muted">Adversarial rounds</div><div class="text-brand-text-primary">200 (5-stage, escalating intensity)</div>
-    <div class="text-brand-text-muted">FNR reduction</div><div class="text-brand-text-primary">-60%</div>
-    <div class="text-brand-text-muted">FPR reduction</div><div class="text-brand-text-primary">-82%</div>
+    <div class="text-brand-text-muted">Convergence monitoring</div><div class="text-brand-text-primary">Lyapunov-style heuristic exponent over metric history</div>
+    <div class="text-brand-text-muted">Adversarial model</div><div class="text-brand-text-primary">Red-blue rounds, 5 stages, configurable red/blue levels</div>
+    <div class="text-brand-text-muted">Defense scoring</div><div class="text-brand-text-primary">Detection/mitigation/recovery/adaptation, 0-100</div>
     <div class="text-brand-text-muted">Safety constraints</div><div class="text-brand-text-primary">Constitutional Red Lines, Rule Freeze Zone, AST Sandbox, Atomic rollback</div>
   </div>
 </div>

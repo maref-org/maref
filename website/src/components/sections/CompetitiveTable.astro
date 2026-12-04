@@ -52,7 +52,7 @@ const dimensions: Dimension[] = [
   {
     id: "self-evolution",
     name: { en: "Self-Evolution", zh: "自演进" },
-    description: { en: "Lyapunov-validated convergence", zh: "Lyapunov 经验验证的收敛" },
+    description: { en: "Lyapunov-style convergence monitoring", zh: "Lyapunov 式收敛监控" },
   },
   {
     id: "nat-crypto",
@@ -170,17 +170,17 @@ const t = {
     background-color: var(--color-brand-bg-tertiary);
   }
   .row-hover:hover .maref-cell {
-    background: linear-gradient(to bottom, rgba(59,130,246,0.12), rgba(59,130,246,0.04));
+    background: linear-gradient(to bottom, rgba(201,168,76,0.14), rgba(201,168,76,0.05));
   }
   .maref-cell {
-    background: linear-gradient(to bottom, rgba(59,130,246,0.08), rgba(59,130,246,0.02));
+    background: linear-gradient(to bottom, rgba(201,168,76,0.10), rgba(201,168,76,0.03));
     position: relative;
   }
   .maref-cell::after {
     content: '';
     position: absolute;
     inset: 0;
-    border: 1px solid rgba(59,130,246,0.15);
+    border: 1px solid rgba(201,168,76,0.18);
     border-radius: 4px;
     pointer-events: none;
   }

@@ -3,11 +3,11 @@
   "@type": "SoftwareApplication",
   "name": "MAREF",
   "alternateName": "Multi-Agent Recursive Evolution Framework",
-  "description": "Open-source agent governance operating system with TLA+ formal verification, zero-trust identity per agent, runtime guardrails covering 10/10 OWASP Agentic Top 10 risks, cryptographic audit trails, 8-layer defense architecture, and recursive self-evolution with Lyapunov-proven convergence.",
+  "description": "Open-source agent governance operating system with TLA+ formal verification, zero-trust identity per agent, runtime guardrails covering 10/10 OWASP Agentic Top 10 risks, cryptographic audit trails, 8-layer defense architecture, and recursive self-evolution with Lyapunov-style convergence monitoring.",
   "url": "https://maref.cc",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Linux, Windows",
-  "softwareVersion": "0.30.0-GA",
+  "softwareVersion": "0.50.0",
   "license": "Apache-2.0",
   "offers": {
     "@type": "Offer",

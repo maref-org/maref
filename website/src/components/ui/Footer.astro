@@ -1,0 +1,26 @@
+---
+export interface Props {
+  locale: string;
+  zIndex?: boolean;
+}
+
+const { locale, zIndex = false } = Astro.props;
+const styleZ = zIndex ? " position: relative; z-index: 20;" : "";
+const footerStyle = `background-color: var(--surface-reef); border-top: 1px solid rgba(201, 168, 76, 0.25);${styleZ}`;
+---
+
+<footer class="pt-48 pb-120" style={footerStyle}>
+  <div class="mx-auto max-w-(--content-max) px-6">
+    <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
+      <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
+      <p>
+        <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">github.com/maref-org/maref</a>
+        <span class="mx-2">·</span>
+        <a href={`/${locale}/privacy/`} class="hover:text-snow-sheet transition-colors">{locale === "zh" ? "隐私" : "Privacy"}</a>
+        <span class="mx-2">·</span>
+        <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">admin@maref.cc</a>
+      </p>
+      <p>{locale === "zh" ? "Apache-2.0 许可证" : "Apache-2.0 License"}</p>
+    </div>
+  </div>
+</footer>

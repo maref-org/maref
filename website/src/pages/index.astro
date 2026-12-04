@@ -1,75 +1,73 @@
 ---
 import LandingLayout from "@/layouts/LandingLayout.astro";
-import Hero from "@/components/sections/Hero.astro";
-import ProblemStatement from "@/components/sections/ProblemStatement.astro";
+import SceneChain from "@/components/scenechain/SceneChain.astro";
 import SolutionTable from "@/components/sections/SolutionTable.astro";
-import AspirationSection from "@/components/sections/AspirationSection.astro";
-import MarefLiteSection from "@/components/sections/MarefLiteSection.astro";
-import ArchitectureShowcase from "@/components/sections/ArchitectureShowcase.astro";
 import CompetitiveTable from "@/components/sections/CompetitiveTable.astro";
-import GrayCodeFSM from "@/components/animations/GrayCodeFSM/GrayCodeFSM.astro";
-import ConvergenceChart from "@/components/animations/ConvergenceChart/ConvergenceChart.astro";
 import CtaSection from "@/components/sections/CtaSection.astro";
-import DefenseLayers from "@/components/animations/DefenseLayers/DefenseLayers.astro";
-import FeatureCardGrid from "@/components/sections/FeatureCardGrid.astro";
-import GovernanceShowcase from "@/components/animations/GovernanceShowcase/GovernanceShowcase.astro";
+import EvidenceStrip from "@/components/sections/EvidenceStrip.astro";
 ---
 
-<LandingLayout locale="en" title="MAREF" description="MAREF is the open-source agent governance OS with TLA+ formal model checking, zero-trust identity, and runtime guardrails. Put brakes on your AI agents before they break things." showFAQ={true}>
+<!--
+  P4 首页场景链（task #11 骨架）：6 镜头连续飞行（C0 Hero → C1 问题 → C2 答案 → C3 防御 → C4 证据 → C5 行动）。
+  受控动画组件（FSM / Defense / Conv）由整链 timeline 注入子进度；C0/C1/C5 copy 由骨架渲染。
+  场景链后接"深潜"区块（.sc-deep）：SolutionTable（C2 扩展）+ CompetitiveTable（C4 扩展）+ CtaSection 收尾——
+  动画 stage 已占满 viewport，表格无法 overlay，故作为链后独立内容落地规划"4 区块保留"裁决。
+-->
+<LandingLayout
+  locale="en"
+  title="Agent Governance OS for AI Agent Safety"
+  description="MAREF is the open-source agent governance OS with TLA+ formal verification, zero-trust identity, and runtime guardrails. Put brakes on your AI agents before they break things."
+  showFAQ={true}
+>
+  <SceneChain locale="en" />
 
-  <!-- 1. Hero — Pain-focused + user split + privacy trust -->
-  <Hero locale="en" />
-
-
-  <!-- 2. Pain Point — Real incidents -->
-  <ProblemStatement locale="en" />
-
-  <!-- 3. Solution Table — Scenario comparison -->
-  <SolutionTable locale="en" />
-
-  <!-- 4. Aspiration — Discourse power -->
-  <AspirationSection locale="en" />
-
-  <!-- 5. MAREF Lite — Lower barrier -->
-  <MarefLiteSection locale="en" />
-
-  <!-- 6. Product Depth — Architecture + animations (for technical audience) -->
-  <ArchitectureShowcase locale="en" />
-
-  <div class="pb-8 px-6">
-    <div class="mx-auto max-w-(--content-max)">
-      <div class="text-center mb-12">
-        <span class="inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider mb-4" style="background-color: var(--color-brand-accent-blue); color: #fff; opacity: 0.9;">Live: Governing Production Agents</span>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4" style="line-height: 1.8">Every tool call. <br class="hidden md:block" /><span class="text-brand-accent-blue">Every decision. Signed and verified.</span></h2>
-        <p class="text-lg text-brand-text-secondary max-w-2xl mx-auto">
-          MAREF sits between your agents and everything they touch — intercepting threats,
-          cryptographically signing every decision, and evolving defenses in real time.
-        </p>
-      </div>
-      <GovernanceShowcase locale="en" />
+  <div class="sc-deep">
+    <EvidenceStrip locale="en" />
+    <div class="sc-deep__head">
+      <span class="sc-deep__eyebrow">Deeper</span>
+      <h2 class="sc-deep__title">Beyond the film — the full picture.</h2>
+      <p class="sc-deep__sub">The animation showed the shape. The tables show the substance.</p>
     </div>
+    <SolutionTable locale="en" />
+    <CompetitiveTable locale="en" />
+    <CtaSection locale="en" />
   </div>
-
-  <DefenseLayers locale="en" />
-
-  <div class="pb-24 px-6">
-    <div class="mx-auto max-w-(--content-max) text-center">
-      <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">Four technologies. One guarantee: your agents stay safe.</h2>
-      <p class="text-lg text-brand-text-secondary max-w-2xl mx-auto mb-12">
-        Gray Code state machines, 8-layer defense, self-evolving governance, and national-grade cryptography.
-        Pick any three. You won't need the fourth — you'll already be covered.
-      </p>
-      <FeatureCardGrid locale="en" />
-    </div>
-  </div>
-
-  <GrayCodeFSM locale="en" />
-
-  <CompetitiveTable locale="en" />
-
-  <ConvergenceChart locale="en" />
-
-  <!-- Bottom CTA — 3 buttons -->
-  <CtaSection locale="en" />
-
 </LandingLayout>
+
+<style>
+  /* 深潜区块：与场景链尾部衔接的金色玻璃容器，表格复用已金色化的 --color-brand-* token */
+  /* z-index 10 使其浮在场景链 fixed 背景层（.sc-backdrop z1 / .sc-atmo z5）之上，避免内容被背景渐变覆盖 */
+  .sc-deep {
+    position: relative;
+    z-index: 10;
+    background:
+      radial-gradient(1100px 520px at 50% -40px, rgba(201, 168, 76, 0.07), transparent 65%),
+      linear-gradient(180deg, var(--surface-abyss) 0%, var(--surface-trench) 100%);
+  }
+  .sc-deep__head {
+    text-align: center;
+    padding: 5rem clamp(20px, 5vw, 64px) 1rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .sc-deep__eyebrow {
+    font-family: var(--font-family-code);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-brand-accent-purple);
+  }
+  .sc-deep__title {
+    margin: 0.85rem 0 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--color-snow-sheet);
+  }
+  .sc-deep__sub {
+    margin: 0.9rem auto 0;
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-snow-sheet) 60%, transparent);
+  }
+</style>

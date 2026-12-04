@@ -1,0 +1,123 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import CodeBlock from "@/components/ui/CodeBlock.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="MAREF's Performance Numbers Are Public — Here's How We Measure Them"
+  description="Instead of asking you to trust marketing charts, MAREF ships its SLA benchmarks in the repo. Here's every target we assert, the exact command to reproduce them, and what each number means for a production agent."
+  date="2026-08-14"
+  author="MAREF Engineering"
+  tags={["benchmark", "SLA", "performance", "open source", "verification"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  "Fast" is a marketing word. <strong>P95 &lt; 200ms</strong> is a number you can verify. MAREF publishes its enterprise SLA benchmarks as executable test code — not a slide deck. Any engineer can clone the repo, run one command, and see the gates we assert in CI.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  This post lists every performance target MAREF asserts, points at the exact source file, and explains what each one means for a production agent deployment. We'd rather you verify us than trust us.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Reproduce it yourself</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  All targets below are enforced by <code class="text-brand-accent-blue">tests/benchmark/performance_benchmarks.py</code> in the MAREF repository. Clone, install, run:
+</p>
+
+<CodeBlock lang="bash" title="Run MAREF's public SLA benchmarks" code={`git clone https://github.com/maref-org/maref
+cd maref
+pip install -e ".[dev]"
+pytest tests/benchmark/performance_benchmarks.py -v -m benchmark`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-8">
+  Every test is marked <code class="text-brand-accent-blue">benchmark</code> and <code class="text-brand-accent-blue">slow</code> so it's excluded from the fast unit-test suite and run deliberately. If any gate fails, the build fails — these are hard thresholds, not aspirational targets.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">The targets we assert</h2>
+
+<div class="glass-card overflow-x-auto my-6">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="text-left text-brand-text-muted">
+        <th class="p-3 border-b border-brand-border">Metric</th>
+        <th class="p-3 border-b border-brand-border">Target</th>
+        <th class="p-3 border-b border-brand-border">Why it matters</th>
+      </tr>
+    </thead>
+    <tbody class="text-brand-text-secondary">
+      <tr>
+        <td class="p-3 border-b border-brand-border">Screen capture</td>
+        <td class="p-3 border-b border-brand-border">P95 &lt; 200 ms</td>
+        <td class="p-3 border-b border-brand-border">A desktop agent that stalls on screenshots feels broken.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border-b border-brand-border">Safety-gate decision</td>
+        <td class="p-3 border-b border-brand-border">P99 &lt; 10 ms</td>
+        <td class="p-3 border-b border-brand-border">Governance must be invisible at input-event frequency.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border-b border-brand-border">4-tier policy decision tree</td>
+        <td class="p-3 border-b border-brand-border">P95 &lt; 100 ms</td>
+        <td class="p-3 border-b border-brand-border">Rule → Mode → SafetyGate → User must not add perceptible latency.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border-b border-brand-border">Audit-log throughput</td>
+        <td class="p-3 border-b border-brand-border">&gt; 100 ops/s</td>
+        <td class="p-3 border-b border-brand-border">A tamper-evident trail you can actually keep up with.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border-b border-brand-border">State-machine throughput</td>
+        <td class="p-3 border-b border-brand-border">&gt; 500 transitions/s</td>
+        <td class="p-3 border-b border-brand-border">Governance state transitions must scale past burst traffic.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border-b border-brand-border">GC pause</td>
+        <td class="p-3 border-b border-brand-border">&lt; 100 ms</td>
+        <td class="p-3 border-b border-brand-border">Latency spikes from the garbage collector are unacceptable.</td>
+      </tr>
+      <tr>
+        <td class="p-3 border-b border-brand-border">Idle agent footprint</td>
+        <td class="p-3 border-b border-brand-border">&lt; 10 MB object</td>
+        <td class="p-3 border-b border-brand-border">A governance layer shouldn't cost you a VM.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  These are the <strong>assertion targets</strong> shipped in the repo. The benchmark module also sanity-checks the circuit breaker's failure threshold (between 1 and 10 consecutive failures) so auto-isolation triggers before an outage compounds.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Why publish benchmarks as code?</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Three reasons, in decreasing order of self-interest:
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+  <li><strong>Reproducibility.</strong> A benchmark you can't run is a wish. Ours ships in the repo and runs on any CI.</li>
+  <li><strong>Regression protection.</strong> Every PR that would push P99 over 10ms on the safety gate fails CI. Performance can't silently rot.</li>
+  <li><strong>Trust.</strong> We're asking teams to put a governance layer between their agents and the world. We owe them evidence, not adjectives.</li>
+</ul>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">What these numbers do and don't claim</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  What they <strong>do</strong> claim: on the CI hardware, the governance primitives meet these thresholds, and any future commit that breaks them fails the build.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  What they <strong>don't</strong> claim: they are not end-to-end latency measurements of a specific production workload on your hardware. Every deployment has its own network, model latency, and contention. That's precisely why we open the benchmarks — you can adapt them to your environment instead of trusting ours.
+</p>
+
+<hr class="my-12 border-brand-border" />
+
+<p class="text-sm text-brand-text-muted">
+  <em>🛡️ Sources: MAREF repository — <code class="text-brand-accent-blue">tests/benchmark/performance_benchmarks.py</code> (all targets listed above; run via <code class="text-brand-accent-blue">pytest -m benchmark</code>). Project status: 15,000+ tests — <a href="/en/about/" class="text-brand-accent-blue hover:underline">About MAREF</a>. <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="text-brand-accent-blue hover:underline">Run them yourself</a>.</em>
+</p>
+
+</BlogLayout>

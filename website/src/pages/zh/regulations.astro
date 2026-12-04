@@ -1,0 +1,274 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "全球 AI Agent 法规对比：欧盟 vs 中国 vs 美国";
+const description = "EU AI Act、《生成式人工智能服务管理暂行办法》、美国 AI 行政令的横向对比——以及它们对企业 AI Agent 部署意味着什么。";
+const canonical = "/zh/regulations";
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 900px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      全球 AI Agent<br />
+      <span class="text-brand-accent-blue">法规对比</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">EU AI Act、《生成式人工智能服务管理暂行办法》和美国 AI 行政令构成了全球 AI 监管的三极。每套法规对 AI Agent 治理的思路不同——跨地域部署 Agent 的企业需要同时满足三套要求。</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">法规概览</h2>
+      <div class="space-y-6 text-brand-text-secondary">
+        <p>
+          <strong class="text-snow-sheet">EU AI Act</strong>（Regulation (EU) 2024/1689）——全球首部综合性 AI 法规。2024 年 8 月生效，分阶段实施：禁止性实践（第 5 条）2025 年 2 月适用，高风险 AI 系统义务 2026 年 8 月适用。采用风险分级框架：禁止、高风险、有限风险、最低风险。AI Agent 被划入高风险类别时（附件 III 定义的生物识别、关键基础设施、教育、就业、基本服务、执法、移民、司法和民主进程），须承担强制日志、人工监督、透明度和风险管理的义务。由成员国市场监管机构执法，罚款最高可达 €3,500 万或全球年营业额的 7%。
+        </p>
+        <p>
+          <strong class="text-snow-sheet">《生成式人工智能服务管理暂行办法》</strong>——2023 年 8 月 15 日施行。与欧盟的风险分级路径不同，中国监管的是<em>向公众提供生成式 AI 服务的行为</em>，范围以服务定义而非风险定义。核心义务包括算法备案和安全评估（具有舆论属性或社会动员能力的服务）、内容安全（训练数据合法性、禁止非法内容）、按《互联网信息服务深度合成管理规定》进行内容标识，以及及时应急处置。处罚通过《网络安全法》《数据安全法》《个人信息保护法》执行。对于向中国公众生成内容或互动的 AI Agent，该办法在内容溯源层面对提供者施加了最严格的责任。
+        </p>
+        <p>
+          <strong class="text-snow-sheet">美国 AI 行政令</strong>——碎片化、随行政当局更迭而变化的监管格局。拜登行政令 14110（2023 年 10 月）确立了联邦安全测试、内容水印和基础模型报告要求。特朗普行政令 14179（2025 年 1 月）将其废止，转向去监管路线。行政令 14265（2025 年 9 月）推出新框架，强调美国领导力、开源推广和最低联邦干预。在缺乏综合性联邦立法的情况下，美国 AI 监管仍是一个拼凑物：行业监管机构（FTC、EEOC、CFPB、FDA），州级法律（加州、科罗拉多、纽约），以及联邦采购标准。对于 AI Agent，这意味着没有统一的合规清单，但行业和州级要求正在快速增长。
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">十大维度对比</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20">维度</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">EU AI Act</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">中国《暂行办法》</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">美国（行政令）</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">1. 生效时间</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">2024-08-01 生效；禁止性实践 2025-02-02 适用；高风险义务 2026-08-02 适用；GPAI 规则 2025-08-02</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">2023-08-15 施行（2023-07-10 公布，立即生效）</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无统一日期。拜登 14110（2023-10-30）；特朗普 14179（2025-01-23 废止）；特朗普 14265（2025-09-15，当前框架）</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">2. 管辖范围</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">在欧盟市场投放/使用 AI 系统的提供者与部署者；输出在欧盟使用即触发域外管辖</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">境内向公众提供生成式 AI 服务的提供者；境外提供者向境内公众服务也适用</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">行政令约束联邦机构与承包商；私营部门间接影响（FTC 等行业监管）；州法在 CA、CO、NY 等适用</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">3. 高风险分类标准</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 6 条 + 附件 III（生物识别、关键基础设施、教育、就业、基本服务、执法、移民、司法、选举）；附件 I 产品安全组件；提供者自我评估</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无风险分级体系。按是否具有「舆论属性或社会动员能力」区分义务——决定备案与安全评估触发条件</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无联邦法定高风险定义。NIST AI RMF 提供自愿风险框架。行业层面定义（FDA 医疗 AI、ECOA 信贷、FCRA 就业）逐案适用</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">4. 日志保留要求</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 19 条——自动记录事件；≥6 个月保留；系统生命周期内保留。仅高风险系统</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">办法未规定具体天数。《网络安全法》第 21 条——网络日志≥6 个月。投诉处理记录须保留</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无联邦 AI 日志要求。行业记录保存（SEC、FDA、金融监管）。州级 AI 法（CO、CA）开始引入审计链要求</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">5. 人工监督要求</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 14 条——高风险系统须设计为可有效人工监督；部署者须确保自然人理解能力与限制</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无明确 human-in-the-loop 条款。第 4 条（内容安全）+ 第 15 条（应急处置）隐含提供者责任。提供者须对输出负责</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无联邦人工监督强制要求。NIST AI RMF 建议高风险决策采用 human-in-the-loop。行业自律</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">6. 算法备案要求</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无通用备案/注册制度。高风险系统可能需在 EU 数据库注册（视成员国实施）。GPAI 模型无须备案</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 6 条——具有舆论属性/社会动员能力的服务须向网信办算法备案 + 通过安全评估。备案义务包括变更/注销</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无联邦算法备案。建议 NIST Model Card 和 AI 透明度报告。纽约市 Local Law 144 要求招聘 AI 偏见审计 + 通知。科罗拉多 AI 法（2026）引入消费者通知</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">7. 罚款/处罚力度</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 5 条违规：最高 €3,500 万或全球年营业额 7%。其他义务（日志、透明度、监督）：最高 €1,500 万或 3%。取较高者</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">办法未设罚则。依《网络安全法》《数据安全法》《个保法》处罚——责令整改、警告、罚款、暂停、吊销许可证。第 20 条：按有关法律处罚</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无 AI 专门罚则。FTC §5：每次违规最高约 $51,744（2025 通胀调整）。民事罚款。州检察长执行。州侵权法下的集体诉讼责任</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">8. 密码学要求</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">未指定密码算法。要求日志防篡改与数据保护（GDPR 第 32 条）。证据须可验证篡改，算法自由选择</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无通用 AI 密码强制要求。《密码法》要求涉密/关基系统使用国密标准（SM 系列：SM2/SM3/SM4-GCM，GB/T 32918/32905/32907）。信通院评估中日益要求</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无 AI 特定密码要求。联邦系统按 NIST 标准（FIPS 140-3、SP 800 系列）。FISMA 联邦信息安全。联邦承包商受 NIST 密码约束</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">9. 跨境数据传输</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">GDPR 第五章——充分性认定、标准合同条款（SCCs）、有约束力公司规则（BCRs）。Schrems II 后执法严格</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">《数据安全法》（重要数据安全评估）+《个保法》（出境安全评估/SCC/认证）。关基运营者个人信息须境内存储。数据本地化要求强</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无综合性联邦法。CFIUS（外资 AI 国家安全审查）。BIS 出口管制（先进芯片、模型权重）。EU-US 数据隐私框架。州法（CCPA、CPA）增加摩擦</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">10. 开源豁免</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 2(12) 条——开源 AI 组件显著豁免，除非作为付费服务一部分投放市场或被列为高风险。高风险优先</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">办法适用于「向公众提供服务的提供者」。自用/非公众使用可豁免。向公众提供服务的开源项目仍受约束。开源模型提供者法律灰色地带</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">拜登 14110 对双用途基础模型有报告要求，开源豁免存争议。特朗普 14265 倾向鼓励开源、少监管。无法定豁免框架</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">EU AI Act — 深度解读</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">与 AI Agent 相关的核心条款</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">第 12 条——记录保存。</strong>高风险 AI 系统的提供者必须将系统设计为具备自动事件日志能力。这是与 Agent 治理日志最直接对应的条款。</li>
+          <li><strong class="text-snow-sheet">第 13 条——透明度。</strong>高风险系统须设计得足够透明，使部署者能够正确解读和使用输出。对自主 Agent 而言，这意味着 Agent 的决策过程必须在动作层面可审计、可解释。</li>
+          <li><strong class="text-snow-sheet">第 14 条——人工监督。</strong>高风险系统须设计为可实现有效人工监督，包括覆盖或停止系统的能力。这直接对应 Agent 的熔断器、kill-switch 和人工审批门禁。</li>
+          <li><strong class="text-snow-sheet">第 19 条——自动日志。</strong>高风险 AI 系统运行期间必须自动记录事件，保留不少于 6 个月。日志须包含操作者身份、事件时间与系统决策输出。</li>
+          <li><strong class="text-snow-sheet">第 26 条——部署者义务。</strong>部署者须按说明使用系统、监测异常并确保人工监督。对 Agent 部署而言，意味着在定义的治理边界内运行 Agent。</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">对 Agent 治理的影响</h3>
+        <p>当 AI Agent 在附件 III 领域运行时，EU AI Act 将其视为高风险系统。这意味着每个 Agent 动作都必须被记录、签名和可验证。第 14 条的人工监督要求对自主 Agent 尤其有挑战：如果 Agent 在无人确认的情况下行动，如何满足「有效监督」？答案在于<em>抽样式</em>人工复核——将一小部分高风险动作路由给人审，其余由强制规则和不变量治理。MAREF 的 4 级人工复核决策树（宪法 → 邀请 → 门禁 → 人工）正是为此模式设计。</p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">《生成式人工智能服务管理暂行办法》— 深度解读</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">与 AI Agent 相关的具体条款</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">第四条——内容安全。</strong>提供者须确保生成内容符合中国法律、坚持社会主义核心价值观，不得包含违法内容（颠覆国家政权、恐怖主义、仇恨言论、暴力、色情、歧视、虚假信息、侵权）。</li>
+          <li><strong class="text-snow-sheet">第六条——算法备案。</strong>具有「舆论属性或社会动员能力」的服务须向国家网信办备案并开展安全评估。这是在中国部署 AI Agent 最具操作意义的一项义务。</li>
+          <li><strong class="text-snow-sheet">第七条——训练数据。</strong>训练数据来源须合法、尊重知识产权、保护个人信息，不得含有非法信息，并采取有效措施提高训练数据质量和代表性。</li>
+          <li><strong class="text-snow-sheet">第九条——服务协议。</strong>提供者须与注册使用者签订服务协议，履行个人信息保护义务，保障服务安全稳定、持续运行。</li>
+          <li><strong class="text-snow-sheet">第十一条——内容标识。</strong>按《互联网信息服务深度合成管理规定》，AI 生成的图片、视频、音频、文本须标识为 AI 生成。对 AI Agent 而言，每个到达用户的生成输出都必须携带溯源标识。</li>
+          <li><strong class="text-snow-sheet">第十五条——应急处置。</strong>提供者须建立健全机制及时处置违法内容，包括模型优化训练、暂停或终止服务。这对应 Agent 的熔断与 kill-switch 模式。</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">对 Agent 治理的影响</h3>
+        <p>中国的路径以提供者为中心：提供 AI 服务的实体对输出承担全部责任。对 AI Agent 而言，这意味着每个 Agent 动作必须可追溯、每个生成输出必须被标识、提供者必须能够证明内容安全管控。第六条算法备案是三套法规中独有的——它要求结构化提交算法目的、数据与安全治理说明。MAREF 的审计链和宪法式治理为这些备案提供了证据基础。SM 国密要求（通过《密码法》适用于受监管行业）意味着 SM2/SM3/SM4-GCM 支持对中国金融、政府和关键基础设施行业部署必不可少。</p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">美国 AI 行政令 — 深度解读</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">与 AI Agent 相关的核心内容</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">拜登行政令 14110（2023-10，大部分已废止）。</strong>第 4.2 节强制要求双用途基础模型进行安全测试和红队演练，并向商务部报告。第 4.6 节要求联邦机构制定内容认证和水印指引。第 10.1(b) 节要求 NIST 制定 AI 安全标准。虽被废止，其许多原则通过 NIST 指引和行业规范延续至今。</li>
+          <li><strong class="text-snow-sheet">特朗普行政令 14179（2025-01，已废止）。</strong>「消除美国 AI 领导力障碍」。废止 14110，取消 AI 开发者报告要求，指示各机构减少监管壁垒。其短暂存续造成了监管不确定性。</li>
+          <li><strong class="text-snow-sheet">特朗普行政令 14265（2025-09，现行）。</strong>「推进美国人工智能领导力」。建立新框架：促进开源 AI 发展、限制联邦机构施加 AI 专项监管、指示 NIST 以轻触方式更新 AI RMF、强调自愿标准优于强制义务。</li>
+          <li><strong class="text-snow-sheet">NIST AI RMF（美国国家标准与技术研究院）。</strong>美国事实上的治理框架。将 AI 风险管理组织为四个职能：GOVERN（治理）、MAP（映射）、MEASURE（度量）、MANAGE（管理）。虽是自愿标准，但在联邦采购和州立法中被日益引用。</li>
+          <li><strong class="text-snow-sheet">州级监管。</strong>科罗拉多 AI 法（2026）——首部综合性州 AI 法，要求对高风险 AI 系统进行风险评估。加州——拟议的 AI 安全立法（SB 1047 于 2024 被否决，仍在推进）。纽约——纽约市 Local Law 144（招聘 AI 审计要求）。州级拼图扩张速度超过联邦行动。</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">对 Agent 治理的影响</h3>
+        <p>美国对 AI Agent 的监管是三套法规中最不具强制性的，但也是碎片化最严重的。缺乏综合性联邦立法意味着合规分散在行业监管机构（FTC 消费者保护、EEOC 就业、FDA 医疗、CFPB 金融服务）和加速推进的州法浪潮中。对 AI Agent 部署的实际含义：构建<em>可适应</em>的治理——能够在要求演变时满足不同的监管基线。NIST AI RMF 的 GOVERN 职能为组织 Agent 治理控制提供了有用的框架：宪法规则、身份管理、审计链和人工监督都能映射到 GOVERN。MAREF 生成合规报告、产出模型卡、支持红队演练的能力，与 NIST 框架对透明度和测试的强调相一致。</p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">MAREF 合规映射</h2>
+      <p class="text-brand-text-secondary mb-4">MAREF 从底层架构就是作为治理操作系统设计的。其功能直接映射到三套法规的合规义务：</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF 功能</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">EU AI Act</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">中国</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">美国</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">防篡改审计链（Ed25519 + Merkle）</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 12、19 条——记录保存与自动日志</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 4、15 条——内容安全与应急处置可追溯</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN——透明度与问责</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">离线验证 CLI</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 13 条——透明度；第 19 条——日志完整性</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">《数据安全法》——数据本地化与审计就绪</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN——独立验证</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Agent 独立身份（工牌）</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 14、26 条——人工监督与部署者义务</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 9 条——服务协议与责任追溯</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MAP——行为者识别</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">4 级人工复核决策树</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 14 条——人工监督；第 26 条——部署者监控</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 15 条——应急处置与及时干预</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN——human-in-the-loop 对齐</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">自动保留就绪日志</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 19 条——≥6 个月自动事件日志</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">《网络安全法》第 21 条——网络日志保留</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MEASURE——监控与度量</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">SM2/SM3/SM4-GCM 国密</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无直接强制（GDPR 加密即满足）</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">《密码法》——关基/涉密系统须用 SM 系列</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">联邦系统 NIST FIPS 140-3 等效</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">宪法式治理</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 13 条——透明度；第 9 条——风险管理系统</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 4 条——内容安全规则；第 6 条——算法治理</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN——政策、流程、角色</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">安全门禁 / fail-closed 熔断器</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 14 条——人工监督覆盖能力</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 15 条——应急处置与暂停服务</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MANAGE——应急响应规划</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">轨迹捕获 / 决策追溯</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 13 条——透明度；第 12 条——可追溯性</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 4 条——内容溯源；第 11 条——AI 标识</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MEASURE——可追溯与文档化</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">混沌测试 / 红队自动化</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无直接 AI Act 强制（行业最佳实践）</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">第 6 条安全评估义务隐含测试要求</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">拜登 14110 §4.2；NIST AI RMF——测试与评估</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">企业部署建议</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <p>在多个司法管辖区部署 AI Agent 的企业面临三难困境：三套不同的监管框架、三种不同的合规理念、三种不同的执法模式。以下是务实策略：</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">1. 以 EU AI Act 为基线</h3>
+        <p>EU AI Act 是三套法规中最具规定性、执法最全面的。满足其高风险义务（日志、人工监督、透明度、风险管理）将覆盖其他两套法规的大部分非备案要求。如果你符合 EU AI Act 高风险框架，你在中国的内容安全与问责要求以及美国 NIST AI RMF 对齐方面都将处于有利位置。</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">2. 逐层叠加属地合规</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">中国部署：</strong>优先算法备案（网信办）、SM 国密（SM2/SM3/SM4-GCM）、内容安全门禁、按《深度合成规定》进行 AI 标识、数据本地化。算法备案是最紧迫的义务——流程可能耗时数周。</li>
+          <li><strong class="text-snow-sheet">欧盟部署：</strong>确保 Agent 治理框架满足第 12 条（记录保存）、第 13 条（透明度）、第 14 条（人工监督）和第 19 条（自动日志）。准备应对成员国市场监管机构的问询。</li>
+          <li><strong class="text-snow-sheet">美国部署：</strong>对齐 NIST AI RMF（特别是 GOVERN 职能）、准备应对行业监管机构问询（FTC、EEOC、CFPB、FDA 按领域）、监控州级立法动态（科罗拉多 AI 法、加州提案、纽约招聘 AI 法）。若向美国政府销售，还需满足联邦采购要求。</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">3. 统一审计链、统一身份系统</h3>
+        <p>三套法规都需要可追溯性——但在追溯什么、保留多久、用何种密码学保证方面各有不同。共同的解决方案是一条统一的、防篡改的审计链，足够灵活地导出按司法管辖区划分的合规报告。MAREF 的架构恰好提供这一点：一条 Ed25519 签名、Merkle 链接的审计链，可离线验证，外加面向中国部署的 SM2/SM3/SM4-GCM 支持。按 Agent 独立身份确保每个动作都可归因，同时满足欧盟第 26 条（部署者义务）和中国的提供者责任框架。</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">4. 自动化合规报告</h3>
+        <p>手动合规报告无法扩展到多 Agent 系统。MAREF 的宪法式治理持续评估 Agent 动作是否符合策略规则，其轨迹捕获系统记录每个决策。这些数据可以编译为按司法管辖区划分的合规摘要——用于 EU AI Act 合规评估、中国网信办算法备案更新、以及美国 NIST AI RMF 自评估。同一份数据可同时服务于内部审计、外部监管问询和客户尽职调查。</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">5. 持续监控法规演进</h3>
+        <p>三套法规都在变化中。欧盟正在制定 AI 责任指令和行业专项规则。中国正在推动正式的人工智能立法（暂行办法中的「暂行」本身即说明问题）。美国联邦层面的监管方向随行政当局更迭而变化，而州级立法加速推进。企业应构建<em>架构上可适应</em>的治理——规则可在不重构系统的情况下更新，审计基础设施可随监管要求演进。</p>
+      </div>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>

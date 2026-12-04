@@ -1,20 +1,25 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+import Footer from "@/components/ui/Footer.astro";
+import "katex/dist/katex.min.css";
 
 export interface Props {
   title: string;
   description: string;
   locale?: string;
   section?: string; // "features" | "docs"
+  markdown?: boolean; // 长文档 markdown 页面，启用 .doc-content 排版
 }
 
-const {
-  title,
-  description,
-  locale = "en",
-  section = "features",
-} = Astro.props;
+// .astro 页面平铺传 props；markdown 页面把 frontmatter 包在 Astro.props.frontmatter 里
+const props = Astro.props;
+const fm = props.frontmatter ?? {};
+const title = props.title ?? fm.title;
+const description = props.description ?? fm.description;
+const locale = props.locale ?? fm.locale ?? "en";
+const section = props.section ?? fm.section ?? "features";
+const markdown = props.markdown ?? fm.markdown ?? false;
 
 const nav = {
   en: [
@@ -23,6 +28,7 @@ const nav = {
     { href: "/en/features/evolution/", label: "Evolution", section: "features" },
     { href: "/en/features/cryptography/", label: "Cryptography", section: "features" },
     { href: "/en/docs/quickstart/", label: "Quickstart", section: "docs" },
+    { href: "/en/whitepaper/", label: "Whitepapers", section: "docs" },
   ],
   zh: [
     { href: "/zh/features/governance/", label: "治理", section: "features" },
@@ -30,6 +36,7 @@ const nav = {
     { href: "/zh/features/evolution/", label: "演进", section: "features" },
     { href: "/zh/features/cryptography/", label: "密码学", section: "features" },
     { href: "/zh/docs/quickstart/", label: "快速开始", section: "docs" },
+    { href: "/zh/whitepaper/", label: "白皮书", section: "docs" },
   ],
 }[locale];
 
@@ -109,26 +116,12 @@ breadcrumbItems.push({ name: title, href: currentPath });
 
     <!-- Main content -->
     <main class="min-w-0 flex-1 px-6 pt-[16rem] pb-12 lg:px-12">
-      <article class="mx-auto space-y-12" style="max-width: 720px;">
+      <article class={markdown ? "doc-content mx-auto space-y-12" : "mx-auto space-y-12"} style="max-width: 720px;">
         <slot />
       </article>
     </main>
   </div>
 
   <!-- Footer -->
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href={`https://github.com/maref-org/maref`} target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href={`/${locale}/privacy/`} class="hover:text-snow-sheet transition-colors">{locale === "zh" ? "隐私" : "Privacy"}</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">{locale === "zh" ? "联系" : "Contact"}</a>
-        </p>
-        <p>{locale === "zh" ? "Apache-2.0 许可证" : "Apache-2.0 License"}</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>

@@ -14,7 +14,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   Runtime Safety for Multi-Agent Deployments
 </h1>
 <p class="text-lg text-brand-text-secondary mb-10">
-  Runtime guardrails that enforce safety boundaries without blocking legitimate agent activity. MAREF provides the only open-source runtime governance system with formal verification.
+  Runtime guardrails that enforce safety boundaries without blocking legitimate agent activity. MAREF provides an open-source runtime governance system whose state machine is model-checked with TLA+.
 </p>
 
 <div class="my-16 space-y-16">
@@ -45,7 +45,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   <li>Has the circuit breaker been tripped for this agent or action type?</li>
 </ul>
 <p class="text-base text-brand-text-secondary leading-relaxed">
-  This multi-layer check happens in under 50ms per action through the four-level safety decision tree (Rule → Mode → SafetyGate → Human-in-the-loop escalation).
+  This multi-layer check runs within the safety gate's P99 &lt; 10 ms and the decision tree's P95 &lt; 100 ms latency targets, resolving routine decisions automatically and escalating edge cases to human judgment through the four-level safety decision tree (Rule → Mode → SafetyGate → Human-in-the-loop escalation).
 </p>
 </div>
 
@@ -76,25 +76,22 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 <CodeBlock
   lang="python"
   title="SubAgent isolation example"
-  code={`from maref import SubAgent, AgentHandoffProtocol
+  code={`from maref.recursive.agent_handoff import AgentHandoffProtocol, HandoffRequest
+from maref.recursive.agent_handoff import HandoffReason
 
-research_agent = SubAgent(
-    id="researcher-01",
-    context_isolation=True,
-    max_handoffs=3
-)
-code_agent = SubAgent(
-    id="coder-01",
-    context_isolation=True
-)
+handoff = AgentHandoffProtocol()
+handoff.set_trust("researcher-01", "coder-01", trust=0.8)
 
-# Each agent has its own memory, capabilities, and trust state
-# Cross-agent calls require signed handoff protocol
-result = await research_agent.handoff(
-    target=code_agent,
-    task="Implement the verification function",
-    handoff_chain=[research_agent.id]
-)`}
+result = handoff.request_handoff(HandoffRequest(
+    from_agent="researcher-01",
+    to_agent="coder-01",
+    task_context={"task": "Implement the verification function"},
+    reason=HandoffReason.SUBTASK_COMPLETE,
+))
+
+# Handoffs are audited with a signed chain of custody.
+if not result.accepted:
+    handoff.rollback_handoff(result.handoff_id)`}
 />
 </div>
 
@@ -131,26 +128,21 @@ result = await research_agent.handoff(
 <CodeBlock
   lang="python"
   title="Safety gate middleware integration"
-  code={`from maref import SafetyGateV2
+  code={`from maref.recursive.safety_gate_v2 import SafetyGateV2
 
-# Wrap your existing orchestrator
-safety = SafetyGateV2(
-    permission_matrix=my_permissions,
-    circuit_breaker=CircuitBreaker(threshold=3),
-    drift_detector=DriftDetector()
+gate = SafetyGateV2()
+
+# Intercept an agent-to-agent handoff before it executes.
+assessment = gate.validate_handoff(
+    from_agent="researcher-01",
+    to_agent="coder-01",
+    from_capabilities=["search"],
+    to_capabilities=["halt"],
 )
-
-# Intercept agent actions before they reach tools
-for action in agent_actions:
-    decision = await safety.check(action)
-    if decision.allowed:
-        await execute(action)
-    else:
-        await safety.escalate(
-            action,
-            reason=decision.reason,
-            severity=decision.severity
-        )`}
+if assessment.blocked:
+    gate.block(f"blocked: {assessment.reason}")
+else:
+    execute(action)`}
 />
 <p class="text-base text-brand-text-secondary leading-relaxed">
   For a complete walkthrough, see the <a href="/en/docs/quickstart/" class="text-brand-accent-cyan hover:underline">Quickstart guide</a>. For governance fundamentals, see <a href="/en/learn/agent-governance/" class="text-brand-accent-cyan hover:underline">Agent Governance</a>.
@@ -159,15 +151,15 @@ for action in agent_actions:
 
 </div>
 
-<div class="my-20 p-8 rounded-xl" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
+<div class="glass-card my-20 p-8">
   <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-text-muted mb-6">Runtime Safety Specifications</h3>
   <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
     <div class="text-brand-text-muted">Safety model</div><div class="text-brand-text-primary">Zero-trust per-agent with capability isolation</div>
-    <div class="text-brand-text-muted">Decision latency</div><div class="text-brand-text-primary">&#x3C;50ms per action</div>
+    <div class="text-brand-text-muted">Decision latency</div><div class="text-brand-text-primary">Safety gate P99 &#x3C;10 ms; decision tree P95 &#x3C;100 ms</div>
     <div class="text-brand-text-muted">Escalation phases</div><div class="text-brand-text-primary">4: Warning → Sanction → Isolation → HALT</div>
     <div class="text-brand-text-muted">Drift detection</div><div class="text-brand-text-primary">LoRA weight + Ontology embedding, triple divergence metrics</div>
     <div class="text-brand-text-muted">Agent isolation</div><div class="text-brand-text-primary">SubAgent context isolation (Git Worktree-style)</div>
-    <div class="text-brand-text-muted">Cross-framework</div><div class="text-brand-text-primary">LangGraph, CrewAI, AutoGen, Dify, Coze</div>
+    <div class="text-brand-text-muted">Cross-framework</div><div class="text-brand-text-primary">MCP + A2A protocol level today; AutoGen adapter shipped</div>
     <div class="text-brand-text-muted">Communication</div><div class="text-brand-text-primary">A2A v0.3 + MCP dual protocol, signed handoff chain</div>
   </div>
 </div>

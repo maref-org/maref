@@ -1,0 +1,19 @@
+---
+import HeroCore from "./HeroCore";
+
+export interface Props {
+  locale?: string;
+}
+
+const { locale = "zh" } = Astro.props;
+
+const nodeLabels = locale === "zh"
+  ? ["工具", "决策", "交易", "消息", "任务"]
+  : ["tool", "decision", "trade", "message", "task"];
+
+const ariaLabel = locale === "zh"
+  ? "MAREF 治理核心 — 多个智能体接入中央治理中枢，越界动作被拦截"
+  : "MAREF governance core — agents connect to the central governance hub, out-of-bound actions are intercepted";
+---
+
+<HeroCore client:load content={{ ariaLabel, nodeLabels }} />

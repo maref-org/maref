@@ -1,0 +1,298 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "《AI重构中国》12讲 | 从宏观国运到微观个体的完整叙事";
+const description = "硬核数据+第一性原理，拆解AI如何重构中国社会的成本结构。12讲系列覆盖宏观国运、产业链重构、社会治理、个体命运。";
+const canonical = "/zh/courses/ai-reconstruct-china";
+
+const series = [
+  {
+    id: 1,
+    title: "一件T恤的价格旅程",
+    subtitle: "为什么工业革命走到头了？",
+    core: "制造端只占30%，中间环节吃掉70%",
+    evidence: "光大证券/国家统计局/工信部",
+    maref: "中间环节消失后，信任不能靠人传递，必须靠数学验证",
+    duration: "25分钟",
+  },
+  {
+    id: 2,
+    title: "涨工资vs降物价",
+    subtitle: "哪个更能提升14亿人的幸福感？",
+    core: "AI订阅制：100万车5年成本从50万降到1.5万",
+    evidence: "McKinsey 2025/西门子安贝格工厂",
+    maref: "使用比拥有更便宜，但更需要信任",
+    duration: "30分钟",
+  },
+  {
+    id: 3,
+    title: "六维闭环",
+    subtitle: "为什么除了中国，没有其他国家？",
+    core: "能源×算力×制造×数据×安全×空间，中国六维全满",
+    evidence: "国家能源局/中国信通院/联合国产业分类",
+    maref: "Agent之间的信任是第七维——治理维",
+    duration: "35分钟",
+  },
+  {
+    id: 4,
+    title: "马斯克在吹，中国在做",
+    subtitle: "太空数据中心的真相",
+    core: "三体计算星座已发射12颗，北京三阶段规划",
+    evidence: "国星宇航/长征系列/国家航天局",
+    maref: "太空算力需要地面治理基座",
+    duration: "30分钟",
+  },
+  {
+    id: 5,
+    title: "T恤战争的下半场",
+    subtitle: "AI重构制造业成本结构",
+    core: "定制家居渠道端价值占比50-60%",
+    evidence: "行业报告/制造业增加值数据",
+    maref: "自动化生产需要可追溯的审计链",
+    duration: "28分钟",
+  },
+  {
+    id: 6,
+    title: "谁在给AI打工？",
+    subtitle: "数据标注产业的真相",
+    core: "全球数据标注市场2027年达170亿美元",
+    evidence: "麦肯锡/斯坦福AI Index",
+    maref: "数据标注质量需要治理保障",
+    duration: "32分钟",
+  },
+  {
+    id: 7,
+    title: "小城大厂",
+    subtitle: "县域经济的AI逆袭",
+    core: "县域AI应用服务商入池机会",
+    evidence: "414号文件/地方政府政策",
+    maref: "小快轻准的治理工具降低门槛",
+    duration: "25分钟",
+  },
+  {
+    id: 8,
+    title: "你的AI服务商合规吗？",
+    subtitle: "2000家服务商入池倒计时",
+    core: "安全治理是四大硬能力之一",
+    evidence: "工信部414号/OWASP Agentic Top 10",
+    maref: "MAREF是唯一开源全覆盖方案",
+    duration: "30分钟",
+  },
+  {
+    id: 9,
+    title: "当AI开始记账",
+    subtitle: "财务Agent的风险与机遇",
+    core: "财务自动化可降低70%人工错误",
+    evidence: "Gartner/四大会计师事务所报告",
+    maref: "财务Agent需要独立的审计链",
+    duration: "28分钟",
+  },
+  {
+    id: 10,
+    title: "医疗AI的生死线",
+    subtitle: "诊断Agent的治理困境",
+    core: "AI诊断准确率已超人类医生",
+    evidence: "Nature Medicine/柳叶刀",
+    maref: "医疗Agent需要形式化验证",
+    duration: "35分钟",
+  },
+  {
+    id: 11,
+    title: "教育AI的伦理边界",
+    subtitle: "个性化学习的代价",
+    core: "AI教育市场规模2027年达200亿美元",
+    evidence: "麦肯锡/ UNESCO",
+    maref: "学生数据保护需要治理框架",
+    duration: "30分钟",
+  },
+  {
+    id: 12,
+    title: "MAREF：AI中国的操作系统",
+    subtitle: "为什么治理是底层基础设施",
+    core: "OWASP Agentic Top 10全覆盖",
+    evidence: "NIST AI RMF/OWASP/TLA+验证",
+    maref: "治理不是成本，是信任基座",
+    duration: "40分钟",
+  },
+];
+
+const evidenceChains = [
+  { name: "S级（国家级）", count: 12, examples: "国家统计局/工信部/国家能源局" },
+  { name: "A级（权威机构）", count: 18, examples: "麦肯锡/Gartner/光大证券" },
+  { name: "B级（学术/行业）", count: 15, examples: "Nature Medicine/OWASP/NIST" },
+];
+
+const audience = [
+  {
+    title: "创业者",
+    benefit: "找到AI重构产业链的切入点",
+    icon: "M13 10V3L4 14h7v7l9-11h-7z",
+  },
+  {
+    title: "企业主",
+    benefit: "理解AI如何降低70%中间成本",
+    icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+  },
+  {
+    title: "投资人",
+    benefit: "看清六维闭环中的投资机会",
+    icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
+  },
+  {
+    title: "政策研究者",
+    benefit: "掌握AI治理的政策逻辑",
+    icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+  },
+];
+
+const stats = [
+  { value: "12", label: "讲数" },
+  { value: "45+", label: "数据源" },
+  { value: "S/A级", label: "证据等级" },
+  { value: "4-6h", label: "总时长" },
+];
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 1000px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      《AI重构中国》12讲
+    </h1>
+    <p class="text-xl text-brand-text-secondary mb-8">
+      从宏观国运到微观个体的完整叙事
+    </p>
+
+    <div class="bg-surface-secondary rounded-xl p-8 mb-12">
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">核心理念</strong>：不是讲AI技术，是讲"AI如何重构中国社会的成本结构"
+      </p>
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">叙事逻辑</strong>：宏观（为什么）→ 中观（证据）→ 微观（谁被改变）→ 隐线（MAREF是底层操作系统）
+      </p>
+      <p class="text-brand-text-secondary">
+        <strong class="text-snow-sheet">风格调性</strong>：硬核数据 + 第一性原理 + 润物细无声
+      </p>
+    </div>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">系列数据</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((stat) => (
+          <div class="bg-surface-secondary rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-brand-gold mb-2">{stat.value}</div>
+            <div class="text-sm text-brand-text-secondary">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">目标受众</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        {audience.map((a) => (
+          <div class="bg-surface-secondary rounded-xl p-6 flex gap-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-brand-gold/10 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={a.icon} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-snow-sheet mb-1">{a.title}</h3>
+              <p class="text-sm text-brand-text-secondary">{a.benefit}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">系列结构</h2>
+
+      <div class="space-y-4">
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">系列一：宏观叙事（4讲）</h3>
+          <p class="text-brand-text-secondary text-sm">为什么AI是国运之战</p>
+        </div>
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">系列二：产业链重构（4讲）</h3>
+          <p class="text-brand-text-secondary text-sm">AI如何改变制造业、服务业、农业</p>
+        </div>
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">系列三：社会治理（2讲）</h3>
+          <p class="text-brand-text-secondary text-sm">医疗、教育、县域经济</p>
+        </div>
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">系列四：隐线收束（2讲）</h3>
+          <p class="text-brand-text-secondary text-sm">MAREF作为AI中国的操作系统</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">12讲详情</h2>
+      <div class="space-y-6">
+        {series.map((s) => (
+          <div class="bg-surface-secondary rounded-xl p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <div class="text-sm text-brand-gold font-semibold mb-1">第{s.id}讲 · {s.duration}</div>
+                <h3 class="text-xl font-bold text-snow-sheet">{s.title}</h3>
+                <p class="text-brand-text-secondary">{s.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mt-4">
+              <div class="bg-surface-primary rounded-lg p-4">
+                <div class="text-xs text-brand-text-secondary uppercase tracking-wider mb-1">核心论点</div>
+                <p class="text-sm text-snow-sheet">{s.core}</p>
+              </div>
+              <div class="bg-surface-primary rounded-lg p-4">
+                <div class="text-xs text-brand-text-secondary uppercase tracking-wider mb-1">证据来源</div>
+                <p class="text-sm text-snow-sheet">{s.evidence}</p>
+              </div>
+              <div class="bg-surface-primary rounded-lg p-4">
+                <div class="text-xs text-brand-text-secondary uppercase tracking-wider mb-1">MAREF植入</div>
+                <p class="text-sm text-brand-gold">{s.maref}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">证据链体系</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <div class="grid md:grid-cols-3 gap-6">
+          {evidenceChains.map((chain) => (
+            <div class="text-center">
+              <div class="text-3xl font-bold text-brand-gold mb-2">{chain.count}+</div>
+              <div class="font-semibold text-snow-sheet mb-1">{chain.name}</div>
+              <div class="text-sm text-brand-text-secondary">{chain.examples}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-brand-gold/20 to-transparent rounded-xl p-8 border border-brand-gold/30">
+        <h2 class="text-2xl font-bold text-snow-sheet mb-4">开始学习</h2>
+        <p class="text-brand-text-secondary mb-6">
+          12讲系列覆盖宏观国运、产业链重构、社会治理、个体命运，硬核数据+第一性原理，帮你理解AI如何重构中国。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/zh/blog" class="px-6 py-3 bg-brand-gold text-snow-dark font-semibold rounded-lg hover:opacity-90 transition-opacity">
+            查看博客
+          </a>
+          <a href="https://github.com/maref-org/maref" class="px-6 py-3 bg-surface-secondary text-snow-sheet font-semibold rounded-lg hover:bg-surface-primary transition-colors" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

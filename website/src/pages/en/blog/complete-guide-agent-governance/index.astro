@@ -35,7 +35,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
     ISO/IEC 42001:2023, and EU AI Act (2024/1689) Articles 9 and 15.
   </li>
   <li>
-    <strong>Production Evidence.</strong> 11,400+ tests. 200-round red-blue adversarial validation.
+    <strong>Production Evidence.</strong> 15,000+ tests. 200-round red-blue adversarial validation.
     False negative rate (FNR) reduced from 10% to 4% (−60%) and false positive rate (FPR) from 6% to 2% (−67%)
     over 200 self-evolution rounds (MAREF Technical Whitepaper §5). Reproducible governance overhead:
     mean ≈11.4 ms, p99 ≈23.9 ms (2026-07-08 benchmark, <code>python benchmarks/governance_overhead.py</code>).
@@ -395,7 +395,7 @@ print(overlay.get_status())                    # 4.
     </tr>
     <tr class="border-b border-brand-border">
       <td class="py-2 px-4">Test suite</td>
-      <td class="py-2 px-4">11,400+ tests across governance, formal, chaos, redblue, security, compliance</td>
+      <td class="py-2 px-4">15,000+ tests across governance, formal, chaos, redblue, security, compliance</td>
       <td class="py-2 px-4"><code>pytest tests/</code></td>
     </tr>
     <tr class="border-b border-brand-border">
@@ -625,7 +625,7 @@ print(overlay.get_status())                    # 4.
 
 <li>
   <p class="font-bold mb-1">Q: How many tests does MAREF have?</p>
-  <p>A: 11,400+ tests spanning governance, formal (TLA+ model checking), chaos, redblue (200-round adversarial), security, and compliance suites. Run <code>pytest tests/</code>.</p>
+  <p>A: 15,000+ tests spanning governance, formal (TLA+ model checking), chaos, redblue (200-round adversarial), security, and compliance suites. Run <code>pytest tests/</code>.</p>
 </li>
 
 <li>

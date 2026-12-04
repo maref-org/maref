@@ -13,10 +13,22 @@ export interface Props {
 
 const { title, description, ogImage = "/images/og-image.png", locale = "en", canonical, ogType = "website", showFAQ = false } = Astro.props;
 const site = "https://maref.cc";
-const fullUrl = canonical ? `${site}${canonical}` : Astro.url.href;
+const fullUrl = canonical
+  ? `${site}${canonical}${canonical.endsWith("/") ? "" : "/"}`
+  : Astro.url.href;
+const buildDate = new Date().toISOString().slice(0, 10);
 
 const currentPath = Astro.url.pathname;
 const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
+
+// 单语言页面清单：hreflang 不应指向不存在的替代语言页面
+const noZhPaths = ['/whitepaper/convergence/'];
+const noEnPaths = ['/whitepaper/security/', '/proto/animations/'];
+const hasEn = !noEnPaths.includes(pathWithoutLocale);
+const hasZh = !noZhPaths.includes(pathWithoutLocale);
+const enUrl = `${site}/en${pathWithoutLocale}`;
+const zhUrl = `${site}/zh${pathWithoutLocale}`;
+const xDefaultUrl = hasEn ? (pathWithoutLocale === "/" ? site : enUrl) : zhUrl;
 ---
 
 <!doctype html>
@@ -24,9 +36,20 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 主题初始化（防闪烁）：在 CSS 应用前同步 <html> 的 data-theme，默认深色 -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("maref-theme");
+          if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+          else document.documentElement.removeAttribute("data-theme");
+        } catch (e) {}
+      })();
+    </script>
     <title>{title === "MAREF" ? title : `MAREF — ${title}`}</title>
     <meta name="description" content={description} />
-    <meta name="dateModified" content="2026-06-16" />
+    <meta name="dateModified" content={buildDate} />
     <meta name="keywords" content="agent governance, AI agent security, multi-agent system, TLA+ formal verification, zero trust, agent safety, open source governance, MAREF, agent operating system, AI safety framework, OWASP Agentic Top 10, non-human identity, agent runtime security, multi-agent orchestration, agent guardrails, agent identity management, autonomous AI agent safety, LLM agent security, agent supply chain security, agentic AI governance, recursive self-improvement" />
 
     <!-- Google Search Console verification -->
@@ -35,30 +58,39 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
     <!-- Baidu verification -->
     <meta name="baidu-site-verification" content="codeva-UCVMTushOs" />
 
+    <!-- Bing Webmaster Tools verification -->
+    <meta name="msvalidate.01" content="29BDA5D475B85136548F613B222DB3D4" />
+
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={fullUrl} />
     <meta property="og:title" content={title === "MAREF" ? title : `MAREF — ${title}`} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={locale === "zh" ? "zh_CN" : "en_US"} />
     <meta property="og:image" content={`${site}${ogImage}`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@maref_org" />
     <meta name="twitter:image" content={`${site}${ogImage}`} />
+    <!-- twitter:site / twitter:creator 暂缺：MAREF 尚未开设 X 账号，设置不存在的 handle 会误导爬虫，待账号建立后补齐 -->
 
     <!-- Canonical -->
     <link rel="canonical" href={fullUrl} />
 
     <!-- Hreflang — per-page locale alternates -->
-    <link rel="alternate" href={`${site}/en${pathWithoutLocale}`} hreflang="en" />
-    <link rel="alternate" href={`${site}/zh${pathWithoutLocale}`} hreflang="zh" />
-    <link rel="alternate" href={pathWithoutLocale === '/' ? site : `${site}/en${pathWithoutLocale}`} hreflang="x-default" />
+    {hasEn && <link rel="alternate" href={enUrl} hreflang="en" />}
+    {hasZh && <link rel="alternate" href={zhUrl} hreflang="zh" />}
+    <link rel="alternate" href={xDefaultUrl} hreflang="x-default" />
 
     <!-- RSS autodiscovery -->
     <link rel="alternate" type="application/rss+xml" title="MAREF Blog — Agent Governance" href={`${site}/en/feed.xml`} />
     <link rel="alternate" type="application/rss+xml" title="MAREF 博客 — 智能体治理" href={`${site}/zh/feed.xml`} />
+
+    <!-- JSON Feed autodiscovery (LLM/Agent-friendly) -->
+    <link rel="alternate" type="application/feed+json" title="MAREF Blog — Agent Governance" href={`${site}/en/feed.json`} />
+    <link rel="alternate" type="application/feed+json" title="MAREF 博客 — 智能体治理" href={`${site}/zh/feed.json`} />
+
+    <!-- LLM/Agent discovery — llms.txt (GEO L1, 2026-09-05) -->
+    <link rel="describedby" type="text/markdown" href="https://maref.cc/llms.txt" />
+    <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/maref-org/maref/main/llms.txt" title="MAREF Repository — llms.txt" />
+    <link rel="alternate" type="text/markdown" href="https://raw.githubusercontent.com/maref-org/maref/main/README.md" title="MAREF Repository — README.md" />
 
     <!-- Organization Schema -->
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -68,7 +100,7 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
       alternateName: "Multi-Agent Recursive Evolution Framework",
       description: "MAREF — open-source agent governance operating system",
       url: site,
-      logo: `${site}/maref-logo.png`,
+      logo: `${site}/images/maref-logo.svg`,
       sameAs: [
         "https://github.com/maref-org/maref",
         "https://en.wikipedia.org/wiki/Multi-agent_system",
@@ -83,6 +115,26 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
       },
     })} />
 
+    <!-- BreadcrumbList Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: locale === "zh" ? "首页" : "Home",
+          item: site,
+        },
+        ...(pathWithoutLocale !== "/" ? [{
+          "@type": "ListItem",
+          position: 2,
+          name: pathWithoutLocale.split("/").filter(Boolean)[0] || "Page",
+          item: `${site}${pathWithoutLocale}`,
+        }] : []),
+      ],
+    })} />
+
     <!-- SoftwareApplication Schema -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -92,12 +144,40 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
       url: site,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "macOS, Linux, Windows",
+      codeRepository: "https://github.com/maref-org/maref",
+      programmingLanguage: ["Python", "TypeScript"],
+      license: "https://spdx.org/licenses/Apache-2.0",
+      isAccessibleForFree: true,
       offers: {
         "@type": "Offer",
         price: "0",
         priceCurrency: "USD",
       },
     })} />
+
+    <!-- TechArticle Schema (homepage only) — anchors MAREF to authority topics for LLM retrieval (GEO L1) -->
+    {pathWithoutLocale === "/" && <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: title === "MAREF" ? "MAREF: Agent Governance OS for AI Agent Safety" : title,
+      description,
+      url: site,
+      dateModified: buildDate,
+      codeRepository: "https://github.com/maref-org/maref",
+      license: "https://spdx.org/licenses/Apache-2.0",
+      about: [
+        { "@type": "Thing", name: "AI Agent Safety" },
+        { "@type": "Thing", name: "Multi-Agent System Governance" },
+        { "@type": "Thing", name: "OWASP Top 10 for Agentic Applications" },
+        { "@type": "Thing", name: "TLA+ Formal Verification" },
+        { "@type": "Thing", name: "Zero Trust Agent Identity" },
+      ],
+      author: {
+        "@type": "Organization",
+        name: "MAREF",
+        url: site,
+      },
+    })} />}
 
     {showFAQ && <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -124,7 +204,7 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
           name: "Is MAREF production-ready?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. MAREF has 4,300+ tests, 82% code coverage, and implementation completeness across all OWASP Agentic Top 10 categories. It is Apache 2.0 licensed and available on GitHub.",
+            text: "MAREF is Apache 2.0 licensed, open source, and available on GitHub with 15,000+ tests. It maps governance controls to all 10 OWASP Agentic Top 10 risk categories. Run the public benchmark suite yourself to verify its performance claims.",
           },
         },
       ],
@@ -147,16 +227,6 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
       },
     })} />
 
-    <!-- Blocking theme restore — prevents flash of wrong theme -->
-    <script is:inline>
-      (function() {
-        var s = localStorage.getItem("maref-theme");
-        var p = matchMedia("(prefers-color-scheme: light)").matches;
-        if (s === "light" || (!s && p)) {
-          document.documentElement.classList.add("light-theme");
-        }
-      })();
-    </script>
     <!-- Baidu auto-submit -->
     <script is:inline>
       (function() {
@@ -166,25 +236,18 @@ const pathWithoutLocale = currentPath.replace(/^\/(en|zh)\/?/, '/');
         s.parentNode.insertBefore(bp, s);
       })();
     </script>
+    <!-- 自托管访问分析（P0'-1）。合规约定见 /zh/privacy 与 /en/privacy 第 2 节：
+         无 Cookie、尊重 DNT/GPC、localStorage 可永久退出。逻辑与测试见
+         public/beacon.js + test/beacon.test.js。
+         type="module" 天然 defer，不阻塞渲染；is:inline 避免 Astro 打包改写路径。 -->
+    <script type="module" is:inline>
+      import("/beacon.js")
+        .then((m) => m.collect(window))
+        .catch(() => {});
+    </script>
   <slot name="head" />
   </head>
   <body>
     <slot />
-    <script>
-      function updateIcons(light) {
-        document.querySelectorAll("#theme-icon-sun, #theme-icon-moon").forEach((el) => {
-          const show = light ? el.id === "theme-icon-moon" : el.id === "theme-icon-sun";
-          el.classList.toggle("hidden", !show);
-        });
-      }
-      updateIcons(document.documentElement.classList.contains("light-theme"));
-      document.addEventListener("click", (e) => {
-        const btn = e.target.closest("#theme-toggle");
-        if (!btn) return;
-        const light = document.documentElement.classList.toggle("light-theme");
-        localStorage.setItem("maref-theme", light ? "light" : "dark");
-        updateIcons(light);
-      });
-    </script>
   </body>
 </html>

@@ -1,78 +1,297 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
 
 const title = "About";
 const description = "MAREF is the open-source agent governance operating system — TLA+ formal verification, zero-trust identity, runtime guardrails for multi-agent AI systems.";
-const canonical = "/en/about/";
+const canonical = "/en/about";
+
+const milestones = [
+  {
+    tag: "v0.30",
+    date: "2026 · 05",
+    title: "First GA baseline",
+    desc: "The governance runtime goes from concept to a runnable, testable system — with a real, signed audit trail.",
+  },
+  {
+    tag: "v0.34",
+    date: "2026 · 06",
+    title: "Proved, not tested",
+    desc: "TLA+ model checking against constitutional red-line invariants, plus G1–G5 cross-verification on every safety claim.",
+  },
+  {
+    tag: "v0.43",
+    date: "2026 · 07",
+    title: "Open-sourced",
+    desc: "Apache-2.0 release. Recursive self-evolution reaches GA on real metric-driven loops, with Lyapunov-style convergence monitoring.",
+  },
+  {
+    tag: "v0.54",
+    date: "2026 · 08",
+    title: "Production governance loop",
+    desc: "Enterprise value loop, governance gap closure, and cost guardrails — the governance OS closes the loop.",
+  },
+];
+
+const pillars = [
+  {
+    icon: "M4 4h16v16H4V4zm3 3h10M7 10h10M7 13h6",
+    title: "TLA+ model checking",
+    desc: "Not \"we tested it.\" The governance state machine is model-checked against TLA+ specs of its constitutional red-line invariants.",
+  },
+  {
+    icon: "M12 3l8 4v5c0 4.4-3.4 8-8 9-4.6-1-8-4.6-8-9V7l8-4z",
+    title: "8-layer defense architecture",
+    desc: "From prompt injection to rogue agent detection. Defense in depth isn't a feature; it's the architecture.",
+  },
+  {
+    icon: "M12 2v4m0 12v4m-6.9-15.5l3.5 2m6.8 3.5l3.5 2M5.1 19l3.5-2M14.6 9l3.5-2",
+    title: "Recursive self-evolution",
+    desc: "Red-blue adversarial evolution. Defenses harden over time, with Lyapunov-style convergence monitoring of error metrics.",
+  },
+  {
+    icon: "M9 12l2 2 4-4m5.6-2.1A9 9 0 1112 3a9 9 0 015.6 2.1z",
+    title: "Zero-trust identity per agent",
+    desc: "Ed25519 signing for every decision. Every action is cryptographically attributable.",
+  },
+];
 ---
 
 <BaseLayout {title} {description} {canonical}>
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About MAREF",
+  url: "https://maref.cc/en/about/",
+  description,
+  mainEntity: {
+    "@type": "Organization",
+    "@id": "https://maref.cc",
+    name: "MAREF",
+  },
+})} />
 <NavBar locale="en" />
 
-  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
-    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">About <span class="text-brand-accent-blue">MAREF</span></h1>
-    <p class="text-lg text-brand-text-secondary mb-12">Agent governance, rethought from first principles.</p>
+  <main class="relative mx-auto px-6 pt-[16rem] pb-24" style="max-width: 760px;">
+    <div class="about-glow" aria-hidden="true"></div>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">Mission</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-        MAREF makes multi-agent AI systems <strong>provably safe</strong>. Not "we hope it's safe." Not "our red team didn't find anything." <em>Provably</em> safe — using TLA+ formal model checking, Lyapunov-validated stability analysis, and cryptographic audit trails.
+    <!-- C0 品牌声明延伸 -->
+    <div class="relative mb-20">
+      <span class="text-xs font-mono uppercase tracking-[0.24em] text-brand-accent-blue">About MAREF</span>
+      <h1 class="mt-3 text-4xl md:text-5xl font-bold tracking-tight mb-5">
+        Agent governance,<br />
+        <span class="text-brand-accent-blue">rethought from first principles.</span>
+      </h1>
+      <p class="text-lg text-brand-text-secondary leading-relaxed mb-4">
+        From 30 years behind a steadicam on Hollywood sets to building safety systems for AI agents — because when things move fast, safety isn't optional.
       </p>
+      <p class="text-base text-brand-text-muted leading-relaxed">
+        MAREF makes multi-agent AI systems <strong class="text-brand-text-primary">measurably safe</strong>. Not "we hope it's safe." Governed — with TLA+ model checking against constitutional red-line invariants, Lyapunov-style convergence monitoring, and cryptographic audit trails.
+      </p>
+    </div>
+
+    <!-- 时间线（C1 stagger 手法） -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-10">The story so far</h2>
+      <ol class="about-timeline">
+        {milestones.map((m, i) => (
+          <li class="about-timeline__item" data-stagger={i}>
+            <div class="about-timeline__rail" aria-hidden="true">
+              <span class="about-timeline__dot"></span>
+            </div>
+            <div class="glass-card about-timeline__card p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="about-timeline__tag">{m.tag}</span>
+                <span class="text-xs text-brand-text-muted">{m.date}</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">{m.title}</h3>
+              <p class="text-sm text-brand-text-secondary leading-relaxed">{m.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Mission -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Mission</h2>
+      <div class="glass-card p-6">
+        <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+          MAREF makes multi-agent AI systems <strong>measurably safe</strong>. Not "we hope it's safe." Not "our red team didn't find anything." Governed — with TLA+ model checking against constitutional red-line invariants, Lyapunov-style convergence monitoring, and cryptographic audit trails.
+        </p>
+        <p class="text-base text-brand-text-secondary leading-relaxed">
+          We believe that as agents become infrastructure — like databases, networks, and DNS — they need infrastructure-grade governance. Not a bolted-on security scanner. A constitutional layer that every agent, every tool call, every decision passes through.
+        </p>
+      </div>
+    </section>
+
+    <!-- Why governance-first -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Why governance-first?</h2>
+      <div class="glass-card p-6">
+        <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+          Because the data is clear: AvePoint's State of AI 2026 report found that <strong>88.4% of organizations</strong> already had an AI agent-related breach, and <strong>86.9%</strong> delayed AI deployments because their data security and governance weren't ready. Gartner's security-spending forecasts show roughly <strong>17x more</strong> going into AI-amplified security than into securing AI itself.
+        </p>
+        <p class="text-base text-brand-text-secondary leading-relaxed">
+          The market is building agents faster than safety can keep up. MAREF closes that gap — not by slowing development, but by putting guardrails in place so teams can move fast without breaking things.
+        </p>
+      </div>
+    </section>
+
+    <!-- What makes MAREF different -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">What makes MAREF different</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        {pillars.map((p, i) => (
+          <div class="glass-card p-5" data-stagger={i}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" class="mb-3 text-brand-accent-blue">
+              <path d={p.icon} />
+            </svg>
+            <h3 class="font-semibold text-brand-text-primary mb-1.5">{p.title}</h3>
+            <p class="text-sm text-brand-text-secondary leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Project status -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Project status</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+        <div class="glass-card p-5 text-center" data-stagger={0}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-blue);">v0.54</div>
+          <div class="text-xs text-brand-text-muted mt-1">Current release</div>
+        </div>
+        <div class="glass-card p-5 text-center" data-stagger={1}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-cyan);">15,000+</div>
+          <div class="text-xs text-brand-text-muted mt-1">Tests</div>
+        </div>
+        <div class="glass-card p-5 text-center" data-stagger={2}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-purple);">Apache-2.0</div>
+          <div class="text-xs text-brand-text-muted mt-1">License</div>
+        </div>
+        <div class="glass-card p-5 text-center" data-stagger={3}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-green);">TLA+</div>
+          <div class="text-xs text-brand-text-muted mt-1">Model-checked</div>
+        </div>
+      </div>
       <p class="text-base text-brand-text-secondary leading-relaxed">
-        We believe that as agents become infrastructure — like databases, networks, and DNS — they need infrastructure-grade governance. Not a bolted-on security scanner. A constitutional layer that every agent, every tool call, every decision passes through.
+        MAREF is in active development, released under Apache 2.0. Available on GitHub at <a href="https://github.com/maref-org/maref" class="text-brand-accent-blue hover:underline">github.com/maref-org/maref</a>.
       </p>
     </section>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">Why governance-first?</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-        Because the data is clear: 88% of organizations already had an AI agent security incident. 94% don't have a mature strategy. Companies spend 17x more on "AI-powered security" than on "securing AI itself."
-      </p>
-      <p class="text-base text-brand-text-secondary leading-relaxed">
-        The market is building agents faster than safety can keep up. MAREF closes that gap — not by slowing development, but by putting guardrails in place so teams can move fast without breaking things.
-      </p>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">What makes MAREF different</h2>
-      <ul class="space-y-4 text-base text-brand-text-secondary leading-relaxed">
-        <li><strong class="text-brand-text-primary">TLA+ formal model checking</strong> — Governance state transitions are model-checked against 5 verified invariants.</li>
-        <li><strong class="text-brand-text-primary">8-layer defense architecture</strong> — From prompt injection to rogue agent detection. Defense in depth isn't a feature; it's the architecture.</li>
-        <li><strong class="text-brand-text-primary">Recursive self-evolution</strong> — The system gets empirically safer over time. FNR -60% over 200 rounds, Lyapunov-validated convergence.</li>
-        <li><strong class="text-brand-text-primary">Zero-trust identity per agent</strong> — Ed25519 signing for every decision. Every action is cryptographically attributable.</li>
-        <li><strong class="text-brand-text-primary">National-grade cryptography</strong> — SM2/SM3/SM4-GCM for compliance with Chinese regulations (GB/T 32918, etc.).</li>
-      </ul>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">Project status</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed">
-        MAREF is in active development, released under Apache 2.0. 11,416 tests, 36.1% coverage (target 85%). Available on GitHub at <a href="https://github.com/maref-org/maref" class="text-brand-accent-blue hover:underline">github.com/maref-org/maref</a>.
-      </p>
-    </section>
-
-    <section>
-      <h2 class="text-2xl font-bold tracking-tight mb-4">Contact</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed">
-        Technical support: <a href="mailto:admin@maref.cc" class="text-brand-accent-blue hover:underline">admin@maref.cc</a>
-      </p>
+    <!-- Contact -->
+    <section class="relative">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">Contact</h2>
+      <div class="glass-card p-6">
+        <p class="text-base text-brand-text-secondary leading-relaxed">
+          Technical support: <a href="mailto:admin@maref.cc" class="text-brand-accent-blue hover:underline">admin@maref.cc</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/en/privacy/" class="hover:text-snow-sheet transition-colors">Privacy</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">Contact</a>
-        </p>
-        <p>Apache-2.0 License</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>
+
+<style>
+  /* 品牌氛围光晕 */
+  .about-glow {
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 30%, rgba(201, 168, 76, 0.14), transparent 65%);
+    filter: blur(30px);
+  }
+
+  /* 时间线 */
+  .about-timeline__item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+  .about-timeline__item:last-child { padding-bottom: 0; }
+  .about-timeline__rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .about-timeline__rail::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: -28px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(201, 168, 76, 0.45), rgba(201, 168, 76, 0.08));
+  }
+  .about-timeline__item:last-child .about-timeline__rail::before { display: none; }
+  .about-timeline__dot {
+    position: relative;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-brand-accent-blue);
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.18);
+  }
+  .about-timeline__tag {
+    font-family: var(--font-family-code);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--color-brand-accent-blue);
+    padding: 2px 8px;
+    border: 1px solid rgba(201, 168, 76, 0.35);
+    border-radius: 999px;
+  }
+  .about-timeline__card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .about-timeline__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* C1 stagger 渐入 */
+  [data-stagger] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease var(--stagger-delay, 0s), transform 0.6s ease var(--stagger-delay, 0s);
+  }
+  [data-stagger].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-stagger] { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-stagger]"));
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = e.target.getAttribute("data-stagger");
+          e.target.style.setProperty("--stagger-delay", (idx * 80) + "ms");
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>

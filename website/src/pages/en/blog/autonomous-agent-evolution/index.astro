@@ -5,7 +5,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <BlogLayout
   locale="en"
   title="Autonomous Agent Evolution — Safe Recursive Self-Improvement for AI Systems"
-  description="Recursive self-evolution for AI agents: how Lyapunov-validated convergence, red-blue adversarial training, and constitutional safety constraints enable autonomous improvement without runaway risk."
+  description="Recursive self-evolution for AI agents: how Lyapunov-style convergence monitoring, red-blue adversarial training, and constitutional safety constraints enable autonomous improvement without runaway risk."
   date="2026-06-23"
   author="MAREF Engineering"
   tags={["recursive self-evolution", "autonomous AI", "red-blue training", "adversarial robustness"]}
@@ -15,7 +15,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
   Autonomous self-improvement is the holy grail of AI operations — a system that gets better at its job
   without human intervention for every cycle. But self-modifying AI code is also the most dangerous
   capability you can give an agent. MAREF's recursive evolution engine solves this tension with
-  Lyapunov-validated convergence guarantees and multi-layer safety constraints.
+  Lyapunov-style convergence monitoring and multi-layer safety constraints.
 </p>
 
 <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">What is recursive self-evolution for AI agents?</h2>
@@ -35,24 +35,25 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
   covers the full architecture.
 </p>
 
-<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">How does Lyapunov convergence guarantee safe evolution?</h2>
+<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">How does Lyapunov-style convergence monitoring track safe evolution?</h2>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  The fundamental challenge with autonomous self-improvement is proving that the system is actually
-  getting better — not just changing. MAREF uses Lyapunov stability analysis, a mathematical framework
-  from control theory, to prove that the governance error rate decreases monotonically toward a provable
-  minimum.
+  The fundamental challenge with autonomous self-improvement is verifying that the system is actually
+  getting better — not just changing. In control theory, Lyapunov stability is a framework for proving
+  that a dynamic system converges toward a desired state. MAREF adapts the <em>spirit</em> of that idea
+  as a runtime monitoring heuristic: it computes a stability exponent from the observed history of
+  error metrics and watches whether those metrics trend downward over time.
 </p>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  The Lyapunov function V(x) = xᵀPx guarantees that V̇(x) ≤ -α‖x‖² — meaning the system converges
-  exponentially toward a safer state. This is not "empirically better" (a chart trending downward
-  that could reverse). It is a <strong class="text-brand-text-primary">mathematical guarantee</strong>
-  that the system is converging, not oscillating or diverging.
+  This is runtime telemetry, not a formal proof. MAREF does not assert that error rates monotonically
+  decrease — it instruments the metrics and lets the public benchmark suite reproduce the trend. That
+  reproducibility is what makes the claim checkable rather than a marketing assertion, which matters for
+  safety-critical agent deployments.
 </p>
 
 <p class="text-sm text-brand-accent-cyan font-code mb-4">
-  Lyapunov function: V(x) = xᵀPx, V̇(x) ≤ -α‖x‖² → exponential convergence proven
+  convergence monitoring: heuristic Lyapunov exponent over metric history (see tests/benchmark/)
 </p>
 
 <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">How does red-blue adversarial evolution make agents stronger?</h2>
@@ -65,22 +66,24 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 </p>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  In production runs, attack intensity escalated from 2.47 to 18.98 (a 7.7× increase) over 200 rounds.
-  The false negative rate dropped by 60%. The false positive rate dropped by 82%. Every attack made
-  the system statistically stronger — a property verified by the Lyapunov framework.
+  Convergence is monitored rather than assumed: the engine tracks whether error metrics trend
+  downward across rounds and reports the delta, which you can reproduce from the public benchmark suite.
 </p>
 
-<div class="my-8 p-4 rounded-lg" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
-<pre class="text-sm font-code text-brand-text-secondary"><code>from maref import RedBlueEvolution
+<div class="glass-card my-8 p-4">
+<pre class="text-sm font-code text-brand-text-secondary"><code>from maref.redblue import RedBlueEngine, PHASE1_ATTACKS
+from maref.redblue import RedLevel, BlueLevel
 
-evolution = RedBlueEvolution(
-    rounds=200,
-    attack_escalation="adaptive",
-    blue_team_strategy="lyapunov"
+engine = RedBlueEngine()
+result = engine.run_round(
+    round_id="learn-1",
+    phase=1,
+    attack=PHASE1_ATTACKS[0],
+    red_level=RedLevel.R3,
+    blue_level=BlueLevel.B2,
 )
-result = evolution.run()
-print("FNR delta:", result.fnr_delta, "%")   # -60%
-print("FPR delta:", result.fpr_delta, "%")   # -82%</code></pre>
+
+print(f"defense score: &#123;result.total_score:.0f&#125;/100")</code></pre>
 </div>
 
 <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">What safety constraints prevent runaway self-improvement?</h2>

@@ -3,15 +3,32 @@ import GrayCodeFSM from "./GrayCodeFSM";
 
 export interface Props {
   locale?: string;
+  scrollDriven?: boolean;
+  /** 受控模式：由首页场景链总线注入进度（方案 A） */
+  controlled?: boolean;
 }
 
-const { locale = "en" } = Astro.props;
+const { locale = "en", scrollDriven = false, controlled = false } = Astro.props;
 
 const content = locale === "zh" ? {
   badge: "治理状态机",
   title: "Gray Code 有限状态机",
   subtitle: "每步跳转汉明距离 = 1，数学可验证的治理状态转换",
+  scrollHint: "向下滚动",
   stateNames: ["初始", "引导", "加载", "校验", "认证", "运行", "监控", "演进", "检查点", "终止"],
+  stateBlurbs: [
+    "系统冷启动，等待第一个治理指令。",
+    "引导程序建立最小可信上下文。",
+    "加载策略与权限白名单。",
+    "校验每步操作的签名与授权范围。",
+    "确认 Agent 身份，进入可执行区。",
+    "常规操作自动放行，无需人工介入。",
+    "持续观测行为，捕捉越界迹象。",
+    "收集反馈，向收敛方向自我优化。",
+    "聚合审计摘要，形成可验证快照。",
+    "检测到连续失败，进入吸收态 HALT。",
+  ],
+  copyOf: "/ 10",
   legendCurrent: "当前状态",
   legendPath: "跳转路径",
   legendHalt: "吸收态 HALT",
@@ -19,11 +36,26 @@ const content = locale === "zh" ? {
   autoPlay: "自动",
   step: "步进 →",
   reset: "重置",
+  bottomBar: "格雷码  ·  汉明距离 = 1  ·  可证收敛",
 } : {
   badge: "Governance FSM",
   title: "Gray Code State Machine",
   subtitle: "Hamming distance = 1 on every transition. Mathematically verifiable governance.",
+  scrollHint: "scroll to fly in",
   stateNames: ["INIT", "BOOTSTRAP", "LOAD", "VERIFY", "ATTEST", "OPERATE", "MONITOR", "EVOLVE", "CHECKPOINT", "HALT"],
+  stateBlurbs: [
+    "Cold start; awaiting the first governance instruction.",
+    "Bootstrap builds a minimal trusted context.",
+    "Policy and permission allowlists load.",
+    "Every action's signature and scope is checked.",
+    "Agent identity confirmed; execution enabled.",
+    "Routine actions auto-approve; no human in the loop.",
+    "Behavior monitored; anomalies flagged.",
+    "Feedback collected; optimizes toward convergence.",
+    "Audit digest aggregated into a verifiable snapshot.",
+    "Repeated failures absorbed; the system locks down.",
+  ],
+  copyOf: "/ 10",
   legendCurrent: "Current State",
   legendPath: "Transition Path",
   legendHalt: "Absorbing HALT",
@@ -31,7 +63,8 @@ const content = locale === "zh" ? {
   autoPlay: "Auto",
   step: "Step →",
   reset: "Reset",
+  bottomBar: "6-BIT GRAY CODE  ·  HAMMING DISTANCE = 1  ·  PROVABLE CONVERGENCE",
 };
 ---
 
-<GrayCodeFSM client:visible content={content} />
+<GrayCodeFSM client:visible content={content} scrollDriven={scrollDriven} controlled={controlled} />

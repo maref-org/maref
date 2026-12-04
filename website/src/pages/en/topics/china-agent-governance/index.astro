@@ -1,0 +1,253 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "China Agent Governance Policy Topic | From Model Race to Governance Race";
+const description = "In-depth analysis of China's AI Agent governance policy framework: Policy 414, Agent Regulation Implementation Opinion, Longgang incident analysis. Investment research + policy interpretation + technical governance.";
+const canonical = "/en/topics/china-agent-governance";
+
+const keyData = [
+  { value: "¥50B", label: "2026 Agent Service Market TAM" },
+  { value: "¥150B", label: "2028 Baseline Scenario TAM" },
+  { value: "60-80%", label: "Security Governance Gross Margin" },
+  { value: "CAGR 73%", label: "Market Compound Growth Rate" },
+];
+
+const investmentRatings = [
+  { name: "Security Governance", rating: "Strong Buy", score: "9.0", logic: "Policy-mandated demand + high margin + supply scarcity" },
+  { name: "Compliance Audit", rating: "Strong Buy", score: "8.5", logic: "2000 provider mandatory assessment + qualification barrier" },
+  { name: "Compute Infrastructure", rating: "Buy", score: "8.5", logic: "Compute vouchers + Token subsidies + domestic substitution" },
+  { name: "Model Services", rating: "Buy", score: "7.0", logic: "Zhipu AI/DeepSeek benefits, price war compresses margin" },
+  { name: "Agent Frameworks", rating: "Hold", score: "5.5", logic: "LangGraph/CrewAI mature ecosystem, weak governance layer" },
+  { name: "System Integration", rating: "Hold", score: "5.0", logic: "Project-based revenue, low margin, long payment cycle" },
+  { name: "Token Economy", rating: "Avoid", score: "3.0", logic: "10B Token only worth ¥1K-49K, subsidies unsustainable" },
+];
+
+const policyFramework = [
+  {
+    level: "Top",
+    name: "National Strategy (2024-2025)",
+    items: ["15th Five-Year Plan: AI+ Action", "State Council AI+ Implementation Opinion"],
+    impact: "Provides 'policy option' for Agent industry — long-term policy backing even with short-term losses",
+  },
+  {
+    level: "Middle",
+    name: "Industry Regulation + Cultivation (2026)",
+    items: ["Agent Regulation Implementation Opinion (2026.5.8)", "MIIT Policy 414 (2026.8.31)"],
+    impact: "'No governance, no Agent' becomes industry iron rule",
+  },
+  {
+    level: "Bottom",
+    name: "Local Execution (2026-2027)",
+    items: ["Shenzhen Longgang 'Long AI Enterprise' incident", "Provincial/city pilot zone provider pool construction"],
+    impact: "Policy execution speed far exceeds governance capability building",
+  },
+];
+
+const longgangEvent = {
+  title: "Longgang 'Long AI Enterprise' Incident Analysis",
+  stats: [
+    { value: "1000+", label: "Enterprise Agent Deployments" },
+    { value: "¥100B+", label: "Token Subsidies" },
+    { value: "¥30B", label: "Orders On-site Push" },
+    { value: "7/10", label: "Fatal Compliance Gaps" },
+  ],
+  risks: [
+    "R₀ = 6.33: Error reproduction basic number, far exceeds safety threshold 1.0",
+    "4.7s: Cascade collapse median time, human admins cannot react",
+    "17x: Local deviation amplification, single Agent 3% deviation reaches 52% after multi-agent propagation",
+  ],
+};
+
+const timeline = [
+  { date: "2024-2025", event: "National Strategy: 15th Five-Year Plan + AI+ Action" },
+  { date: "2026-05-08", event: "Agent Regulation Implementation Opinion released" },
+  { date: "2026-08-31", event: "MIIT Policy 414 released" },
+  { date: "2026-12-01", event: "First batch provider pool submission deadline" },
+  { date: "End 2026", event: "National target: 2000+ providers" },
+  { date: "End 2027", event: "National target: 3000+ providers" },
+];
+
+const risks = [
+  "Policy execution below expectations: Local 'quantity over quality', 2000 pool quality uneven",
+  "Major security incident: Longgang-level cascade collapse could trigger full regulatory tightening",
+  "Technology maturity insufficient: MAREF and governance frameworks still experimental, lacking large-scale production validation",
+  "Vendor Lock-in: Closed-source platforms have strong governance but high lock-in",
+  "International competition: EU AI Act enforcement stronger than China, may form compliance barriers",
+];
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 1000px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      China Agent Governance Policy
+    </h1>
+    <p class="text-xl text-brand-text-secondary mb-8">
+      From Model Race to Governance Race
+    </p>
+
+    <div class="bg-surface-secondary rounded-xl p-8 mb-12">
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">Core Thesis</strong>: China's Agent industry is transitioning from 'technology hotspot' to 'policy governance cycle'. Policy 414 converts governance requirements into commercial opportunities.
+      </p>
+      <p class="text-brand-text-secondary">
+        <strong class="text-snow-sheet">Report Date</strong>: September 7, 2026 | <strong class="text-snow-sheet">Coverage</strong>: AI Application Service Chain
+      </p>
+    </div>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Key Metrics</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {keyData.map((item) => (
+          <div class="bg-surface-secondary rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-brand-gold mb-2">{item.value}</div>
+            <div class="text-sm text-brand-text-secondary">{item.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Investment Ratings</h2>
+      <div class="bg-surface-secondary rounded-xl p-6 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-brand-text-secondary border-b border-surface-primary">
+              <th class="pb-3 font-semibold">Sector</th>
+              <th class="pb-3 font-semibold">Rating</th>
+              <th class="pb-3 font-semibold">Score</th>
+              <th class="pb-3 font-semibold">Core Logic</th>
+            </tr>
+          </thead>
+          <tbody>
+            {investmentRatings.map((item) => (
+              <tr class="border-b border-surface-primary">
+                <td class="py-4 font-semibold text-snow-sheet">{item.name}</td>
+                <td class="py-4">
+                  <span class={`px-2 py-1 rounded text-xs font-semibold ${
+                    item.rating === 'Strong Buy' ? 'bg-green-500/20 text-green-400' :
+                    item.rating === 'Buy' ? 'bg-blue-500/20 text-blue-400' :
+                    item.rating === 'Hold' ? 'bg-yellow-500/20 text-yellow-400' :
+                    'bg-red-500/20 text-red-400'
+                  }`}>
+                    {item.rating}
+                  </span>
+                </td>
+                <td class="py-4 text-brand-gold font-bold">{item.score}</td>
+                <td class="py-4 text-brand-text-secondary">{item.logic}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Policy Framework: Three-Layer Model</h2>
+      <div class="space-y-6">
+        {policyFramework.map((layer) => (
+          <div class="bg-surface-secondary rounded-xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 bg-brand-gold/20 text-brand-gold rounded-full text-sm font-semibold">
+                {layer.level}
+              </span>
+              <h3 class="text-xl font-bold text-snow-sheet">{layer.name}</h3>
+            </div>
+            <ul class="space-y-2 mb-4">
+              {layer.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-gold mt-1">•</span>
+                  <span class="text-brand-text-secondary">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="text-sm text-brand-gold bg-surface-primary rounded-lg p-3">
+              Investment Impact: {layer.impact}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Longgang Incident Analysis</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <h3 class="text-2xl font-bold text-snow-sheet mb-6">{longgangEvent.title}</h3>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {longgangEvent.stats.map((stat) => (
+            <div class="bg-surface-primary rounded-lg p-4 text-center">
+              <div class="text-2xl font-bold text-amber-400 mb-1">{stat.value}</div>
+              <div class="text-xs text-brand-text-secondary">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <h4 class="font-semibold text-snow-sheet mb-4">Risk Indicators</h4>
+        <div class="space-y-3">
+          {longgangEvent.risks.map((risk) => (
+            <div class="flex items-start gap-3 bg-surface-primary rounded-lg p-4">
+              <svg class="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
+              <span class="text-brand-text-secondary text-sm">{risk}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Policy Timeline</h2>
+      <div class="relative">
+        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-gold/30"></div>
+        <div class="space-y-6">
+          {timeline.map((item, i) => (
+            <div class="flex gap-6 items-start">
+              <div class="relative z-10 w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-sm font-bold text-snow-dark">
+                {i + 1}
+              </div>
+              <div class="bg-surface-secondary rounded-xl p-5 flex-1">
+                <div class="text-brand-gold font-semibold mb-1">{item.date}</div>
+                <div class="text-snow-sheet">{item.event}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Risk Factors</h2>
+      <div class="bg-surface-secondary rounded-xl p-6">
+        <div class="space-y-3">
+          {risks.map((risk, i) => (
+            <div class="flex items-start gap-3">
+              <span class="text-amber-400 font-bold">{i + 1}.</span>
+              <span class="text-brand-text-secondary">{risk}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-brand-gold/20 to-transparent rounded-xl p-8 border border-brand-gold/30">
+        <h2 class="text-2xl font-bold text-snow-sheet mb-4">Deep Research</h2>
+        <p class="text-brand-text-secondary mb-6">
+          This topic is based on five-dimensional cross-validation of the Longgang 'Long AI Enterprise' incident (theory × case × experiment × data × current state), covering China's AI Agent policy framework, technical governance ecosystem, and industry chain investment opportunities.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/en/case-studies/maref-414-policy" class="px-6 py-3 bg-brand-gold text-snow-dark font-semibold rounded-lg hover:opacity-90 transition-opacity">
+            MAREF × 414 Policy
+          </a>
+          <a href="/en/blog" class="px-6 py-3 bg-surface-secondary text-snow-sheet font-semibold rounded-lg hover:bg-surface-primary transition-colors">
+            View Blog
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

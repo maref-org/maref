@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "品牌";
+const description = "MAREF 是什么、名字的由来，以及项目背后的设计语言。Apache-2.0 开源。";
+const canonical = "/zh/brand";
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      <span class="text-brand-accent-blue">MAREF</span> 品牌。
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">我们构建什么、名字从哪来、我们怎么谈它。</p>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">MAREF 是什么</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        <strong>MAREF</strong> —— <strong>Multi-Agent Recursive Evolution Framework（多智能体递归演进框架）</strong>——是开源的 Agent 治理操作系统。它让多智能体 AI 系统变得<em>被治理</em>：TLA+ 对宪法红线不变量做模型检验、Lyapunov 式收敛监控、每个 Agent 的 Ed25519 身份，以及密码学审计追踪。
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        定位是刻意的：治理不是 MAREF 的一个功能，治理<em>就是</em> MAREF。每一个 Agent、每一次工具调用、每一个决策，都要经过一个宪法层。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">名字的由来</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        名字里的三个词，对应我们提出的三个主张：
+      </p>
+      <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+        <li><strong>Multi-Agent（多智能体）</strong>——为整群 Agent 而建，不是单个聊天机器人。治理要能跨联邦扩展。</li>
+        <li><strong>Recursive（递归）</strong>——系统通过红蓝对抗演进随时间硬化，收敛是被监控的，而非被假设的。</li>
+        <li><strong>Evolution（演进）</strong>——在约束下自改进，而不是失控的涌现。</li>
+      </ul>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        "Mar"同时也呼应贯穿整个品牌的深海意象：治理就像让深处的东西不被压垮的那道压强。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">设计语言</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        视觉身份建立在深海配色之上——站点用 CSS 变量运行，你可以把同样的 token 复用到自己的 MAREF 相关工具上：
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4 mb-6">
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--color-brand-accent-blue);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">强调蓝</p>
+          <p class="text-xs text-brand-text-muted">主操作、链接、高亮</p>
+        </div>
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--color-brand-accent-cyan);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">强调青</p>
+          <p class="text-xs text-brand-text-muted">次协议强调（A2A）</p>
+        </div>
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--surface-trench); border: 1px solid var(--color-brand-border);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">海沟表面</p>
+          <p class="text-xs text-brand-text-muted">深色背景、页脚</p>
+        </div>
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">代码表面</p>
+          <p class="text-xs text-brand-text-muted">代码块、表格、终端</p>
+        </div>
+      </div>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        字体与完整 token 定义在站点全局样式表（<code>src/styles/</code>）中，品牌标记是站点各处使用的"受治理 Agent"图形。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">许可与治理</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        MAREF 以 <strong>Apache-2.0</strong> 发布。项目处于活跃开发中——15,000+ 测试——而且它自己的开发流水线，就是它主张的那套治理模型的参考部署。没有暗黑模式、没有编造指标、没有匿名推荐。
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        品牌资产、技术白皮书、安全白皮书都在仓库中提供。
+      </p>
+    </section>
+
+    <section class="glass-card mb-12 p-6">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">使用这个标识</h2>
+      <p class="text-brand-text-secondary mb-6">
+        Apache-2.0 之下的一切你都可以构建。如果你发布了基于 MAREF 的东西，我们很乐意加上链接。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 px-6 rounded-lg font-medium text-white transition-colors" style="background-color: var(--color-brand-accent-blue);">GitHub 仓库</a>
+        <a href="/zh/about/" class="flex-1 text-center py-3 px-6 rounded-lg font-medium transition-colors" style="border: 1px solid var(--color-brand-border);">关于 MAREF</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

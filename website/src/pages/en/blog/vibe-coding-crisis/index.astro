@@ -5,7 +5,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <BlogLayout
   locale="en"
   title="GitHub Is Becoming a Giant AI Code Dump"
-  description="630M repos, half of new code is AI-written, but trust dropped from 77% to 60%. CMU found 6M fake stars. CodeRabbit: AI code has 1.7x more serious issues than human-written. 63% of developers say fixing AI code takes longer than writing from scratch. And the wildest part — AI users are 19% slower but think they're 20% faster. You're getting slower, and you can't feel it."
+  description="630M repos, half of new code is AI-written, but trust dropped from 77% to 60%. CMU found 6M fake stars. CodeRabbit: AI code has 1.7x more serious issues than human-written. 63% of developers say fixing AI code takes longer than writing from scratch. And the wildest part — in METR's early-2025 RCT, AI users were 19% slower but believed they were 20% faster. You're getting slower, and you can't feel it."
   date="2026-06-13"
   author="MAREF Engineering"
   tags={["AI code", "GitHub", "vibe coding", "open source"]}
@@ -48,7 +48,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">You're getting slower, but you have no idea</h2>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  Meter ran a randomized controlled trial. The result: AI users were actually <strong>19% slower</strong>, but they thought they were <strong>20% faster</strong>.
+  METR (Model Evaluation &amp; Threat Research) ran a randomized controlled trial with 16 senior open-source developers on early-2025 tools. The result: AI users were actually <strong>19% slower</strong>, but they thought they were <strong>20% faster</strong>.
 </p>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
@@ -114,9 +114,9 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 
 <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
   <li><strong>Every tool call is audited</strong> — every file change, every API call, cryptographically signed and recorded.</li>
-  <li><strong>Dangerous actions are blocked</strong> — delete database? modify production? First pass through a 4-level decision tree. Routine ones auto-resolved, exceptions escalated to human review.</li>
+  <li><strong>Dangerous actions are blocked</strong> — delete database? modify production? First pass through a 4-level decision tree. Routine decisions resolve automatically; ambiguous or high-stakes actions escalate to human review.</li>
   <li><strong>Security policies evolve</strong> — every false positive, every bypass attempt feeds back into the governance engine.</li>
-  <li><strong>Formal verification</strong> — not "we hope this is safe." Mathematically provable convergence toward safety.</li>
+  <li><strong>Model checking</strong> — not "we hope this is safe." The governance state machine is verified against TLA+ specs of its safety invariants, and convergence is tracked rather than assumed.</li>
 </ul>
 
 <div class="border-l-4 pl-6 my-8 text-lg text-brand-text-secondary" style="border-color: var(--color-brand-accent-blue);">

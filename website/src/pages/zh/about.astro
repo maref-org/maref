@@ -1,78 +1,297 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
 
 const title = "关于";
 const description = "MAREF 是开源 Agent 治理操作系统——TLA+ 形式化验证、零信任身份、多智能体系统运行时护栏。";
 const canonical = "/zh/about";
+
+const milestones = [
+  {
+    tag: "v0.30",
+    date: "2026 · 05",
+    title: "首个 GA 基线",
+    desc: "治理运行时从概念走向可运行、可测试的系统——带着真实的签名审计链。",
+  },
+  {
+    tag: "v0.34",
+    date: "2026 · 06",
+    title: "不是「测过」，是「证过」",
+    desc: "TLA+ 对宪法红线不变量做模型检验，加上 G1–G5 对每条安全声明的交叉验证。",
+  },
+  {
+    tag: "v0.43",
+    date: "2026 · 07",
+    title: "开源发布",
+    desc: "Apache-2.0 开源。递归自演进在真实指标驱动闭环上达到 GA，带 Lyapunov 式收敛监控。",
+  },
+  {
+    tag: "v0.54",
+    date: "2026 · 08",
+    title: "生产级治理闭环",
+    desc: "企业价值闭环、治理缺口收口与成本护栏——治理 OS 形成闭环。",
+  },
+];
+
+const pillars = [
+  {
+    icon: "M4 4h16v16H4V4zm3 3h10M7 10h10M7 13h6",
+    title: "TLA+ 模型检验",
+    desc: "不是「我们测试过」。治理状态机针对宪法红线不变量的 TLA+ 规格做模型检验。",
+  },
+  {
+    icon: "M12 3l8 4v5c0 4.4-3.4 8-8 9-4.6-1-8-4.6-8-9V7l8-4z",
+    title: "8 层防御架构",
+    desc: "从提示注入到恶意 Agent 检测。纵深防御不是功能，是架构。",
+  },
+  {
+    icon: "M12 2v4m0 12v4m-6.9-15.5l3.5 2m6.8 3.5l3.5 2M5.1 19l3.5-2M14.6 9l3.5-2",
+    title: "递归自演进",
+    desc: "红蓝对抗演进。防御随时间硬化，用 Lyapunov 式收敛监控跟踪错误指标。",
+  },
+  {
+    icon: "M9 12l2 2 4-4m5.6-2.1A9 9 0 1112 3a9 9 0 015.6 2.1z",
+    title: "每个 Agent 零信任身份",
+    desc: "每个决策 Ed25519 签名。每个行为都可密码学追溯。",
+  },
+];
 ---
 
 <BaseLayout {title} {description} {canonical}>
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "关于 MAREF",
+  url: "https://maref.cc/zh/about/",
+  description,
+  mainEntity: {
+    "@type": "Organization",
+    "@id": "https://maref.cc",
+    name: "MAREF",
+  },
+})} />
 <NavBar locale="zh" />
 
-  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
-    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">关于 <span class="text-brand-accent-blue">MAREF</span></h1>
-    <p class="text-lg text-brand-text-secondary mb-12">从第一性原理重新思考 Agent 治理。</p>
+  <main class="relative mx-auto px-6 pt-[16rem] pb-24" style="max-width: 760px;">
+    <div class="about-glow" aria-hidden="true"></div>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">使命</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-        MAREF 让多智能体 AI 系统变得<strong>可证明安全</strong>。不是"我们相信它安全"，不是"红队没发现问题"。而是<em>可证明</em>的安全——通过 TLA+ 形式化验证、Lyapunov 稳定性分析和密码学审计追踪。
+    <!-- C0 品牌声明延伸 -->
+    <div class="relative mb-20">
+      <span class="text-xs font-mono uppercase tracking-[0.24em] text-brand-accent-blue">关于 MAREF</span>
+      <h1 class="mt-3 text-4xl md:text-5xl font-bold tracking-tight mb-5">
+        Agent 治理，<br />
+        <span class="text-brand-accent-blue">从第一性原理重新思考。</span>
+      </h1>
+      <p class="text-lg text-brand-text-secondary leading-relaxed mb-4">
+        从好莱坞片场 30 年 steadicam 摄影师，到为 AI Agent 造安全系统——因为当速度快起来的时候，安全不是可选项。
       </p>
+      <p class="text-base text-brand-text-muted leading-relaxed">
+        MAREF 让多智能体 AI 系统变得<strong class="text-brand-text-primary">可度量地安全</strong>。不是「我们相信它安全」。而是被<em>治理</em>——通过 TLA+ 对宪法红线不变量做模型检验、Lyapunov 式收敛监控和密码学审计追踪。
+      </p>
+    </div>
+
+    <!-- 时间线（C1 stagger 手法） -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-10">一路走来</h2>
+      <ol class="about-timeline">
+        {milestones.map((m, i) => (
+          <li class="about-timeline__item" data-stagger={i}>
+            <div class="about-timeline__rail" aria-hidden="true">
+              <span class="about-timeline__dot"></span>
+            </div>
+            <div class="glass-card about-timeline__card p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="about-timeline__tag">{m.tag}</span>
+                <span class="text-xs text-brand-text-muted">{m.date}</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2">{m.title}</h3>
+              <p class="text-sm text-brand-text-secondary leading-relaxed">{m.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 使命 -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">使命</h2>
+      <div class="glass-card p-6">
+        <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+          MAREF 让多智能体 AI 系统变得<strong>可度量地安全</strong>。不是「我们相信它安全」，不是「红队没发现问题」。而是被<em>治理</em>——通过 TLA+ 对宪法红线不变量做模型检验、Lyapunov 式收敛监控和密码学审计追踪。
+        </p>
+        <p class="text-base text-brand-text-secondary leading-relaxed">
+          我们相信，当 Agent 成为基础设施——像数据库、网络和 DNS 一样——它们需要基础设施级别的治理。不是一个附加的安全扫描器。而是一个宪法层，每个 Agent、每个工具调用、每个决策都必须通过。
+        </p>
+      </div>
+    </section>
+
+    <!-- 为什么治理优先？ -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">为什么治理优先？</h2>
+      <div class="glass-card p-6">
+        <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+          因为数据很清楚：AvePoint《State of AI 2026》显示 <strong>88.4% 的组织</strong>已发生过 AI Agent 相关安全事件，<strong>86.9%</strong> 因数据安全与治理未就绪而推迟 AI 部署；Gartner 安全支出预测显示「用 AI 做安全」的投入约为「保护 AI 本身」的 <strong>17 倍</strong>。
+        </p>
+        <p class="text-base text-brand-text-secondary leading-relaxed">
+          市场建造 Agent 的速度远远超过安全能跟上的速度。MAREF 填补这个差距——不是通过减慢开发，而是通过设置护栏，让团队能快速前进而不闯祸。
+        </p>
+      </div>
+    </section>
+
+    <!-- MAREF 的不同之处 -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">MAREF 的不同之处</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        {pillars.map((p, i) => (
+          <div class="glass-card p-5" data-stagger={i}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" class="mb-3 text-brand-accent-blue">
+              <path d={p.icon} />
+            </svg>
+            <h3 class="font-semibold text-brand-text-primary mb-1.5">{p.title}</h3>
+            <p class="text-sm text-brand-text-secondary leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 项目状态 -->
+    <section class="relative mb-20">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">项目状态</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+        <div class="glass-card p-5 text-center" data-stagger={0}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-blue);">v0.54</div>
+          <div class="text-xs text-brand-text-muted mt-1">当前版本</div>
+        </div>
+        <div class="glass-card p-5 text-center" data-stagger={1}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-cyan);">15,000+</div>
+          <div class="text-xs text-brand-text-muted mt-1">测试</div>
+        </div>
+        <div class="glass-card p-5 text-center" data-stagger={2}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-purple);">Apache-2.0</div>
+          <div class="text-xs text-brand-text-muted mt-1">许可证</div>
+        </div>
+        <div class="glass-card p-5 text-center" data-stagger={3}>
+          <div class="text-2xl font-bold" style="color: var(--color-brand-accent-green);">TLA+</div>
+          <div class="text-xs text-brand-text-muted mt-1">模型检验</div>
+        </div>
+      </div>
       <p class="text-base text-brand-text-secondary leading-relaxed">
-        我们相信，当 Agent 成为基础设施——像数据库、网络和 DNS 一样——它们需要基础设施级别的治理。不是一个附加的安全扫描器。而是一个宪法层，每个 Agent、每个工具调用、每个决策都必须通过。
+        MAREF 正在活跃开发中，Apache 2.0 开源。GitHub: <a href="https://github.com/maref-org/maref" class="text-brand-accent-blue hover:underline">github.com/maref-org/maref</a>
       </p>
     </section>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">为什么治理优先？</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-        因为数据很清楚：88% 的组织已经经历过 AI Agent 安全事件。94% 没有成熟的策略。公司在"用 AI 做安全"上的投入是"保护 AI 本身"的 17 倍。
-      </p>
-      <p class="text-base text-brand-text-secondary leading-relaxed">
-        市场建造 Agent 的速度远远超过安全能跟上的速度。MAREF 填补这个差距——不是通过减慢开发，而是通过设置护栏，让团队能快速前进而不闯祸。
-      </p>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">MAREF 的不同之处</h2>
-      <ul class="space-y-4 text-base text-brand-text-secondary leading-relaxed">
-        <li><strong class="text-brand-text-primary">TLA+ 形式化验证</strong>——治理状态转换经过模型检查验证，非"我们测试过"。</li>
-        <li><strong class="text-brand-text-primary">8 层防御架构</strong>——从提示注入到恶意 Agent 检测。纵深防御不是功能，是架构。</li>
-        <li><strong class="text-brand-text-primary">递归自演进</strong>——系统可证明地越来越安全。200 轮后 FNR -60%，Lyapunov 证明收敛。</li>
-        <li><strong class="text-brand-text-primary">每个 Agent 零信任身份</strong>——每个决策 Ed25519 签名。每个行为都可密码学追溯。</li>
-        <li><strong class="text-brand-text-primary">国密级密码学</strong>——SM2/SM3/SM4-GCM，满足中国等保 2.0 合规要求。</li>
-      </ul>
-    </section>
-
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-4">项目状态</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed">
-        MAREF 正在活跃开发中，Apache 2.0 开源。4,300+ 测试，82% 代码覆盖率。GitHub: <a href="https://github.com/maref-org/maref" class="text-brand-accent-blue hover:underline">github.com/maref-org/maref</a>
-      </p>
-    </section>
-
-    <section>
-      <h2 class="text-2xl font-bold tracking-tight mb-4">联系</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed">
-        技术支持: <a href="mailto:admin@maref.cc" class="text-brand-accent-blue hover:underline">admin@maref.cc</a>
-      </p>
+    <!-- 联系 -->
+    <section class="relative">
+      <h2 class="text-2xl font-bold tracking-tight mb-6">联系</h2>
+      <div class="glass-card p-6">
+        <p class="text-base text-brand-text-secondary leading-relaxed">
+          技术支持: <a href="mailto:admin@maref.cc" class="text-brand-accent-blue hover:underline">admin@maref.cc</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/zh/privacy/" class="hover:text-snow-sheet transition-colors">隐私</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">联系</a>
-        </p>
-        <p>Apache-2.0 许可证</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>
+
+<style>
+  /* 品牌氛围光晕 */
+  .about-glow {
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 30% 30%, rgba(201, 168, 76, 0.14), transparent 65%);
+    filter: blur(30px);
+  }
+
+  /* 时间线 */
+  .about-timeline__item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+  .about-timeline__item:last-child { padding-bottom: 0; }
+  .about-timeline__rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .about-timeline__rail::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: -28px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(201, 168, 76, 0.45), rgba(201, 168, 76, 0.08));
+  }
+  .about-timeline__item:last-child .about-timeline__rail::before { display: none; }
+  .about-timeline__dot {
+    position: relative;
+    top: 26px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-brand-accent-blue);
+    box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.18);
+  }
+  .about-timeline__tag {
+    font-family: var(--font-family-code);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--color-brand-accent-blue);
+    padding: 2px 8px;
+    border: 1px solid rgba(201, 168, 76, 0.35);
+    border-radius: 999px;
+  }
+  .about-timeline__card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .about-timeline__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  /* C1 stagger 渐入 */
+  [data-stagger] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease var(--stagger-delay, 0s), transform 0.6s ease var(--stagger-delay, 0s);
+  }
+  [data-stagger].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-stagger] { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-stagger]"));
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var idx = e.target.getAttribute("data-stagger");
+          e.target.style.setProperty("--stagger-delay", (idx * 80) + "ms");
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>

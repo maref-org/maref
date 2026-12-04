@@ -1,0 +1,298 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "AI Reconstructs China: 12-Lecture Series | Macro to Micro Narrative";
+const description = "Hard data + first principles: how AI restructures China's cost structure. 12 lectures covering national destiny, supply chain, governance, and individual fate.";
+const canonical = "/en/courses/ai-reconstruct-china";
+
+const series = [
+  {
+    id: 1,
+    title: "The Price Journey of a T-Shirt",
+    subtitle: "Why the Industrial Revolution Has Reached Its Limit",
+    core: "Manufacturing accounts for 30%, middlemen take 70%",
+    evidence: "Everbright Securities/National Bureau of Statistics/MIIT",
+    maref: "When middlemen vanish, trust must be verified by math, not humans",
+    duration: "25 min",
+  },
+  {
+    id: 2,
+    title: "Raise Wages vs Lower Prices",
+    subtitle: "Which Boosts 1.4 Billion People's Happiness More?",
+    core: "AI subscription: ¥1M car costs ¥15K over 5 years vs ¥500K traditional",
+    evidence: "McKinsey 2025/Siemens Amberg Factory",
+    maref: "Using is cheaper than owning, but requires more trust",
+    duration: "30 min",
+  },
+  {
+    id: 3,
+    title: "The Six-Dimension Loop",
+    subtitle: "Why No Other Country Can Match China",
+    core: "Energy×Compute×Manufacturing×Data×Security×Space: China is full-dimension",
+    evidence: "National Energy Administration/CAICT/UN Industrial Classification",
+    maref: "Trust between agents is the 7th dimension — governance",
+    duration: "35 min",
+  },
+  {
+    id: 4,
+    title: "Musk Talks, China Builds",
+    subtitle: "The Truth About Space Data Centers",
+    core: "Three-Body compute constellation launched 12 satellites, Beijing 3-phase plan",
+    evidence: "Guoxing Aerospace/Long March Series/CNSA",
+    maref: "Space compute needs ground governance infrastructure",
+    duration: "30 min",
+  },
+  {
+    id: 5,
+    title: "T-Shirt War: The Second Half",
+    subtitle: "AI Restructuring Manufacturing Costs",
+    core: "Custom furniture channel value accounts for 50-60%",
+    evidence: "Industry reports/Manufacturing value-added data",
+    maref: "Automated production needs traceable audit chains",
+    duration: "28 min",
+  },
+  {
+    id: 6,
+    title: "Who Works for AI?",
+    subtitle: "The Truth About Data Labeling Industry",
+    core: "Global data labeling market reaches $17B by 2027",
+    evidence: "McKinsey/Stanford AI Index",
+    maref: "Data labeling quality needs governance assurance",
+    duration: "32 min",
+  },
+  {
+    id: 7,
+    title: "Small Town, Big Factory",
+    subtitle: "County Economy's AI Comeback",
+    core: "County-level AI service provider pool entry opportunity",
+    evidence: "Policy 414/Local government policies",
+    maref: "Lightweight governance tools lower the barrier",
+    duration: "25 min",
+  },
+  {
+    id: 8,
+    title: "Is Your AI Provider Compliant?",
+    subtitle: "2000 Provider Pool Countdown",
+    core: "Governance is one of four hard capabilities",
+    evidence: "MIIT Policy 414/OWASP Agentic Top 10",
+    maref: "MAREF is an open-source full-coverage solution",
+    duration: "30 min",
+  },
+  {
+    id: 9,
+    title: "When AI Starts Bookkeeping",
+    subtitle: "Risks and Opportunities of Financial Agents",
+    core: "Financial automation reduces 70% manual errors",
+    evidence: "Gartner/Big Four accounting firm reports",
+    maref: "Financial agents need independent audit chains",
+    duration: "28 min",
+  },
+  {
+    id: 10,
+    title: "The Life-or-Death Line of Medical AI",
+    subtitle: "The Governance Dilemma of Diagnostic Agents",
+    core: "AI diagnostic accuracy exceeds human doctors",
+    evidence: "Nature Medicine/The Lancet",
+    maref: "Medical agents need formal verification",
+    duration: "35 min",
+  },
+  {
+    id: 11,
+    title: "Ethical Boundaries of Education AI",
+    subtitle: "The Price of Personalized Learning",
+    core: "AI education market reaches $20B by 2027",
+    evidence: "McKinsey/UNESCO",
+    maref: "Student data protection needs governance framework",
+    duration: "30 min",
+  },
+  {
+    id: 12,
+    title: "MAREF: The Operating System for AI China",
+    subtitle: "Why Governance Is Foundational Infrastructure",
+    core: "OWASP Agentic Top 10 full coverage",
+    evidence: "NIST AI RMF/OWASP/TLA+ verification",
+    maref: "Governance is not cost — it's the trust foundation",
+    duration: "40 min",
+  },
+];
+
+const evidenceChains = [
+  { name: "S-Level (National)", count: 12, examples: "National Bureau of Statistics/MIIT/NEA" },
+  { name: "A-Level (Authoritative)", count: 18, examples: "McKinsey/Gartner/Everbright Securities" },
+  { name: "B-Level (Academic/Industry)", count: 15, examples: "Nature Medicine/OWASP/NIST" },
+];
+
+const audience = [
+  {
+    title: "Entrepreneurs",
+    benefit: "Find entry points in AI-restructured supply chains",
+    icon: "M13 10V3L4 14h7v7l9-11h-7z",
+  },
+  {
+    title: "Business Owners",
+    benefit: "Understand how AI reduces 70% middle costs",
+    icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+  },
+  {
+    title: "Investors",
+    benefit: "See investment opportunities in the six-dimension loop",
+    icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
+  },
+  {
+    title: "Policy Researchers",
+    benefit: "Master the policy logic of AI governance",
+    icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+  },
+];
+
+const stats = [
+  { value: "12", label: "Lectures" },
+  { value: "45+", label: "Data Sources" },
+  { value: "S/A", label: "Evidence Level" },
+  { value: "4-6h", label: "Total Duration" },
+];
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 1000px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      AI Reconstructs China
+    </h1>
+    <p class="text-xl text-brand-text-secondary mb-8">
+      12-Lecture Series: From Macro to Micro Narrative
+    </p>
+
+    <div class="bg-surface-secondary rounded-xl p-8 mb-12">
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">Core Concept</strong>: Not about AI technology, but about "how AI restructures China's cost structure"
+      </p>
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">Narrative Logic</strong>: Macro (Why) → Meso (Evidence) → Micro (Who's affected) → Hidden thread (MAREF as the OS)
+      </p>
+      <p class="text-brand-text-secondary">
+        <strong class="text-snow-sheet">Style</strong>: Hard data + First principles + Subtle integration
+      </p>
+    </div>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Series Metrics</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((stat) => (
+          <div class="bg-surface-secondary rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-brand-gold mb-2">{stat.value}</div>
+            <div class="text-sm text-brand-text-secondary">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Target Audience</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        {audience.map((a) => (
+          <div class="bg-surface-secondary rounded-xl p-6 flex gap-4">
+            <div class="flex-shrink-0 w-12 h-12 bg-brand-gold/10 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={a.icon} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-snow-sheet mb-1">{a.title}</h3>
+              <p class="text-sm text-brand-text-secondary">{a.benefit}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Series Structure</h2>
+
+      <div class="space-y-4">
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">Series 1: Macro Narrative (4 Lectures)</h3>
+          <p class="text-brand-text-secondary text-sm">Why AI is a national destiny competition</p>
+        </div>
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">Series 2: Supply Chain Restructuring (4 Lectures)</h3>
+          <p class="text-brand-text-secondary text-sm">How AI transforms manufacturing, services, agriculture</p>
+        </div>
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">Series 3: Social Governance (2 Lectures)</h3>
+          <p class="text-brand-text-secondary text-sm">Healthcare, education, county economy</p>
+        </div>
+        <div class="bg-surface-secondary rounded-xl p-6">
+          <h3 class="text-xl font-bold text-brand-gold mb-2">Series 4: Hidden Thread (2 Lectures)</h3>
+          <p class="text-brand-text-secondary text-sm">MAREF as the operating system for AI China</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">12 Lectures Detail</h2>
+      <div class="space-y-6">
+        {series.map((s) => (
+          <div class="bg-surface-secondary rounded-xl p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <div class="text-sm text-brand-gold font-semibold mb-1">Lecture {s.id} · {s.duration}</div>
+                <h3 class="text-xl font-bold text-snow-sheet">{s.title}</h3>
+                <p class="text-brand-text-secondary">{s.subtitle}</p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mt-4">
+              <div class="bg-surface-primary rounded-lg p-4">
+                <div class="text-xs text-brand-text-secondary uppercase tracking-wider mb-1">Core Argument</div>
+                <p class="text-sm text-snow-sheet">{s.core}</p>
+              </div>
+              <div class="bg-surface-primary rounded-lg p-4">
+                <div class="text-xs text-brand-text-secondary uppercase tracking-wider mb-1">Evidence Sources</div>
+                <p class="text-sm text-snow-sheet">{s.evidence}</p>
+              </div>
+              <div class="bg-surface-primary rounded-lg p-4">
+                <div class="text-xs text-brand-text-secondary uppercase tracking-wider mb-1">MAREF Integration</div>
+                <p class="text-sm text-brand-gold">{s.maref}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Evidence Chain System</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <div class="grid md:grid-cols-3 gap-6">
+          {evidenceChains.map((chain) => (
+            <div class="text-center">
+              <div class="text-3xl font-bold text-brand-gold mb-2">{chain.count}+</div>
+              <div class="font-semibold text-snow-sheet mb-1">{chain.name}</div>
+              <div class="text-sm text-brand-text-secondary">{chain.examples}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-brand-gold/20 to-transparent rounded-xl p-8 border border-brand-gold/30">
+        <h2 class="text-2xl font-bold text-snow-sheet mb-4">Start Learning</h2>
+        <p class="text-brand-text-secondary mb-6">
+          12 lectures covering national destiny, supply chain restructuring, social governance, and individual fate. Hard data + first principles.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/en/blog" class="px-6 py-3 bg-brand-gold text-snow-dark font-semibold rounded-lg hover:opacity-90 transition-opacity">
+            View Blog
+          </a>
+          <a href="https://github.com/maref-org/maref" class="px-6 py-3 bg-surface-secondary text-snow-sheet font-semibold rounded-lg hover:bg-surface-primary transition-colors" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

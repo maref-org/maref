@@ -1,4 +1,9 @@
 import { AnimateInView } from "@/components/ui/AnimateInView";
+import {
+  GOLD, GOLD_BRIGHT, GOLD_TRACK, GOLD_TINT, GOLD_TINT_2,
+  BG_CARD, BG_ELEV, INK, INK_SOFT, INK_DIM, HALT_RED, HALT_TINT,
+} from "../shared/gold";
+import { GoldBgDefs, GoldBgRect, DIORAMA_BG, DIORAMA_ATMO_BG } from "../shared/GoldDiorama";
 
 interface DecisionNode {
   label: string;
@@ -63,7 +68,8 @@ export default function DecisionTree({ content }: Props) {
   ];
 
   return (
-    <div className="py-24 px-6" id="decision-tree">
+    <div className="py-24 px-6" id="decision-tree" style={{ background: DIORAMA_BG, position: "relative", overflow: "hidden" }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ background: DIORAMA_ATMO_BG }} aria-hidden="true" />
       <style>{`
         @keyframes dt-node-in {
           from { opacity: 0; transform: translateY(30px) scale(0.95); }
@@ -83,12 +89,12 @@ export default function DecisionTree({ content }: Props) {
           animation: dt-node-in 0.5s ease-out forwards;
         }
       `}</style>
-      <div className="mx-auto max-w-(--content-max)">
+      <div className="mx-auto max-w-(--content-max)" style={{ position: "relative", zIndex: 1 }}>
         {/* Badge + Title */}
         <div className="text-center mb-12">
           <span
             className="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4"
-            style={{ backgroundColor: "var(--color-brand-bg-code)", border: "1px solid var(--color-brand-border)", color: "var(--color-brand-accent-purple)" }}
+            style={{ backgroundColor: BG_CARD, border: `1px solid ${GOLD_TRACK}`, color: GOLD_BRIGHT }}
           >
             {content.badge}
           </span>
@@ -105,6 +111,8 @@ export default function DecisionTree({ content }: Props) {
               role="img"
               aria-label={content.title}
             >
+            <GoldBgDefs id="dt" />
+            <GoldBgRect id="dt" w={800} h={460} />
             {/* Connector lines */}
             {connectors.map(([from, to], i) => {
               const f = nodeCenter(from);
@@ -116,7 +124,7 @@ export default function DecisionTree({ content }: Props) {
                   y1={f.y}
                   x2={t.x}
                   y2={t.y - 10}
-                  stroke="var(--color-brand-border)"
+                  stroke={GOLD_TRACK}
                   strokeWidth="2"
                   className="dt-line"
                   style={{ animationDelay: `${0.1 + i * 0.35}s` }}
@@ -142,14 +150,14 @@ export default function DecisionTree({ content }: Props) {
                     height="20"
                     rx="10"
                     fill={node.decision === "block"
-                      ? "var(--color-brand-bg-code)"
-                      : "var(--color-brand-bg-code)"
+                      ? BG_CARD
+                      : BG_CARD
                     }
                     stroke={node.decision === "block"
-                      ? "var(--color-brand-accent-red)"
+                      ? HALT_RED
                       : node.decision === "allow"
-                      ? "var(--color-brand-accent-green)"
-                      : "var(--color-brand-border)"
+                      ? GOLD_BRIGHT
+                      : GOLD_TRACK
                     }
                     strokeWidth="1"
                   />
@@ -158,10 +166,10 @@ export default function DecisionTree({ content }: Props) {
                     y={midY + 4}
                     textAnchor="middle"
                     fill={node.decision === "block"
-                      ? "var(--color-brand-accent-red)"
+                      ? HALT_RED
                       : node.decision === "allow"
-                      ? "var(--color-brand-accent-green)"
-                      : "var(--color-brand-text-secondary)"
+                      ? GOLD_BRIGHT
+                      : INK_SOFT
                     }
                     fontSize="11"
                     fontWeight="700"
@@ -177,10 +185,10 @@ export default function DecisionTree({ content }: Props) {
               const l = layout[i] || { x: centerX - nodeWidth / 2, y: startY + gapY * 3 };
               const isTerminal = i === nodes.length - 1 || (i === nodes.length - 2 && node.decision === "allow");
               const color = node.decision === "allow"
-                ? "var(--color-brand-accent-green)"
+                ? GOLD_BRIGHT
                 : node.decision === "block"
-                ? "var(--color-brand-accent-red)"
-                : "var(--color-brand-accent-blue)";
+                ? HALT_RED
+                : GOLD;
 
               return (
                 <g
@@ -196,12 +204,12 @@ export default function DecisionTree({ content }: Props) {
                     height={nodeH}
                     rx="12"
                     fill={node.isRoot
-                      ? "var(--color-brand-bg-secondary)"
+                      ? BG_ELEV
                       : node.decision === "allow"
-                      ? "rgba(16,185,129,0.08)"
+                      ? GOLD_TINT
                       : node.decision === "block"
-                      ? "rgba(239,68,68,0.08)"
-                      : "var(--color-brand-bg-secondary)"
+                      ? HALT_TINT
+                      : BG_ELEV
                     }
                     stroke={color}
                     strokeWidth={node.isRoot ? "1" : "2"}
@@ -211,13 +219,13 @@ export default function DecisionTree({ content }: Props) {
                   {/* Root indicator */}
                   {node.isRoot && (
                     <>
-                      <circle cx={l.x + nodeWidth + 20} cy={l.y + nodeH / 2} r="6" fill="var(--color-brand-accent-amber)" />
+                      <circle cx={l.x + nodeWidth + 20} cy={l.y + nodeH / 2} r="6" fill={GOLD_BRIGHT} />
                       <text
                         x={l.x + nodeWidth + 34}
                         y={l.y + nodeH / 2 + 1}
                         textAnchor="start"
                         dominantBaseline="central"
-                        fill="var(--color-brand-text-muted)"
+                        fill={INK_DIM}
                         fontSize="9"
                       >
                         ENTER
@@ -232,10 +240,10 @@ export default function DecisionTree({ content }: Props) {
                     textAnchor="middle"
                     dominantBaseline="central"
                     fill={node.decision === "allow"
-                      ? "var(--color-brand-accent-green)"
+                      ? GOLD_BRIGHT
                       : node.decision === "block"
-                      ? "var(--color-brand-accent-red)"
-                      : "var(--color-brand-text-primary)"
+                      ? HALT_RED
+                      : INK
                     }
                     fontSize={node.isRoot ? "13" : "12"}
                     fontWeight={node.isRoot ? "700" : "600"}
@@ -250,7 +258,7 @@ export default function DecisionTree({ content }: Props) {
                       y={l.y + nodeH / 2 + 14}
                       textAnchor="middle"
                       dominantBaseline="central"
-                      fill="var(--color-brand-text-muted)"
+                      fill={INK_DIM}
                       fontSize="9"
                     >
                       {node.desc}
@@ -267,12 +275,12 @@ export default function DecisionTree({ content }: Props) {
                         height="24"
                         rx="6"
                         fill={node.decision === "allow"
-                          ? "rgba(16,185,129,0.15)"
-                          : "rgba(239,68,68,0.15)"
+                          ? GOLD_TINT_2
+                          : HALT_TINT
                         }
                         stroke={node.decision === "allow"
-                          ? "var(--color-brand-accent-green)"
-                          : "var(--color-brand-accent-red)"
+                          ? GOLD_BRIGHT
+                          : HALT_RED
                         }
                         strokeWidth="1.5"
                       />
@@ -282,8 +290,8 @@ export default function DecisionTree({ content }: Props) {
                         textAnchor="middle"
                         dominantBaseline="central"
                         fill={node.decision === "allow"
-                          ? "var(--color-brand-accent-green)"
-                          : "var(--color-brand-accent-red)"
+                          ? GOLD_BRIGHT
+                          : HALT_RED
                         }
                         fontSize="11"
                         fontWeight="800"

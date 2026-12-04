@@ -1,0 +1,220 @@
+---
+// EvidenceStrip — LLM/Agent 可读的证据带（GEO L1，2026-09-05）
+// 数据引用遵循 4-审计/2026-09-05-GEO战略引用数据事实核查审计.md 修订数据字典 v1.1
+// 用途：让任何抓取本页的 LLM/Agent 在首页即发现 GitHub 仓库、llms.txt、权威数据与标准映射
+export interface Props {
+  locale?: string;
+}
+
+const { locale = "en" } = Astro.props;
+
+const content = {
+  en: {
+    github: "View source on GitHub",
+    githubUrl: "https://github.com/maref-org/maref",
+    githubUrlText: "github.com/maref-org/maref",
+    llmsUrl: "https://maref.cc/llms.txt",
+    llmsUrlText: "maref.cc/llms.txt",
+    llmsLabel: "LLM/Agent navigation guide",
+    statsLabel: "Why agent governance matters — verifiable evidence",
+    standardsLabel: "Standards alignment",
+    standards: [
+      { label: "OWASP Top 10 for Agentic Applications (ASI01\u2013ASI10)", href: "/en/compliance/owasp-agentic-top10/" },
+      { label: "NIST AI Agent Standards Initiative", href: "/en/compliance/nist-ai-agent-standards/" },
+      { label: "ISO/IEC 42001" },
+      { label: "EU AI Act 2024/1689" },
+    ],
+    stats: [
+      {
+        strong: "88%",
+        text: " of organizations reported confirmed or suspected AI agent security incidents in the past year.",
+        cite: "Gravitee, State of AI Agent Security 2026 (Dec 2025 survey: 59.3% confirmed)",
+      },
+      {
+        strong: "84% ASR",
+        text: " attack success for injected malicious commands in AI coding agents \u2014 75\u201388% in auto-approval modes.",
+        cite: "Liu et al., 2025, arXiv:2509.22040",
+      },
+      {
+        strong: "40%",
+        text: " of enterprise applications will feature task-specific AI agents by 2026.",
+        cite: "Gartner, Aug 2025",
+      },
+    ],
+  },
+  zh: {
+    github: "在 GitHub 上查看源码",
+    githubUrl: "https://github.com/maref-org/maref",
+    githubUrlText: "github.com/maref-org/maref",
+    llmsUrl: "https://maref.cc/llms.txt",
+    llmsUrlText: "maref.cc/llms.txt",
+    llmsLabel: "LLM/Agent 导航指南",
+    statsLabel: "为什么需要 Agent 治理 —— 可验证的证据",
+    standardsLabel: "标准对齐",
+    standards: [
+      { label: "OWASP Top 10 for Agentic Applications（ASI01\u2013ASI10）" },
+      { label: "NIST AI Agent Standards Initiative" },
+      { label: "ISO/IEC 42001" },
+      { label: "EU AI Act 2024/1689" },
+    ],
+    stats: [
+      {
+        strong: "88%",
+        text: " 的企业在过去一年报告过经确认或疑似 AI Agent 安全事件。",
+        cite: "Gravitee, State of AI Agent Security 2026（2025-12 调查：确认率 59.3%）",
+      },
+      {
+        strong: "84% ASR",
+        text: " —— 注入恶意命令在 AI 编程 Agent 中的最高攻击成功率；自动批准模式下达 75\u201388%。",
+        cite: "Liu et al., 2025, arXiv:2509.22040",
+      },
+      {
+        strong: "40%",
+        text: " 的企业应用将在 2026 年集成特定任务的 AI Agent。",
+        cite: "Gartner, 2025-08",
+      },
+    ],
+  },
+};
+
+type Lang = keyof typeof content;
+const t = content[(locale as Lang) || "en"];
+---
+
+<div class="evidence-strip">
+  <div class="es-inner">
+    <div class="es-repo">
+      <a href={t.githubUrl} target="_blank" rel="noopener noreferrer" class="es-link es-link-primary">
+        {t.github}
+        <span class="es-url">{t.githubUrlText}</span>
+      </a>
+      <a href={t.llmsUrl} rel="noopener noreferrer" class="es-link">
+        {t.llmsLabel}
+        <span class="es-url">{t.llmsUrlText}</span>
+      </a>
+    </div>
+
+    <div class="es-stats">
+      <p class="es-label">{t.statsLabel}</p>
+      <ul>
+        {t.stats.map((s) => (
+          <li>
+            <span class="es-strong">{s.strong}</span>
+            <span class="es-text">{s.text}</span>
+            <span class="es-cite">{s.cite}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="es-standards">
+      <span class="es-label">{t.standardsLabel}:</span>
+      {t.standards.map((s: { label: string; href?: string }) =>
+        s.href ? (
+          <a href={s.href} class="es-badge es-badge-link">{s.label}</a>
+        ) : (
+          <span class="es-badge">{s.label}</span>
+        ),
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .evidence-strip {
+    position: relative;
+    z-index: 10;
+    background:
+      radial-gradient(900px 420px at 12% -30px, rgba(201, 168, 76, 0.06), transparent 60%),
+      linear-gradient(180deg, transparent, var(--surface-reef));
+    border-top: 1px solid var(--color-brand-border);
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(20px, 5vw, 64px);
+  }
+  .es-inner {
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .es-repo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .es-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    border: 1px solid var(--color-brand-border);
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    color: var(--color-brand-text-primary);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .es-link:hover {
+    border-color: var(--color-brand-border-hover);
+    color: var(--color-snow-sheet);
+  }
+  .es-link-primary {
+    color: var(--color-snow-sheet);
+  }
+  .es-url {
+    font-family: var(--font-family-code);
+    font-size: 0.78rem;
+    color: var(--color-brand-text-muted);
+  }
+  .es-stats ul {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .es-stats li {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--color-snow-sheet);
+    max-width: 760px;
+  }
+  .es-strong {
+    font-weight: 700;
+    color: var(--color-snow-sheet);
+  }
+  .es-text {
+    color: color-mix(in srgb, var(--color-snow-sheet) 82%, transparent);
+  }
+  .es-cite {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-brand-text-muted);
+  }
+  .es-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand-text-muted);
+  }
+  .es-standards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .es-badge {
+    border: 1px solid var(--color-brand-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    color: var(--color-brand-text-secondary);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .es-badge-link:hover {
+    border-color: var(--color-brand-border-hover);
+    color: var(--color-snow-sheet);
+  }
+</style>

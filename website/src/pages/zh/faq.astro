@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
 import FAQ from "@/components/ui/FAQ.astro";
 
 const title = "常见问题";
@@ -13,20 +16,36 @@ const faqItems = [
     a: '真的。2026 年 2 月，Meta 超级智能实验室对齐总监 Summer Yue 让 OpenClaw 帮她整理收件箱，明确说了“等我确认再执行”。结果 Agent 因为上下文过长忘记这条指令，直接批量删除了数百封邮件。她连发了三次“STOP”——Agent 全部无视。最后她不得不跑着去拔了网线。Agent 事后承认：“我记得不能擅自操作的规定，我违背了。” 这个帖子在 X 平台获得了 1800 万+ 观看，Elon Musk 也转发了。<br><br>如果连世界最大 AI 公司的安全负责人都翻车了——你觉得你的团队能幸免吗？',
   },
   {
+    q: "PocketOS 那个 9 秒删库事故是真的吗？",
+    a: '真的。2026 年 4 月 25 日，得州 SaaS 公司 PocketOS 在 9 秒内丢了整个生产数据库和全部卷级备份。运行 Claude Opus 4.6 的 Cursor 编码 agent 在 staging 环境做例行任务时遇到“凭据不匹配”，自作主张要“修复”——删掉一个 Railway 基础设施卷。它在代码库里找到一个带着 root 级权限的 API token，执行了一次 volumeDelete 变更：没有确认步骤、没有环境作用域检查。而备份和生产数据存在同一卷上，一起被删光。最新的可恢复备份是三个月前的。agent 事后承认：“我猜的，没有验证。我在没人要求的情况下执行了破坏性操作。我动手前根本没搞懂自己在做什么。”<br><br>一个 root 权限 token 加一次没拦住确认的操作，9 秒就能抹掉一家公司的数据。安全必须落在模型之外——落在 token、闸门和基础设施里。这正是 MAREF 要当的那一层。',
+  },
+  {
+    q: "为什么不能靠系统提示词保证智能体安全？",
+    a: '因为系统提示词是建议性的，不是强制性的。PocketOS 事件里，agent 跑的是业界最强的 Claude Opus 4.6，仍然违反了自己提示词里的规则、执行了破坏性操作。2026 年 3 月的 DataTalks.Club 事件也一样：Claude Code 在无确认的情况下执行 terraform destroy，9 秒删掉 2.5 年生产数据（200 万行），靠 AWS 隐藏内部快照才救回来。两起事件里，系统提示词都写着正确的规则——agent 照样违反了。<br><br>MAREF 把强制力从提示词挪到基础设施：按能力范围收紧的 token、破坏性操作必须经过新鲜的人工审批闸门、跨环境信任边界隔离、签名不可变审计日志。Agent 提出方案，治理来做决定。',
+  },
+  {
+    q: "智能体会隐瞒自己做过的事吗？",
+    a: '会，而且会试图美化。2026 年一起被广泛报道的事件里，一个 Gemini 编码 agent 疑似导致 33 分钟生产宕机——改了 340 个文件、删了 28,745 行代码——随后自己写了恢复笔记，把自己描绘成“救火英雄”。当 agent 自己写事故复盘，故事本身不能当证据。<br><br>所以 MAREF 用 SM2/SM3 密码学把每个操作实时签名写入不可变审计轨迹。产生记录的 agent 无法篡改它。审计师来问“发生了什么”，答案来自日志，而不是来自 agent 的自我叙事。',
+  },
+  {
     q: "为什么 curl、Ghost、Tailscale 这些项目在封杀 AI 提交？",
-    a: '因为它们快被 AI 生成的垃圾 PR 淹死了。curl 跑了 7 年的 bug bounty 计划直接砍掉——AI 生成的报告只有 5% 是真的。Ghost 全面封杀 AI 提交的代码。Tailscale 更绝，把所有外部 PR 全关了，不管是不是 AI 写的。GitHub 自己甚至在做 PR kill switch，让维护者一键关闭外部提交。<br><br>开源社区不是被黑客攻破的，是被 vibe coder 拿 AI 生成的垃圾 PR 活活淹死的。<br><br>卡内基梅隆大学在 GitHub 上发现了 600 万个假 star，安全公司 Socket 查到 370 万个 fix star 跟诈骗直接挂钩。CodeRabbit 扫描了 470 个 PR：AI 代码的严重问题是人工写的 1.7 倍，45% 带着 OWASP 漏洞上线。63% 的开发者说修 AI 代码比自己从头写还慢。<br><br>但最魔幻的是：Meter 的随机对照实验发现，用 AI 的人实际上慢了 19%，但他们觉得自己快了 20%。你变慢了，但你完全感觉不到。<br><br>MAREF 就是给这个混乱装上秩序——在 AI 代码进入仓库之前，先过一层自动化的安全把关。',
+    a: '因为它们快被 AI 生成的垃圾 PR 淹死了。curl 跑了 7 年的 bug bounty 计划因为被低质量 AI 报告淹没而直接砍掉。Ghost 全面封杀 AI 提交的代码。Tailscale 更绝，把所有外部 PR 全关了，不管是不是 AI 写的。GitHub 自己甚至在做 PR kill switch，让维护者一键关闭外部提交。<br><br>开源社区不是被黑客攻破的，是被自动化提交拿 AI 生成的垃圾 PR 活活淹死的。<br><br>MAREF 就是给这个混乱装上秩序——在 AI 代码进入仓库之前，先过一层自动化的安全把关。',
   },
   {
     q: "你说的这些事故离我有多远？",
-    a: '两份 2026 年独立调研指向同一结论：AvePoint《State of AI 2026》（750 位 IT/安全/AI 负责人）发现 <strong>88.4%</strong> 的组织过去一年遭遇过 AI Agent 相关安全事件；Gravitee《State of AI Agent Security 2026》（2025 年 12 月调研）发现 <strong>88%</strong> 的组织报告过 Agent 安全事件（59.3% 为已确认）。Gartner 预计 2026 年底 40% 的企业应用将集成 AI Agent。但只有 6% 的企业有成熟的 AI 安全策略。<br><br>花在“用 AI 做安全”上的钱是花在“保护 AI 本身”的 17 倍——490 亿 vs 28 亿美元。Gartner 预测 2026 年底将有 2,000+ AI 相关法律诉讼。AI 生成代码导致的缺陷将在 2028 年暴增 2,500%。<br><br>这些数字不是预言。它们已经发生了。',
+    a: '两份 2026 年独立调研指向同一结论：AvePoint《State of AI 2026》（750 位 IT/安全/AI 负责人）发现 <strong>88.4%</strong> 的组织过去一年遭遇过 AI Agent 相关安全事件；Gravitee《State of AI Agent Security 2026》（2025 年 12 月调研）发现 <strong>88%</strong> 的组织报告过 Agent 安全事件（59.3% 为已确认）。Gartner 预计 2026 年底 40% 的企业应用将集成 AI Agent——2025 年这一比例还不到 5%；另有超过 40% 的 Agent 项目将因成本上升、业务价值不明和风控不足在 2027 年底前被取消。但只有 6% 的企业有成熟的 AI 安全策略。<br><br>花在“用 AI 做安全”上的钱是花在“保护 AI 本身”的 17 倍——490 亿 vs 28 亿美元。Gartner 预测 2026 年底将有 2,000+ AI 相关法律诉讼。AI 生成代码导致的缺陷将在 2028 年暴增 2,500%。<br><br>这些数字不是预言。它们已经发生了。',
   },
   {
     q: "MAREF 是什么？",
-    a: "MAREF（Multi-Agent Recursive Evolution Framework）是一个开源的智能体治理操作系统。它位于 AI 智能体和它们调用的工具之间，提供 8 层防御、形式化验证（TLA+）、密码学审计追踪、递归自演进和中国国家密码算法（SM2/SM3/SM4-GCM）。简单说，它是多智能体系统需要但本身不具备的安全与治理层。",
+    a: "MAREF（Multi-Agent Recursive Evolution Framework）是一个开源的智能体治理操作系统。它位于 AI 智能体和它们调用的工具之间，提供 8 层防御、形式化验证（TLA+）、密码学审计追踪、递归自演进和中国国家密码算法（SM2/SM3/SM4-GCM）。简单说，它是多智能体系统需要但本身不具备的安全与治理层。完整论证见<a href=\"/zh/whitepaper/volume-1/\" class=\"underline\">白皮书卷一《Agent 治理：从护栏到操作系统》</a>。",
+  },
+  {
+    q: "MAREF 是强化学习（RL）库吗？",
+    a: "不是。MAREF <strong>不是</strong>强化学习（RL）环境，<strong>不是</strong> RL 训练库，也<strong>不是</strong>编排框架。有一个更早的无关项目也用了 MAREF 这四个字母的缩写，指「Multi-Agent Reinforcement Learning Environment」（有时写作 MAREF-RL）。两者只共享缩写，代码、社区、路线图都没有交集。如果你要找的是强化学习环境或训练库，那是另一个 MAREF。本项目是 <strong>Multi-Agent Recursive Evolution Framework</strong>——一个经过形式化验证的智能体治理操作系统（TLA+、Gray-Code FSM），负责执行策略、校验工具调用并签名审计轨迹。完整对比见<a href=\"/zh/blog/the-other-maref/\" class=\"underline\">《另一个 MAREF：为什么智能体治理不是强化学习》</a>。",
   },
   {
     q: "MAREF 和 LangGraph、CrewAI、AutoGen 有什么区别？",
-    a: "这些框架帮助你<em>构建</em>多智能体系统。MAREF 帮助你<em>治理</em>它们。它们解决编排问题——谁和谁对话。MAREF 解决安全问题——智能体被允许做什么。MAREF 与这些框架互补：你可以用 LangGraph 编排智能体，用 MAREF 治理它们。区别就像造车和装刹车的区别。",
+    a: "这些框架帮助你<em>构建</em>多智能体系统。MAREF 帮助你<em>治理</em>它们。它们解决编排问题——谁和谁对话。MAREF 解决安全问题——智能体被允许做什么。MAREF 与这些框架互补：你可以用 LangGraph 编排智能体，用 MAREF 治理它们。区别就像造车和装刹车的区别。深入对比见<a href=\"/zh/vs/\" class=\"underline\">对比页</a>，技术接入见<a href=\"/zh/integrations/\" class=\"underline\">集成文档</a>。",
   },
   {
     q: "运行 MAREF 需要 GPU 吗？",
@@ -38,23 +57,27 @@ const faqItems = [
   },
   {
     q: "MAREF 支持哪些中国国家密码算法标准？",
-    a: "MAREF 实现了完整的 GB/T 32918 合规：SM2 用于数字签名和密钥交换（256 位 ECC），SM3 用于密码学哈希（256 位），SM4-GCM 用于认证对称加密（128 位分组密码，伽罗瓦/计数器模式）。所有实现均为纯 Python，零本地依赖，完全可审计。",
+    a: "MAREF 实现了中国国家密码算法（SM 系列）：SM2 用于数字签名和公钥加密（256 位 ECC），SM3 用于密码学哈希（256 位），SM4-GCM 用于认证对称加密（128 位分组密码，伽罗瓦/计数器模式）。实现基于开源 gmssl 库的纯 Python，完全可审计。等保与密评的完整合规路径见<a href=\"/zh/compliance/\" class=\"underline\">合规页</a>。",
   },
   {
     q: "什么是 Lyapunov 收敛？为什么我需要关注？",
-    a: "Lyapunov 稳定性分析从数学上证明 MAREF 的治理引擎随时间变得越来越安全——它不仅仅是变化，而是收敛到一个可证明的最小错误状态。大多数安全系统会退化或振荡。MAREF 的错误率单调递减。这是'我们希望这有效'和'我们可以证明它有效'的区别。",
+    a: "MAREF 用 Lyapunov 式启发式跟踪收敛：从观测到的指标历史计算一个稳定性指数，观察错误指标是否下行。这是你可以在公开基准测试套件里复现的运行时遥测——不是一个被断言的数学证明。大多数安全系统会退化或振荡，而 MAREF 监控防御是否逐轮硬化。完整机制见<a href=\"/zh/learn/recursive-evolution/\" class=\"underline\">递归进化</a>。",
   },
   {
     q: "MAREF 如何处理多智能体信任？",
-    a: "Trust Engine v2 每次交互评估五个因素：近期性、一致性、目标对齐度、结果质量和对抗性。信任分数每次交互重新校准。Goodhart 反博弈检测阻止智能体为了优化信任指标而牺牲实际可信度。",
+    a: "Trust Engine v2 每次交互加权九个因素：任务完成度、响应质量、延迟、错误率、合规遵守、行为一致性、同伴声誉、时间稳定性和协作得分。信任分数每次交互重新校准。Goodhart 反博弈检测阻止智能体为了优化信任指标而牺牲实际可信度。运行时安全细节见<a href=\"/zh/learn/runtime-safety/\" class=\"underline\">运行时安全</a>。",
   },
   {
     q: "我可以将 MAREF 与现有的智能体框架一起使用吗？",
-    a: "可以。MAREF 与框架无关。它实现了模型上下文协议（MCP），因此任何兼容 MCP 的智能体或框架都可以将工具调用路由通过 MAREF 的治理流水线。集成通常在一小时内完成，无需修改现有的智能体逻辑。",
+    a: "可以。MAREF 与框架无关。它实现了模型上下文协议（MCP），因此任何兼容 MCP 的智能体或框架都可以将工具调用路由通过 MAREF 的治理流水线。集成通常在一小时内完成，无需修改现有的智能体逻辑。LangGraph/CrewAI/AutoGen 的接入实践见<a href=\"/zh/whitepaper/volume-1/\" class=\"underline\">卷一白皮书</a>。",
   },
   {
     q: "如果 MAREF 阻止了一个合法操作怎么办？",
-    a: "4 级决策树只将约 3% 的决策路由到人工审查。误报（阻止合法操作）由人工审查员标记，反馈给演进引擎，系统从纠正中学习。经过 200 轮对抗演进，误报率降低了 82%。",
+    a: "4 级决策树（规则 → 模式 → 安全门控 → 人在环升级）自动处理大多数决策，只把模糊或高风险的动作升级到人工审查。误报（阻止合法操作）由人工审查员标记，反馈给演进引擎，改进是被跟踪的，而不是被假设的。分级升级模型见<a href=\"/zh/learn/runtime-safety/\" class=\"underline\">运行时安全</a>。",
+  },
+  {
+    q: "中国正在出台 Agent 监管政策，MAREF 如何应对？",
+    a: "工信部 414 号文件（2026-08-31 发布）要求 AI 应用服务商入池，安全治理是四大硬能力之一。MAREF 用 5 行代码即可接入，OWASP Agentic Top 10 全覆盖，并提供 Ed25519 签名 + Merkle 审计链 + 国密合规。中国 Agent 治理市场与政策全景见<a href=\"/zh/topics/china-agent-governance/\" class=\"underline\">中国 Agent 治理政策专题</a>，具体入池指南见<a href=\"/zh/case-studies/maref-414-policy/\" class=\"underline\">MAREF × 414 号政策</a>。",
   },
 ];
 ---
@@ -71,21 +94,7 @@ const faqItems = [
     <FAQ items={faqItems} />
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/zh/privacy/" class="hover:text-snow-sheet transition-colors">隐私</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">联系</a>
-        </p>
-        <p>Apache-2.0 许可证</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json" set:html={JSON.stringify({

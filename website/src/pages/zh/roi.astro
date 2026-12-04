@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "Agent 治理的 ROI";
+const description = "一个量化「未治理的 Agent 群」要花掉你多少钱的框架——事故、合规、修复、信任。没有编造的数字；输入成本由你自己填。";
+const canonical = "/zh/roi";
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      治理的<span class="text-brand-accent-blue">ROI。</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">一个为"未治理的 Agent"定价的框架——输入由你决定，因为爆炸半径是你的。</p>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">从基础发生率开始</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        AvePoint 的 State of AI 2026 报告（Osterman Research）发现，<strong>88.4% 的组织已经经历过一次 AI Agent 安全事故</strong>。只要你的 Agent 有任何规模，问题就不在于"会不会出事"——而在于出多少次，以及每次花你多少钱。
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        治理不能消除风险。它把<em>无法量化的</em>风险，转化为<em>可度量、有边界、可归因的</em>风险。这个转化，就是下面的 ROI 计算要定价的东西。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">成本侧：未治理的 Agent 花掉什么</h2>
+      <div class="glass-card overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-brand-text-muted">
+              <th class="p-3 border-b border-brand-border">成本维度</th>
+              <th class="p-3 border-b border-brand-border">要计算什么</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="p-3 border-b border-brand-border">事件响应</td>
+              <td class="p-3 border-b border-brand-border">每次遏制的工程工时 × 每年事件数。未治理的 Agent 会把两者都拉长。</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">数据暴露</td>
+              <td class="p-3 border-b border-brand-border">泄露记录数 × 每条记录的泄露成本，加上通知与信用监控义务。</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">合规</td>
+              <td class="p-3 border-b border-brand-border">审计发现、认证失败，以及证明"谁干了什么"的工程时间。</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">修复与返工</td>
+              <td class="p-3 border-b border-brand-border">回滚错误的 Agent 行为、重建损坏的状态、从备份恢复。</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">信任与速度</td>
+              <td class="p-3 border-b border-brand-border">更慢的审批、被冻结的部署、因为无法审计而盖章放行的人工审查者——这是对每个功能的征税。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">收益侧：治理买到了什么</h2>
+      <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+        <li><strong>预防</strong>——策略决策树和安全门在事故发生前就拦下它。省下的第一块钱，就是那个从未发生的事故。</li>
+        <li><strong>归因</strong>——每一个决策都按 Agent 用 Ed25519 签名。"这是哪个 Agent 干的？"变成一个查询，而不是一场调查。单单这一点就能压缩事件响应的工时。</li>
+        <li><strong>审计就绪</strong>——防篡改的审计链，让合规问题几分钟出答案，而不是几周。</li>
+        <li><strong>更快的安全速度</strong>——当爆炸半径有边界、回滚是原子的，团队就能发布他们原本不敢发布的 Agent。</li>
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">一个框架，不是一个魔法数字</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        我们刻意不发布一个统一的"平均 ROI"。你的爆炸半径、你的工具链、你的团队规模、你的合规负担——都不一样。诚实的模型是：<strong>治理成本 ≈ 边际成本；未治理 Agent 的成本 ≈ 你自己出的事故。</strong>
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        MAREF 本身是 Apache-2.0 开源，运行只需几百 MB——实现成本是工程时间，不是授权费。你可以用我们的
+        <a href="/zh/blog/performance-benchmarks-are-public/" class="text-brand-accent-blue hover:underline">公开、可复现的基准测试</a>，在自己的负载上测出差距。
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        如果你想为你的具体技术栈搭建这个模型，我们会陪你走一遍——用你的数字，不是我们的。
+      </p>
+    </section>
+
+    <section class="glass-card mb-12 p-6">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">搭建你自己的模型</h2>
+      <p class="text-brand-text-secondary mb-6">
+        联系我们，一起过一遍你的成本维度。不需要销售演示。
+      </p>
+      <a href="mailto:admin@maref.cc?subject=ROI%E6%A8%A1%E5%9E%8B" class="inline-block py-3 px-6 rounded-lg font-medium text-white transition-colors" style="background-color: var(--color-brand-accent-blue);">联系我们</a>
+    </section>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

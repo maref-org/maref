@@ -60,22 +60,8 @@ const content: Record<string, HeroContent> = {
 
 const t = content[locale] || content.en;
 
-// Read SVG for inline rendering (avoids browser rasterization blur)
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import VideoShowcase from '@/components/sections/VideoShowcase.astro';
-let heroSvgContent = '';
-try {
-  const svgFileName = locale === "zh" ? 'hero-main.svg' : 'hero-main-en.svg';
-  const svgPath = path.resolve(process.cwd(), `public/images/${svgFileName}`);
-  heroSvgContent = readFileSync(svgPath, 'utf-8').replace(
-    '<svg',
-    '<svg style="width:100%;height:auto;display:block;"'
-  );
-} catch (e) {
-  // Fallback: serve via img tag if inline fails
-  heroSvgContent = '';
-}
+import HeroCore from "@/components/animations/HeroCore/HeroCore.astro";
 ---
 
 <div class="hero-wrapper">
@@ -87,13 +73,13 @@ try {
       <div class="flex-1 flex flex-col justify-center">
         <div class="text-center">
           <!-- Line 1: MAREF — animated HTML logo (colored flash + tracking squeeze) -->
-          <div class="maref-logo text-7xl sm:text-8xl md:text-9xl font-black leading-tight"><span class="maref-ch" style="--ch-c:#FF3B30;--ch-d:0s">M</span><span class="maref-ch" style="--ch-c:#007AFF;--ch-d:0.15s">A</span><span class="maref-ch" style="--ch-c:#34C759;--ch-d:0.3s">R</span><span class="maref-ch" style="--ch-c:#FF9500;--ch-d:0.45s">E</span><span class="maref-ch" style="--ch-c:#AF52DE;--ch-d:0.6s">F</span></div>
+          <div class="maref-logo text-7xl sm:text-8xl md:text-9xl font-black leading-tight"><span class="maref-ch" style="--ch-c:#8b7536;--ch-d:0s">M</span><span class="maref-ch" style="--ch-c:#c9a85e;--ch-d:0.15s">A</span><span class="maref-ch" style="--ch-c:#c9a84c;--ch-d:0.3s">R</span><span class="maref-ch" style="--ch-c:#e8c547;--ch-d:0.45s">E</span><span class="maref-ch" style="--ch-c:#f0d27c;--ch-d:0.6s">F</span></div>
           <!-- Line 2: agent Governance OS -->
           <div class="mt-4 text-xl sm:text-2xl md:text-3xl text-brand-text-muted font-light tracking-wider" style="opacity: 0.6;">
             {t.brandTag}
           </div>
           <!-- Line 3: motto — blue, extra spacing -->
-          <div class="text-5xl sm:text-6xl md:text-7xl tracking-wide font-semibold text-[#3b82f6]" style="margin-top: 6rem;">
+          <div class="text-5xl sm:text-6xl md:text-7xl tracking-wide font-semibold text-brand-accent-blue" style="margin-top: 6rem;">
             {t.brandMotto}
           </div>
         </div>
@@ -137,18 +123,9 @@ try {
       </div>
     </div>
 
-    <!-- Hero visual — floating with glow -->
+    <!-- Hero visual — 治理核心动画（Agent 汇聚 + 拦截） -->
     <div class="hero-visual mb-20">
-      {heroSvgContent ? (
-        <Fragment set:html={heroSvgContent} />
-      ) : (
-        <img
-          src={locale === "zh" ? "/images/hero-main.svg" : "/images/hero-main-en.svg"}
-          alt="MAREF Agent Governance OS — multiple AI agents governed by a central hub"
-          loading="eager"
-          class="w-full h-auto block"
-        />
-      )}
+      <HeroCore locale={locale} />
     </div>
 
     <!-- Privacy trust bar — centered -->
@@ -186,7 +163,7 @@ try {
     font-weight: 500;
     letter-spacing: 1.44px;
     text-transform: uppercase;
-    color: #011d1c;
+    color: var(--color-brand-bg-primary);
     background: var(--gradient-current);
     border-radius: 6px;
     transition: all 0.3s ease;
@@ -222,9 +199,9 @@ try {
     border-radius: 6px;
     padding: 1px;
     background: var(--gradient-aurora);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
     -webkit-mask-composite: xor;
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
     mask-composite: exclude;
     pointer-events: none;
   }

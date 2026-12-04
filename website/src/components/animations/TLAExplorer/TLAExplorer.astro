@@ -1,0 +1,40 @@
+---
+import TLAExplorer from "./TLAExplorer";
+
+export interface Props {
+  locale?: string;
+  scrollDriven?: boolean;
+}
+
+const { locale = "en", scrollDriven = false } = Astro.props;
+
+const content = locale === "zh" ? {
+  badge: "TLA+ 模型检查",
+  title: "状态空间巡查：不变量即红线",
+  subtitle: "模型检查器枚举全部可达状态，一旦某条路径违反不变量，立即标记并阻止——不是“我们认为安全”，而是“检查过每一个状态”。",
+  checkedLabel: "已检查状态",
+  blockedLabel: "违规已阻止",
+  run: "巡查",
+  reset: "重置",
+  violations: [
+    "StateInv：未经 HMAC 签名审批，禁止进入 HALT",
+    "AuthInv：无身份凭证，禁止调用特权工具",
+    "FlowInv：任何状态转换汉明距离必须 = 1",
+  ],
+} : {
+  badge: "TLA+ Model Checking",
+  title: "State-Space Sweep: Invariants as Red Lines",
+  subtitle: "The model checker enumerates every reachable state. Any path that violates an invariant is flagged and blocked — not “we believe it's safe”, but “every state was checked”.",
+  checkedLabel: "States checked",
+  blockedLabel: "Violations blocked",
+  run: "Sweep",
+  reset: "Reset",
+  violations: [
+    "StateInv: cannot reach HALT without HMAC-signed approval",
+    "AuthInv: no privileged tool call without identity",
+    "FlowInv: every transition must be hamming distance = 1",
+  ],
+};
+---
+
+<TLAExplorer client:visible content={content} scrollDriven={scrollDriven} />

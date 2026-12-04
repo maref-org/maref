@@ -1,0 +1,84 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "Agent 合规治理";
+const description = "AI Agent 的 EU AI Act 合规——高风险义务、6 个月日志保留，以及 MAREF 如何让你的审计链可辩护。";
+const canonical = "/zh/compliance";
+
+const checklist = [
+  { item: "记录每个 AI 决策，留下防篡改的证据链", mar: true },
+  { item: "自动保留日志至规定期限（高风险 AI 系统 6 个月）", mar: true },
+  { item: "把每个操作绑定到可审计、可追责的身份", mar: true },
+  { item: "为高风险操作保留人工复核通道", mar: true },
+  { item: "能够离线复现「这个决策是怎么做出的」", mar: true },
+];
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 800px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      Agent 合规治理：<br />
+      <span class="text-brand-accent-blue">做到审计就绪</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">EU AI Act 的义务已经到来。多年之后，你还能证明你的 AI 今天做了什么决策吗？</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">EU AI Act 时间线</h2>
+      <ul class="space-y-4 text-brand-text-secondary">
+        <li class="flex gap-4">
+          <span class="shrink-0 font-bold text-snow-sheet">2025-02</span>
+          <span><strong class="text-snow-sheet">第 5 条——禁止性实践</strong>生效。社会评分、利用弱点实施操纵等被禁止的使用方式已属违法。</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="shrink-0 font-bold text-snow-sheet">2026-08</span>
+          <span><strong class="text-snow-sheet">高风险 AI 义务开始适用</strong>——包括高风险系统的治理、透明度和人工监督义务。</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="shrink-0 font-bold text-snow-sheet">第 19 条</span>
+          <span><strong class="text-snow-sheet">自动日志保留</strong>——高风险 AI 系统必须自动记录事件，保留期限不少于 <strong class="text-snow-sheet">6 个月</strong>。</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">不合规的代价</h2>
+      <p class="text-brand-text-secondary mb-4">EU AI Act 罚款按违规类型分级：</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">第 5 条（禁止性实践）：</strong>最高 €3,500 万 或全球年营业额的 7%。</li>
+        <li><strong class="text-snow-sheet">其他义务（含日志保留）：</strong>最高 €1,500 万 或全球年营业额的 3%。</li>
+      </ul>
+      <p class="text-brand-text-secondary">「这个决策是怎么做出的」这一举证要求不会随季度结束而消失。证据必须经得起审计。</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">MAREF 如何帮你合规</h2>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">防篡改审计链</strong>——每个操作都用 Ed25519 签名并做 Merkle 链接，日志无法被静默篡改。</li>
+        <li><strong class="text-snow-sheet">离线验证 CLI</strong>——在你的自有基础设施上验证审计链完整性，无需把数据交给第三方。</li>
+        <li><strong class="text-snow-sheet">可追责身份</strong>——每个 Agent 有独立身份（工牌），每个操作都绑定到它。</li>
+        <li><strong class="text-snow-sheet">人工复核通道</strong>——4 级决策树只把少量操作交给人审，保证高风险决策有人监督。</li>
+        <li><strong class="text-snow-sheet">保留就绪的日志</strong>——自动事件日志，对齐 6 个月保留要求。</li>
+        <li><strong class="text-snow-sheet">商用密码支持</strong>——SM2/SM3/SM4-GCM（SM 系列：GB/T 32918 SM2、GB/T 32905 SM3、GB/T 32907 SM4），适配需要国产密码标准的部署场景。</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">审计就绪检查清单</h2>
+      <ul class="space-y-3">
+        {checklist.map((c) => (
+          <li class="flex items-start gap-3 text-brand-text-secondary">
+            <span class="shrink-0 mt-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold" style="background-color: var(--color-brand-accent-blue); color: var(--color-brand-bg-primary);">✓</span>
+            {c.item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>

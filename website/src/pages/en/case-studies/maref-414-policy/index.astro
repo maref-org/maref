@@ -1,0 +1,217 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "MAREF × 414 Policy: AI Service Provider Governance Compliance";
+const description = "MIIT 414 policy requires 3000 AI service providers with governance capabilities. MAREF provides production-grade Agent governance with 5-line integration and OWASP Agentic Top 10 coverage.";
+const canonical = "/en/case-studies/maref-414-policy";
+
+const stats = [
+  { value: "3000+", label: "Service Providers Target" },
+  { value: "4/4", label: "Governance = Hard Requirement" },
+  { value: "10/10", label: "OWASP Coverage" },
+  { value: "5 lines", label: "of Code Integration" },
+];
+
+const painPoints = [
+  {
+    title: "Have Agents, No Governance",
+    description: "Multi-agent systems running naked — no approval gates, circuit breakers, or audit chains",
+    icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z",
+  },
+  {
+    title: "Have Security Awareness, No Baseline",
+    description: "OWASP Agentic Top 10 published, but few frameworks in China provide full coverage",
+    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+  },
+  {
+    title: "Have Compliance Needs, No Tools",
+    description: "SOE procurement requires evidence for Class 2 compliance, Critical Infrastructure protection, and Data Security Law",
+    icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+  },
+];
+
+const solutions = [
+  {
+    title: "10-State Gray Code Governance State Machine",
+    description: "Hamming distance = 1 design ensures no security gates are skipped during transitions",
+    features: ["Auto-HALT after 3 consecutive failures", "30s cooldown prevents cascade failures", "Mathematically provable safety guarantees"],
+  },
+  {
+    title: "OWASP Agentic Top 10 Full Coverage",
+    description: "8-layer defense architecture with 10/10 risk coverage",
+    features: ["Input sanitization + permission checks", "Tool call auditing + sandbox isolation", "Security gates + policy decision trees"],
+  },
+  {
+    title: "Verifiable Audit Chain + Chinese Crypto",
+    description: "Ed25519 signatures + Merkle tree aggregation with offline verification",
+    features: ["Native SM2/SM3/SM4-GCM support", "Cross-organization federated audit", "Tamper-proof evidence chain"],
+  },
+];
+
+const timeline = [
+  { date: "2026-08-31", event: "Policy 414 Released" },
+  { date: "2026-12-01", event: "First Batch Submission Deadline" },
+  { date: "End of 2026", event: "National Target: 2000+ Providers" },
+  { date: "End of 2027", event: "National Target: 3000+ Providers" },
+];
+
+const codeExample = `from maref.loop import GovernedLoop
+
+# 5-line integration with any Agent framework
+loop = GovernedLoop(governance=MAREF_OVERLAY)
+result = await loop.run(agent=my_crewai_crew)
+
+# One-command security audit
+maref audit --level L3
+
+# Emergency response
+maref halt --scope all-agents --reason "suspicious-tool-chain"`;
+---
+
+<BaseLayout {title} {description} {canonical}>
+  <NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 1000px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      MAREF × 414 Policy
+    </h1>
+    <p class="text-xl text-brand-text-secondary mb-8">
+      AI Service Provider Governance Compliance Guide
+    </p>
+
+    <div class="bg-surface-secondary rounded-xl p-8 mb-12">
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">Policy Basis</strong>: MIIT Document 414 (2026) — Notice on Carrying Out Special Actions for Cultivating AI Application Service Providers
+      </p>
+      <p class="text-brand-text-secondary">
+        <strong class="text-snow-sheet">Core Requirement</strong>: National provider pool exceeding 2000 by end of 2026, 3000+ by end of 2027. Governance is one of four core capabilities.
+      </p>
+    </div>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Key Metrics</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((stat) => (
+          <div class="bg-surface-secondary rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-brand-gold mb-2">{stat.value}</div>
+            <div class="text-sm text-brand-text-secondary">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Three Critical Gaps</h2>
+      <div class="space-y-6">
+        {painPoints.map((pain) => (
+          <div class="bg-surface-secondary rounded-xl p-6 flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={pain.icon} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-snow-sheet mb-2">{pain.title}</h3>
+              <p class="text-brand-text-secondary">{pain.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">MAREF Solutions</h2>
+      <div class="space-y-8">
+        {solutions.map((solution) => (
+          <div class="bg-surface-secondary rounded-xl p-8">
+            <h3 class="text-2xl font-bold text-snow-sheet mb-4">{solution.title}</h3>
+            <p class="text-brand-text-secondary mb-6">{solution.description}</p>
+            <ul class="space-y-3">
+              {solution.features.map((feature) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-brand-gold mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-brand-text-secondary">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Code Example</h2>
+      <div class="bg-surface-secondary rounded-xl p-6 overflow-x-auto">
+        <pre class="text-sm text-brand-text-secondary font-mono"><code>{codeExample}</code></pre>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Policy Timeline</h2>
+      <div class="relative">
+        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-gold/30"></div>
+        <div class="space-y-8">
+          {timeline.map((item, i) => (
+            <div class="flex gap-6 items-start">
+              <div class="relative z-10 w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-sm font-bold text-snow-dark">
+                {i + 1}
+              </div>
+              <div class="bg-surface-secondary rounded-xl p-6 flex-1">
+                <div class="text-brand-gold font-semibold mb-1">{item.date}</div>
+                <div class="text-snow-sheet">{item.event}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">Governance Maturity Model</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <div class="space-y-4">
+          {[
+            { level: "L1", name: "Basic Logging", desc: "Structured operation log storage" },
+            { level: "L2", name: "Input Sanitization + Permission Checks", desc: "Basic security protection" },
+            { level: "L3", name: "Tool Call Audit + Sandbox Isolation", desc: "Recommended for pool entry" },
+            { level: "L4", name: "Security Gates + Policy Decision Trees + Threat Detection", desc: "Production-grade security" },
+            { level: "L5", name: "Formal Verification + Verifiable Audit Chain + Chinese Crypto", desc: "Highest security level" },
+          ].map((item) => (
+            <div class="flex items-center gap-4 p-4 bg-surface-primary rounded-lg">
+              <div class="w-12 h-12 bg-brand-gold/20 rounded-lg flex items-center justify-center text-brand-gold font-bold">
+                {item.level}
+              </div>
+              <div class="flex-1">
+                <div class="font-semibold text-snow-sheet">{item.name}</div>
+                <div class="text-sm text-brand-text-secondary">{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="text-sm text-brand-text-secondary mt-6">
+          Run <code class="bg-surface-primary px-2 py-1 rounded">maref audit --level L3</code> to auto-generate pool entry assessment report
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-brand-gold/20 to-transparent rounded-xl p-8 border border-brand-gold/30">
+        <h2 class="text-2xl font-bold text-snow-sheet mb-4">Less than 100 Days Until Deadline</h2>
+        <p class="text-brand-text-secondary mb-6">
+          Governance capability is not a bonus — it's a prerequisite. MAREF is open source, free, and Apache 2.0 licensed.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/en/docs/quickstart/" class="px-6 py-3 bg-brand-gold text-snow-dark font-semibold rounded-lg hover:opacity-90 transition-opacity">
+            Get Started
+          </a>
+          <a href="https://github.com/maref-org/maref" class="px-6 py-3 bg-surface-secondary text-snow-sheet font-semibold rounded-lg hover:bg-surface-primary transition-colors" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

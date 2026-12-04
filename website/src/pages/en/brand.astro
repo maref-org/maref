@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "Brand";
+const description = "What MAREF is, where the name comes from, and the design language behind the project. Open source under Apache-2.0.";
+const canonical = "/en/brand";
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      The <span class="text-brand-accent-blue">MAREF</span> brand.
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">What we build, where the name comes from, and how we talk about it.</p>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">What MAREF is</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        <strong>MAREF</strong> — <strong>Multi-Agent Recursive Evolution Framework</strong> — is the open-source agent governance operating system. It makes multi-agent AI systems <em>measurably safe</em>: TLA+ formal verification, Lyapunov-style convergence monitoring, per-agent Ed25519 identity, and a cryptographic audit trail.
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        The positioning is deliberate: governance isn't a feature of MAREF, it <em>is</em> MAREF. Every agent, every tool call, every decision passes through a constitutional layer.
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Where the name comes from</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        The three words in the name map to three claims we make:
+      </p>
+      <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+        <li><strong>Multi-Agent</strong> — built for fleets of agents, not a single chatbot. Governance that scales across a federation.</li>
+        <li><strong>Recursive</strong> — the system gets measurably safer over time, converging instead of degrading.</li>
+        <li><strong>Evolution</strong> — self-improvement under constraint, not runaway emergence.</li>
+      </ul>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        "Mar" also nods to the deep-sea reference used throughout the brand: governance as the pressure that keeps things from collapsing under depth.
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Design language</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        The visual identity is built around a deep-sea palette — the site runs on CSS variables you can reuse for your own MAREF-adjacent tooling:
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4 mb-6">
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--color-brand-accent-blue);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">Accent blue</p>
+          <p class="text-xs text-brand-text-muted">Primary actions, links, highlights</p>
+        </div>
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--color-brand-accent-cyan);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">Accent cyan</p>
+          <p class="text-xs text-brand-text-muted">Secondary protocol accents (A2A)</p>
+        </div>
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--surface-trench); border: 1px solid var(--color-brand-border);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">Surface trench</p>
+          <p class="text-xs text-brand-text-muted">Deep backgrounds, footer</p>
+        </div>
+        <div class="glass-card p-4">
+          <div class="h-10 rounded-lg mb-3" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);"></div>
+          <p class="text-sm font-medium text-brand-text-primary">Code surface</p>
+          <p class="text-xs text-brand-text-muted">Code blocks, tables, terminals</p>
+        </div>
+      </div>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        Typography and full token definitions live in the site's global stylesheet (<code>src/styles/</code>), and the brand mark is the "governed agent" glyph used across the site.
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">License &amp; governance</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        MAREF is released under <strong>Apache-2.0</strong>. The project is in active development — 4,300+ tests, 82% code coverage — and its own development pipeline is a reference deployment of the governance model it sells. No dark patterns, no invented metrics, no anonymous testimonials.
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        Brand assets, the technical whitepaper, and the security whitepaper are available in the repository.
+      </p>
+    </section>
+
+    <section class="glass-card mb-12 p-6">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Use the mark</h2>
+      <p class="text-brand-text-secondary mb-6">
+        Anything under Apache-2.0 is yours to build on. If you ship something MAREF-based, we'd love to link it.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3 px-6 rounded-lg font-medium text-white transition-colors" style="background-color: var(--color-brand-accent-blue);">GitHub Repository</a>
+        <a href="/en/about/" class="flex-1 text-center py-3 px-6 rounded-lg font-medium transition-colors" style="border: 1px solid var(--color-brand-border);">About MAREF</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

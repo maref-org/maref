@@ -1,0 +1,35 @@
+---
+// 母稿驱动的博客渲染路由（content collection 机制，叙事生成线 L3）
+// 静态路由（手写 .astro 文章）优先于本动态路由——旧文章不受影响
+import { getCollection, render } from "astro:content";
+import BlogLayout from "@/layouts/BlogLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    "blog",
+    ({ data }) => data.lang === "en" && !data.draft,
+  );
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/^en\//, "") },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const canonicalPath = post.data.canonical
+  ? new URL(post.data.canonical).pathname
+  : undefined;
+---
+
+<BlogLayout
+  locale="en"
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date.toISOString().slice(0, 10)}
+  author={post.data.author}
+  tags={post.data.tags}
+  canonical={canonicalPath}
+>
+  <Content />
+</BlogLayout>

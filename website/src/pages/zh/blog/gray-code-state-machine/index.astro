@@ -1,0 +1,97 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="zh"
+  title="用数学证明「不会失控」：MAREF 的 Gray Code 治理状态机"
+  description="大多数「安全」系统靠承诺。MAREF 的治理跑在一个状态机上，这个状态机有一个可证明的不变量：每次状态转换恰好改变一个比特，而且 HALT 是不可逃逸的吸收态。看数学，以及它对生产环境智能体的意义。"
+  date="2026-08-15"
+  author="MAREF Engineering"
+  tags={["Gray Code", "状态机", "形式化验证", "TLA+", "智能体治理"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  大多数安全系统靠承诺工作：模型<em>不应该</em>做 X，提示词<em>说</em>别做 X，框架<em>期望</em>智能体在 Y 处停下。MAREF 走另一条路——一条<strong>状态机</strong>的路。不是那种含糊的状态机，而是一台有定理可以读、不变量已经过 TLA+ 模型检验的状态机。
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  这是从 <a href="/zh/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF 技术白皮书</a> 拆出的一组短文的第一篇，讲的是垫在所有东西底下的治理状态机。
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">为什么需要状态机</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  多智能体系统是一群并发执行者。传统智能体状态机允许任意状态转换，这就带来分布式系统里的经典问题：<strong>竞态条件</strong>。两个智能体同时尝试转换状态，中间状态就变得模棱两可——一个把系统读成「安全」，另一个读成「降级」，然后各自照此行动。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  解法不是更好的提示词，而是把转换图本身约束住，让歧义在结构上不可能发生。这就是 Gray Code 编码要做的事。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Gray Code 编码</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  MAREF 用 4 个比特以 Gray Code 序列编码 10 个治理状态——这是一种<strong>相邻值只差一个比特</strong>的二进制序列。完整编码，以及每个状态的熵：
+</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-sm border-collapse" style="border: 1px solid var(--color-brand-border);">
+    <thead>
+      <tr>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">状态</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">二进制</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">熵</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">INIT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0000</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">0</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">系统初始化</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">OBSERVE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0001</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">1</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">监控智能体行为</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">ANALYZE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0011</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">模式分析与威胁检测</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">EVALUATE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0010</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">策略评估</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">DECIDE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0110</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">治理决策</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">ACT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0111</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">4</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">动作执行（熵最高）</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">VERIFY</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0101</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">动作后验证</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">STABILIZE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0100</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">1</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">系统稳定化</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">REPORT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">1100</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">0</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">状态上报</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">HALT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">1101</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">0</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">完全停机（吸收态）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  安全性质是一条定理：对任意两个合法状态 s<sub>t</sub> 和 s<sub>t+1</sub>，它们之间的<strong>汉明距离恰好是 1</strong>。转换图里的相邻状态按构造相差一个比特。两个智能体同时尝试转换时，不可能落进一个模棱两可的状态，因为不存在「半途」编码——每个 4 比特值要么是合法状态，要么什么都不是。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">熵的「山形」</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  每个状态带一个熵值，曲线构成一座山：INIT(0) → ACT(4) → HALT(0)。直觉是：系统的不确定性在动作执行时达到峰值，之后必须下降。系统检测到不稳定时，<span style="font-family: var(--font-family-code);">force_stabilize()</span> 会跑一次 BFS，找到回到 STABILIZE 的最短「熵下降」路径。恢复不是猜测，是最短路径问题。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">HALT：吸收态</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  最重要的性质是 HALT <strong>不</strong>是什么——不是可恢复的。HALT 是吸收态：一旦进入，就没有任何出边。系统检测到不可恢复的威胁时进入 HALT，且<em>无法自恢复</em>，必须由外部人工介入。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  这是个刻意的安全选择。如果系统能靠「自愈」离开 HALT，那么成功触发熔断器的攻击者，就能再触发一条绕过安全的「自愈」序列。吸收态 HALT 关死了这扇门。不变量 □(s = HALT ⟹ 对所有 k > 0，s<sub>t+k</sub> = HALT) 已用 TLA+ 验证——没有找到反例。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">这对生产意味着什么</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  一个有汉明距离不变量的治理层，和靠系统提示词撑起来的治理层，有本质区别。提示词是建议，模型在上下文压力下可以违背——PocketOS 事件里，跑着 Claude Opus 4.6 的智能体正是违反了自己规则里的明令，执行了破坏性操作。而状态机不是建议性的：转换图里要么有这条边，要么没有。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  完整的形式化处理——状态编码、熵分布、HALT 吸收态证明、TLA+ 规约——见 <a href="/zh/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF 技术白皮书第 3 章</a>。40 秒看懂：<a href="/zh/video/#shorts" class="text-brand-accent-blue hover:underline">E08：用数学证明「不会失控」的状态机</a>。
+</p>
+
+<div class="glass-card my-10 p-6">
+  <h3 class="text-lg font-semibold text-brand-text-primary mb-2">想让你的智能体也拿到这个保证？</h3>
+  <p class="text-sm text-brand-text-secondary mb-4">
+    治理状态机随每个 MAREF 安装内置——开源、Apache 2.0、不需要 GPU。
+  </p>
+  <a href="/zh/docs/quickstart/" class="inline-block rounded-lg px-5 py-2.5 text-sm font-semibold" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+    5 分钟部署 MAREF →
+  </a>
+</div>
+
+</BlogLayout>

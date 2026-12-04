@@ -1,0 +1,274 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "Global AI Agent Regulations: EU vs China vs US";
+const description = "A side-by-side comparison of the EU AI Act, China's Generative AI Interim Measures, and US AI Executive Orders — and what they mean for enterprise AI agent deployments.";
+const canonical = "/en/regulations";
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 900px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      Global AI Agent<br />
+      <span class="text-brand-accent-blue">Regulations</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">The EU AI Act, China's Generative AI Interim Measures, and US AI Executive Orders form the three poles of AI regulation. Each approaches AI agent governance differently — and enterprises deploying agents across borders must satisfy all three.</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Regulation Overview</h2>
+      <div class="space-y-6 text-brand-text-secondary">
+        <p>
+          <strong class="text-snow-sheet">EU AI Act</strong> (Regulation (EU) 2024/1689) — the world's first comprehensive AI regulation. Entered into force August 2024, with a phased rollout: prohibited practices (Article 5) applied February 2025, and the most consequential obligations for high-risk AI systems apply August 2026. It follows a risk-based framework: prohibited, high-risk, limited-risk, and minimal-risk. For AI agents, the high-risk category — defined by Annex III (biometrics, critical infrastructure, education, employment, access to essential services, law enforcement, migration, justice, and democratic processes) — imposes mandatory logging, human oversight, transparency, and risk management obligations. Enforcement is by member-state market surveillance authorities, with fines reaching €35 million or 7% of worldwide annual turnover.
+        </p>
+        <p>
+          <strong class="text-snow-sheet">China's Generative AI Interim Measures</strong> (《生成式人工智能服务管理暂行办法》) — effective August 15, 2023. Unlike the EU's risk-tiered approach, China regulates the <em>act of providing generative AI services to the public</em>. The scope is service-defined rather than risk-defined. Key obligations include algorithm filing and safety assessment (for services with public-opinion attributes), content safety (training data legality, prohibition of illegal content), content labeling per the Deep Synthesis Provisions, and prompt incident response. Penalties are enforced through the Cybersecurity Law, Data Security Law, and Personal Information Protection Law. For AI agents that generate content or interact with the Chinese public, the Measures impose provider-level accountability that is the most stringent of the three regimes on content provenance.
+        </p>
+        <p>
+          <strong class="text-snow-sheet">US AI Executive Orders</strong> — a fragmented, administration-dependent landscape. The Biden Executive Order 14110 (October 2023) established federal safety testing, watermarking, and reporting requirements for dual-use foundation models. The Trump Executive Order 14179 (January 2025) revoked it in favor of a deregulatory approach. Executive Order 14265 (September 2025) introduced a new framework emphasizing American leadership, open-source promotion, and minimal federal intervention. Without comprehensive federal legislation, US AI regulation remains a patchwork: sectoral regulators (FTC, EEOC, CFPB, FDA), state-level laws (California, Colorado, New York), and federal procurement standards. For AI agents, this means no single compliance checklist — but a growing surface of sectoral and state requirements.
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">10-Dimension Comparison</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20">Dimension</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">EU AI Act</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">China (Interim Measures)</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">US (Executive Orders)</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">1. Effective Date</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">1 Aug 2024 (entry into force); prohibited practices 2 Feb 2025; high-risk obligations 2 Aug 2026; GPAI rules 2 Aug 2025</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">15 Aug 2023 (promulgated 10 Jul 2023, immediate effect)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No unified date. Biden 14110 (30 Oct 2023); Trump 14179 (23 Jan 2025, revoked); Trump 14265 (15 Sep 2025, current framework)</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">2. Jurisdiction</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Providers and deployers placing AI systems in the EU market, plus third-country providers whose system output is used in the EU (extraterritorial)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Providers offering generative AI services to the public within China; overseas providers serving the Chinese public also covered</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">EOs bind federal agencies & contractors; private sector indirect (FTC, sectoral regulators); state laws apply in CA, CO, NY, etc.</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">3. High-Risk Classification</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 6 + Annex III (biometrics, critical infra, education, employment, essential services, law enforcement, migration, justice, elections); safety components of Annex I products; provider self-assessment</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No risk-tier system. Obligation differentiated by "public opinion or social mobilization capability" (具有舆论属性或社会动员能力) — determines filing & safety assessment trigger</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No federal statutory high-risk definition. NIST AI RMF provides voluntary risk framework. Sectoral definitions (FDA medical AI, ECOA credit, FCRA employment) apply case-by-case</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">4. Log Retention</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 19 — automatic recording of events; ≥6 months retention; retained for the system's lifetime. High-risk systems only</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No specific retention days in the Measures. Cybersecurity Law Art 21 — network logs retained ≥6 months. Complaint handling records must be kept</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No federal AI logging requirement. Sectoral record-keeping (SEC, FDA, financial regulators). State-level AI laws (CO, CA) begin introducing audit trail requirements</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">5. Human Oversight</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 14 — high-risk systems must be designed for effective human oversight; deployer must ensure natural persons understand capabilities and limitations</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No explicit human-in-the-loop clause. Art 4 (content safety) + Art 15 (incident response) imply provider accountability. Providers must take responsibility for outputs</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No federal human oversight mandate. NIST AI RMF recommends human-in-the-loop (HITL) for high-consequence decisions. Industry self-regulation</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">6. Algorithm Filing</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No general filing/registration for AI systems. High-risk systems may require registration in EU database (per member state). GPAI models no filing</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 6 — services with public opinion/social mobilization capability must file algorithm with CAC + pass safety assessment. Filing obligations include changes/deregistration</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No federal algorithm filing. NIST Model Card & AI transparency reports recommended. NYC Local Law 144 requires bias audit + notification for AI hiring tools. Colorado AI Act (2026) introduces consumer notice</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">7. Fines & Penalties</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 5 violations: up to €35M or 7% of global annual turnover. Other obligations (logging, transparency, oversight): up to €15M or 3%. Whichever is higher</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Measures don't set fines. Enforcement via Cybersecurity Law, Data Security Law, PIPL — corrective orders, warnings, fines, suspension, license revocation. Art 20: penalties per relevant laws</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No AI-specific fine schedule. FTC §5: up to ~$51,744/violation (2025 inflation-adjusted). Civil penalties. State AG enforcement. Class-action liability under state tort law</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">8. Cryptography Requirements</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No mandated crypto algorithm. Log integrity & data protection required (GDPR Art 32). Evidence must be tamper-evident but algorithm is free choice</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No general AI crypto mandate. Cryptography Law requires classified/CII systems to use national crypto standards (SM series: SM2/SM3/SM4-GCM, GB/T 32918/32905/32907). Increasingly expected in CAICT assessments</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No AI-specific crypto mandate. NIST standards (FIPS 140-3, SP 800-series) for federal systems. FISMA for federal information security. Federal contractors bound by NIST crypto</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">9. Cross-Border Data</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">GDPR Chapter V — adequacy decisions, Standard Contractual Clauses (SCCs), Binding Corporate Rules (BCRs) for transfers to third countries. Strict enforcement post-Schrems II</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Data Security Law (important data security assessment) + PIPL (outbound transfer via security assessment, SCC, or certification). CII operators' personal data must stay in China. Data localization strong</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No comprehensive federal law. CFIUS (national security review for foreign AI investment). BIS export controls (advanced chips, model weights). EU-US Data Privacy Framework. State laws (CCPA, CPA) add friction</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">10. Open-Source Exemption</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 2(12) — open-source AI components significantly exempted unless placed on the market as part of a paid service or classified as high-risk. High-risk override applies</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Measures apply to "providers offering services to the public." Self-use/non-public use may be exempt. Open-source projects that serve the public remain subject. Legal gray area for open-source model providers</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Biden 14110 had reporting requirements for dual-use foundation models with open-source exemption debated. Trump 14265 promotes open-source with lighter regulation. No statutory exemption framework</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">EU AI Act — Deep Dive</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">Key Provisions for AI Agents</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">Article 12 — Record-keeping.</strong> Providers of high-risk AI systems must design the system with automatic event-logging capabilities. This is the closest direct parallel to agent governance logging.</li>
+          <li><strong class="text-snow-sheet">Article 13 — Transparency.</strong> High-risk systems must be designed to be sufficiently transparent for deployers to interpret and use the output appropriately. For autonomous agents, this means the agent's decision process must be auditable and explainable at the action level.</li>
+          <li><strong class="text-snow-sheet">Article 14 — Human Oversight.</strong> High-risk systems must be designed for effective human oversight, including the ability to override or stop the system. This maps directly to agent circuit breakers, kill-switches, and human-in-the-loop approval gates.</li>
+          <li><strong class="text-snow-sheet">Article 19 — Automatic Logging.</strong> High-risk AI systems must automatically record events during operation. Retention ≥6 months. Logs must include the identity of the operator, the time of the event, and the system's decision output.</li>
+          <li><strong class="text-snow-sheet">Article 26 — Deployer Obligations.</strong> Deployers must use the system according to instructions, monitor for anomalies, and ensure human oversight. For agent deployments, this means deploying agents within a defined governance boundary.</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">Impact on Agent Governance</h3>
+        <p>The EU AI Act treats AI agents as high-risk systems when they operate in Annex III domains. This means every agent action must be logged, signed, and verifiable. The human oversight requirement (Art 14) is particularly challenging for autonomous agents: if an agent acts without human confirmation, how do you satisfy the "effective oversight" mandate? The answer lies in <em>sampling-based</em> human review — a small fraction of high-risk actions are routed to human reviewers, and the rest are governed by enforced rules and invariants. MAREF's 4-level human review decision tree (constitution → invite → gate → human) is designed exactly for this pattern.</p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">China Generative AI Interim Measures — Deep Dive</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">Key Provisions for AI Agents</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">Article 4 — Content Safety.</strong> Providers must ensure generated content complies with Chinese laws, upholds socialist core values, and does not contain illegal content (subversion of state power, terrorism, hate speech, violence, pornography, discrimination, false information, infringement of rights).</li>
+          <li><strong class="text-snow-sheet">Article 6 — Algorithm Filing.</strong> Services with "public opinion attributes or social mobilization capabilities" must file with the Cyberspace Administration of China (CAC) and undergo a safety assessment. This is the most operationally significant obligation for AI agents deployed in China.</li>
+          <li><strong class="text-snow-sheet">Article 7 — Training Data.</strong> Training data must have lawful sources, respect intellectual property, and protect personal information. Data must not contain illegal content. Providers must take measures to improve training data quality and representativeness.</li>
+          <li><strong class="text-snow-sheet">Article 9 — Service Agreements.</strong> Providers must sign service agreements with registered users, fulfill personal information protection obligations, and ensure stable, secure, and continuous service.</li>
+          <li><strong class="text-snow-sheet">Article 11 — Content Labeling.</strong> Per the Deep Synthesis Provisions, AI-generated content (images, video, audio, text) must be labeled to indicate it is AI-generated. For AI agents, this means every agent-generated output reaching a user must carry a provenance label.</li>
+          <li><strong class="text-snow-sheet">Article 15 — Incident Response.</strong> Providers must establish mechanisms for timely handling of illegal content, including model retraining, service suspension, or termination. This maps to the agent circuit-breaker and kill-switch pattern.</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">Impact on Agent Governance</h3>
+        <p>China's approach is provider-centric: the entity providing the AI service bears full responsibility for its outputs. For AI agents, this means every agent action must be traceable, every generated output must be labeled, and the provider must be able to demonstrate content safety controls. The algorithm filing requirement (Art 6) is unique among the three regimes — it requires a structured submission describing the algorithm's purpose, data, and safety governance. MAREF's audit trail and constitution-based governance provide the evidentiary foundation for these filings. The SM cryptography requirement (implied through the Cryptography Law for regulated industries) means SM2/SM3/SM4-GCM support is essential for deployments in China's financial, government, and critical infrastructure sectors.</p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">US AI Executive Orders — Deep Dive</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">Key Provisions for AI Agents</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">Biden EO 14110 (Oct 2023 — largely revoked).</strong> Section 4.2 mandated safety testing and red-teaming for dual-use foundation models; reporting to the Department of Commerce. Section 4.6 required federal agencies to develop guidance on content authentication and watermarking. Section 10.1(b) required NIST to develop AI safety standards. While revoked, many of its principles persist through NIST guidance and industry norms.</li>
+          <li><strong class="text-snow-sheet">Trump EO 14179 (Jan 2025 — revoked).</strong> "Removing Barriers to American Leadership in AI." Revoked 14110, removed reporting requirements for AI developers, and directed agencies to reduce regulatory barriers. Its brief tenure created regulatory uncertainty.</li>
+          <li><strong class="text-snow-sheet">Trump EO 14265 (Sep 2025 — current).</strong> "Advancing United States Leadership in Artificial Intelligence." Establishes a new framework: promotes open-source AI development, limits federal agencies' ability to impose AI-specific regulations, directs NIST to update the AI RMF with a lighter-touch approach, and emphasizes voluntary standards over mandatory obligations.</li>
+          <li><strong class="text-snow-sheet">NIST AI RMF (National Institute of Standards and Technology).</strong> The de facto governance framework in the US. Organizes AI risk management into four functions: GOVERN, MAP, MEASURE, and MANAGE. While voluntary, it is increasingly referenced in federal procurement and state legislation.</li>
+          <li><strong class="text-snow-sheet">State-Level Regulation.</strong> Colorado AI Act (2026) — first comprehensive state AI law, requiring risk assessments for high-risk AI systems. California — proposed AI safety legislation (SB 1047 vetoed 2024, ongoing). New York — NYC Local Law 144 (hiring AI audit requirement). The state-level patchwork is growing faster than federal action.</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">Impact on Agent Governance</h3>
+        <p>The US regulatory landscape for AI agents is the least prescriptive of the three regimes, but also the most fragmented. The absence of a comprehensive federal law means compliance is distributed across sectoral regulators (FTC for consumer protection, EEOC for employment, FDA for healthcare, CFPB for financial services) and an accelerating wave of state laws. The practical implication for AI agent deployments: build governance that is <em>adaptable</em> — capable of satisfying different regulatory baselines as requirements evolve. NIST AI RMF's GOVERN function provides a useful framework for organizing agent governance controls: constitutional rules, identity management, audit trails, and human oversight all map to GOVERN. MAREF's ability to generate compliance reports, produce model cards, and support red-teaming aligns with the NIST framework's emphasis on transparency and testing.</p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">MAREF Compliance Mapping</h2>
+      <p class="text-brand-text-secondary mb-4">MAREF was designed from the ground up as a governance operating system. Its features map directly to regulatory obligations across all three regimes:</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF Feature</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">EU AI Act</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">China</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">US</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Tamper-evident audit chain (Ed25519 + Merkle)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 12, 19 — record-keeping & automatic logging</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 4, 15 — content safety & incident response traceability</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN — transparency & accountability</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Offline verification CLI</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 13 — transparency; Art 19 — log integrity</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Data Security Law — data localization & audit readiness</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN — independent verification</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Per-agent identity (badge)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 14, 26 — human oversight & deployer obligations</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 9 — service agreements & accountability</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MAP — actor identification</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">4-level human review decision tree</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 14 — human oversight; Art 26 — deployer monitoring</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 15 — incident response & timely intervention</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN — human-in-the-loop alignment</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Automatic retention-ready logging</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 19 — ≥6 months automatic event logging</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Cybersecurity Law Art 21 — network log retention</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MEASURE — monitoring & measurement</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">SM2/SM3/SM4-GCM national cryptography</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No direct mandate (GDPR encryption sufficient)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Cryptography Law — SM series for CII / classified systems</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST FIPS 140-3 equivalent for federal systems</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Constitution-based governance</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 13 — transparency; Art 9 — risk management system</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 4 — content safety rules; Art 6 — algorithm governance</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF GOVERN — policies, processes, roles</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Safety gates / fail-closed circuit breaker</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 14 — human oversight override capability</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 15 — incident response & service suspension</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MANAGE — incident response planning</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Trajectory capture / decision tracing</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 13 — transparency; Art 12 — traceability</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Art 4 — content provenance; Art 11 — AI labeling</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">NIST AI RMF MEASURE — traceability & documentation</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Chaos testing / red-team automation</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">No direct AI Act mandate (industry best practice)</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Safety assessment requirement (Art 6) implies testing</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">Biden 14110 §4.2; NIST AI RMF — testing & evaluation</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Enterprise Deployment Recommendations</h2>
+      <div class="space-y-4 text-brand-text-secondary">
+        <p>Enterprises deploying AI agents across multiple jurisdictions face a trilemma: three different regulatory frameworks, three different compliance philosophies, and three different enforcement models. Here is a practical strategy:</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">1. Use the EU AI Act as Your Baseline</h3>
+        <p>The EU AI Act is the most prescriptive and most comprehensively enforced of the three regimes. Meeting its high-risk obligations (logging, human oversight, transparency, risk management) will cover the majority of non-filing requirements under the other two regimes. If you are compliant with the EU AI Act's high-risk framework, you are in a strong position for China's content safety and accountability requirements and for US NIST AI RMF alignment.</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">2. Layer Jurisdiction-Specific Compliance</h3>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong class="text-snow-sheet">For China deployment:</strong> prioritize algorithm filing (CAC), SM cryptography (SM2/SM3/SM4-GCM), content safety gates, AI labeling per Deep Synthesis Provisions, and data localization. The algorithm filing is the single most time-sensitive obligation — the process can take weeks.</li>
+          <li><strong class="text-snow-sheet">For EU deployment:</strong> ensure your agent governance framework satisfies Art 12 (record-keeping), Art 13 (transparency), Art 14 (human oversight), and Art 19 (automatic logging). Prepare for member-state market surveillance authority inquiries.</li>
+          <li><strong class="text-snow-sheet">For US deployment:</strong> align with NIST AI RMF (especially the GOVERN function), prepare for sectoral regulator inquiries (FTC, EEOC, CFPB, FDA per domain), and monitor state-level legislation (Colorado AI Act, California proposals, NY hiring AI laws). Federal procurement requirements apply if you sell to the US government.</li>
+        </ul>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">3. One Audit Chain, One Identity System</h3>
+        <p>All three regimes require traceability — but they differ on what must be traced, for how long, and with what cryptographic guarantees. The common solution is a single, unified, tamper-evident audit chain that is flexible enough to export per-jurisdiction compliance reports. MAREF's architecture provides exactly this: a single Ed25519-signed, Merkle-linked audit trail that can be verified offline, plus SM2/SM3/SM4-GCM support for China deployments. Per-agent identity ensures that every action is attributable, satisfying both EU Art 26 (deployer obligations) and China's provider accountability framework.</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">4. Automate Compliance Reporting</h3>
+        <p>Manual compliance reporting does not scale to multi-agent systems. MAREF's constitution-based governance continuously evaluates agent actions against policy rules, and its trajectory capture system records every decision. This data can be compiled into per-jurisdiction compliance summaries — for EU AI Act conformity assessments, for China CAC algorithm filing updates, and for US NIST AI RMF self-assessments. The same data serves internal audit, external regulator inquiries, and customer due diligence requests.</p>
+
+        <h3 class="text-xl font-bold tracking-tight text-snow-sheet mt-8">5. Monitor Regulatory Evolution</h3>
+        <p>All three regimes are in flux. The EU is developing the AI Liability Directive and sector-specific AI rules. China is moving toward a formal AI Law (the Interim Measures are interim by design). The US federal landscape shifts with each administration, while state-level legislation accelerates. Enterprises should build governance that is <em>adaptable by architecture</em> — constitutional rules that can be updated without re-architecting the system, and audit infrastructure that can evolve with regulatory requirements.</p>
+      </div>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>

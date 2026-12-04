@@ -1,0 +1,43 @@
+---
+import CircuitBreaker from "./CircuitBreaker";
+
+export interface Props {
+  locale?: string;
+}
+
+const { locale = "en" } = Astro.props;
+
+const content = locale === "zh" ? {
+  badge: "电路熔断器",
+  title: "三次失败，自动断电",
+  subtitle: "连续 3 次失败触发 HALT 吸收态——任何自动化进程都无法覆盖的急停。冷却后自动半开探测，恢复前先验证。",
+  normal: "正常通行",
+  fail1: "第 1 次失败：记录，继续",
+  fail2: "第 2 次失败：警示，抬高阈值",
+  halt: "第 3 次失败：熔断跳闸，吸收态",
+  cooldown: "冷却中，拒绝所有自动化覆盖",
+  recover: "半开探测成功，恢复通行",
+  failuresLabel: "失败",
+  cooldownUnit: "s",
+  run: "模拟失败序列",
+  reset: "重置",
+  statusLabel: "熔断器状态",
+} : {
+  badge: "Circuit Breaker",
+  title: "Three Strikes, Automatic Shutdown",
+  subtitle: "Three consecutive failures trigger the absorbing HALT state — an emergency stop no automated process can override. Then cool down, half-open probe, and only resume after verification.",
+  normal: "Pass-through",
+  fail1: "Failure 1: logged, continuing",
+  fail2: "Failure 2: warning, threshold raised",
+  halt: "Failure 3: breaker trips — absorbing state",
+  cooldown: "Cooling down, automated overrides refused",
+  recover: "Half-open probe passed, resuming",
+  failuresLabel: "FAIL",
+  cooldownUnit: "s",
+  run: "Run failure sequence",
+  reset: "Reset",
+  statusLabel: "Breaker state",
+};
+---
+
+<CircuitBreaker client:visible content={content} />

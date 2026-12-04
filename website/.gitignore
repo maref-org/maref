@@ -1,5 +1,10 @@
 node_modules/
 dist/
 .venv/
+# wrangler pages deploy 的工作目录产物，每次部署都会重建
+.wrangler/
 .DS_Store
 *.local
+# IndexNow 推送密钥文件（固定 keyLocation 名 + 随机 key 文件双保险，勿入库）
+indexnow.txt
+[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*.txt

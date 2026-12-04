@@ -1,0 +1,83 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "Case Studies & Integration Patterns";
+const description = "How MAREF gets deployed in practice — the three integration patterns we support, and how we govern our own development pipeline. Real implementations, honestly documented.";
+const canonical = "/en/cases";
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      Cases &amp; <span class="text-brand-accent-blue">patterns.</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">How MAREF is actually deployed — three integration patterns, honestly documented.</p>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">The honest framing</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        MAREF is early in its adoption curve, and we will not invent customer logos to make this page look fuller. What we can show you is real and verifiable: the three integration patterns the framework ships, the reference implementation we run on our own pipeline, and the benchmarks you can reproduce. When external case studies exist, they'll appear here.
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        Everything on this page traces back to the open source repository — no anonymous "a Fortune 500 customer" claims.
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Pattern 1 — Govern tool calls via MCP</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        For agent hosts that already speak Model Context Protocol (Claude Code, Cursor, Windsurf), MAREF sits at the tool boundary. Every call a node makes is checked by the security gate before it reaches the external server. This is the fastest path to production — a step-by-step walkthrough is in
+        <a href="/en/blog/mcp-integration-tutorial/" class="text-brand-accent-blue hover:underline">our MCP tutorial</a>.
+      </p>
+      <p class="text-sm text-brand-text-muted">Key code: <code>src/maref/integration/mcp_bridge.py</code> — MCPBridge.invoke_tool</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Pattern 2 — Govern task orchestration via A2A</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        For multi-agent deployments (a supervisor graph delegating to workers), MAREF becomes an A2A-governed agent. It creates, delegates, and halts tasks across the federation, with every state change HMAC-signed into the audit log. See the
+        <a href="/en/blog/langgraph-integration-tutorial/" class="text-brand-accent-blue hover:underline">LangGraph integration guide</a>
+        for the concrete wiring.
+      </p>
+      <p class="text-sm text-brand-text-muted">Key code: <code>src/maref/integration/a2a_bridge.py</code> — A2ABridge.create_task / delegate_task / force_halt_task</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Pattern 3 — Sidecar deployment</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        For Kubernetes and Docker, MAREF deploys as a sidecar — governance next to the workload, without touching application code. Native adapters for framework-specific state are being built against the contract defined in
+        <a href="/en/docs/quickstart/" class="text-brand-accent-blue hover:underline">the quickstart</a>;
+        the AutoGen adapter is already shipped.
+      </p>
+      <p class="text-sm text-brand-text-muted">Key code: <code>src/sidecar/adapters/autogen.py</code> — AutoGenAdapter (shipped); LangGraph adapter on roadmap</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">The reference implementation: we govern ourselves</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        The clearest case study available is MAREF's own development pipeline. This website is built and deployed through a governed workflow — pre-push hooks verify repository integrity, pre-commit hooks strip unapproved remotes, and every deploy is a tested artifact. We use MAREF governance on the very agents that maintain this project.
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        That's why we publish our
+        <a href="/en/blog/performance-benchmarks-are-public/" class="text-brand-accent-blue hover:underline">SLA benchmarks as executable tests</a>
+        — we hold our own pipeline to the same bar we're asking you to adopt.
+      </p>
+    </section>
+
+    <section class="glass-card mb-12 p-6">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Want to build a case study together?</h2>
+      <p class="text-brand-text-secondary mb-6">
+        We're looking for early deployments to document as public, attributable case studies — with your permission, your numbers, and your review before anything ships.
+      </p>
+      <a href="mailto:admin@maref.cc?subject=Case%20Study" class="inline-block py-3 px-6 rounded-lg font-medium text-white transition-colors" style="background-color: var(--color-brand-accent-blue);">Contact us</a>
+    </section>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

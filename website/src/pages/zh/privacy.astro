@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
 
 const title = "隐私政策";
 const description = "MAREF 隐私政策——我们收集哪些数据、如何使用以及你的权利。";
@@ -12,39 +15,55 @@ const canonical = "/zh/privacy";
 
   <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
     <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">隐私政策</h1>
-    <p class="text-sm text-brand-text-muted mb-12">最后更新：2026 年 6 月 13 日</p>
+    <p class="text-sm text-brand-text-muted mb-12">最后更新：2026 年 8 月 17 日</p>
 
     <div class="prose-custom text-brand-text-secondary leading-relaxed space-y-6 text-base">
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">1. 我们收集什么</h2>
         <p>MAREF 开源框架本身不收集任何数据。该软件完全在你的基础设施上运行，不会向任何地方发送遥测数据。</p>
-        <p>本网站（maref.cc）收集标准的 Web 服务器日志：页面请求、来源 URL、浏览器用户代理字符串和 IP 地址。我们仅将这些数据用于聚合流量分析。</p>
+        <p>本网站（maref.cc）收集：</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>标准 Web 服务器日志：页面请求、来源 URL、浏览器用户代理字符串、IP 地址</li>
+          <li>网络层信息：由 Cloudflare 提供的国家/地区、时区、网络归属（ASN／组织名）</li>
+          <li>会话标识：一个随机生成的会话 ID，用于把同一次浏览的多个页面串联起来（详见第 2 节）</li>
+        </ul>
+        <p class="mt-4">邮件订阅（仅在你主动提交时）：邮箱地址。仅用于发送你订阅的更新，可随时退订；不用于广告，不出售或共享给第三方。</p>
       </section>
 
       <section>
-        <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">2. Cookie</h2>
-        <p>本网站不使用跟踪 Cookie、分析 Cookie 或任何形式的持久化客户端存储用于跟踪目的。Cloudflare 可能会为 CDN 功能和安全性（如机器人缓解）设置必要的 Cookie。这些严格属于运营用途。</p>
+        <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">2. Cookie 与客户端存储</h2>
+        <p>本网站<strong class="text-brand-text-primary">不使用 Cookie</strong>。我们使用浏览器的 <code>sessionStorage</code> 和 <code>localStorage</code>，用途如下，且仅此两类：</p>
+        <ul class="list-disc pl-6 space-y-1">
+          <li><strong class="text-brand-text-primary">会话 ID</strong>（<code>sessionStorage</code>）——一个随机字符串，用于识别同一次浏览中的多次页面访问，以便我们了解访问者在网站上的浏览路径。它<strong class="text-brand-text-primary">不含任何个人身份信息</strong>，不跨站点使用，不用于广告，并在你关闭标签页时由浏览器自动清除。</li>
+          <li><strong class="text-brand-text-primary">界面偏好</strong>（<code>localStorage</code>）——记住你选择的浅色／深色主题。纯功能性，不用于分析。</li>
+        </ul>
+        <p>Cloudflare 可能会为 CDN 功能和安全性（如机器人缓解）设置必要的 Cookie。这些严格属于运营用途，不受我们控制。</p>
+        <p class="mt-4"><strong class="text-brand-text-primary">如何拒绝：</strong>如果你的浏览器开启了「Do Not Track」或「全局隐私控制（GPC）」，我们不会生成会话 ID，也不会发送任何分析请求。你也可以在浏览器控制台执行下列命令永久退出：</p>
+        <pre class="text-sm bg-black/30 rounded px-4 py-3 overflow-x-auto"><code>localStorage.setItem('maref-analytics-optout', '1')</code></pre>
       </section>
 
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">3. 我们如何使用数据</h2>
-        <p>服务器日志数据仅用于：</p>
+        <p>上述数据仅用于：</p>
         <ul class="list-disc pl-6 space-y-1">
           <li>诊断和修复网站问题</li>
-          <li>了解聚合流量模式（哪些页面被访问，来自哪些地区）</li>
+          <li>了解流量模式（哪些页面被访问、来自哪些地区、浏览路径如何）</li>
           <li>保护网站免受滥用和攻击</li>
+          <li>了解哪类组织在关注 MAREF，以便我们判断该优先解决谁的问题</li>
         </ul>
-        <p>我们不会向第三方出售、共享或以其他方式转让你的数据。</p>
+        <p>我们不会向第三方出售、共享或以其他方式转让你的数据。我们不做跨站点追踪，不投放广告，不构建个人画像。</p>
       </section>
 
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">4. 数据保留</h2>
-        <p>Web 服务器日志最多保留 30 天，然后自动删除。</p>
+        <p>Web 服务器日志与访问记录最多保留 30 天，然后自动删除。</p>
       </section>
 
       <section>
         <h2 class="text-xl font-bold text-brand-text-primary mt-8 mb-3">5. 第三方服务</h2>
-        <p>本网站托管在 Cloudflare Pages 上。Cloudflare 的隐私政策适用于由其基础设施处理的数据。我们不使用任何额外的第三方分析、跟踪或广告服务。</p>
+        <p>本网站托管在 Cloudflare Pages 上，分析数据存储在 Cloudflare D1（自托管，不经第三方分析平台）。Cloudflare 的隐私政策适用于由其基础设施处理的数据。</p>
+        <p>本网站加载一个第三方脚本：<strong class="text-brand-text-primary">百度搜索资源平台的链接提交脚本</strong>（<code>zz.bdstatic.com/linksubmit/push.js</code>），用于向百度搜索提交页面收录。该脚本由百度提供，其数据处理受百度的隐私政策约束。</p>
+        <p>除此之外，我们不使用任何第三方分析、跟踪或广告服务（无 Google Analytics、无广告像素、无社交追踪代码）。</p>
       </section>
 
       <section>
@@ -59,19 +78,5 @@ const canonical = "/zh/privacy";
     </div>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/zh/privacy/" class="hover:text-snow-sheet transition-colors">隐私</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">联系</a>
-        </p>
-        <p>Apache-2.0 许可证</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>

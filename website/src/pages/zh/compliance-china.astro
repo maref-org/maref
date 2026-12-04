@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "中国 AI 合规治理";
+const description = "面向政府和企业采购的 AI Agent 合规指南：《生成式人工智能服务管理暂行办法》、等保三级、国密算法——MAREF 如何满足中国合规要求。";
+const canonical = "/zh/compliance-china";
+
+const checklist = [
+  { item: "国密（SM2/SM3/SM4-GCM）全审计链部署", mar: true },
+  { item: "每个 Agent 操作可溯源到可追责身份，防篡改日志", mar: true },
+  { item: "基于身份认证的访问控制，支持多因子认证", mar: true },
+  { item: "审计数据完全本地化，不出境", mar: true },
+  { item: "离线验证全量审计链，不依赖第三方服务", mar: true },
+];
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 800px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      中国 AI 合规治理：<br />
+      <span class="text-brand-accent-blue">放心部署</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">中国 AI 监管框架——《生成式人工智能服务管理暂行办法》、等保三级、国密算法——以及 MAREF 如何满足每一项要求。</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">《生成式人工智能服务管理暂行办法》</h2>
+      <p class="text-brand-text-secondary mb-4"><strong class="text-snow-sheet">《生成式人工智能服务管理暂行办法》</strong>于 2023 年 8 月 15 日正式施行，是中国生成式 AI 领域的核心监管法规。核心义务包括：</p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">算法备案</strong>——服务提供者须向国家网信办完成算法备案。</li>
+        <li><strong class="text-snow-sheet">内容安全主体责任</strong>——提供者对生成内容承担首要责任，须建立内容过滤和实时监测机制。</li>
+        <li><strong class="text-snow-sheet">训练数据合法性</strong>——训练数据须来源合法，尊重知识产权，不得包含歧视性或有害内容。</li>
+        <li><strong class="text-snow-sheet">用户信息保护</strong>——使用过程中收集的个人信息须受保护，未经同意不得提供给第三方，用户有权删除数据。</li>
+        <li><strong class="text-snow-sheet">透明度与标识</strong>——AI 生成内容须加标识，用户须被告知正在与 AI 交互。</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">MAREF 如何满足暂行办法要求</h2>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">算法审计链</strong>——Agent 每一次决策都被记录在防篡改的审计链中，为算法备案和合规审查提供完整证据。</li>
+        <li><strong class="text-snow-sheet">内容安全门禁</strong>——人工复核通道与 4 级决策路由确保高风险 Agent 操作的输出在执行前被监测。</li>
+        <li><strong class="text-snow-sheet">数据溯源</strong>——MAREF 审计链记录每次决策使用的数据源和模型，支持训练数据可追溯。</li>
+        <li><strong class="text-snow-sheet">本地化部署</strong>——MAREF 完全运行在你的基础设施上，用户数据不离开受控环境。</li>
+        <li><strong class="text-snow-sheet">AI 标识执行</strong>——治理层可在 Agent 操作层面强制执行 AI 生成内容标识策略。</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">等保三级（GB/T 22239-2019）</h2>
+      <p class="text-brand-text-secondary mb-4"><strong class="text-snow-sheet">《信息安全技术 网络安全等级保护基本要求》</strong>（GB/T 22239-2019）是中国处理敏感信息系统的强制性标准。在政府或企业环境中部署的 AI Agent 系统通常属于<strong class="text-snow-sheet">第三级（等保三级）</strong>，要求：</p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">身份鉴别</strong>——管理员须双因子或多因子认证；唯一用户标识，禁止共享账号。</li>
+        <li><strong class="text-snow-sheet">访问控制</strong>——最小权限原则，基于角色的细粒度权限，强制访问控制策略。</li>
+        <li><strong class="text-snow-sheet">安全审计</strong>——全面记录所有安全事件，日志防篡改且保留不少于 6 个月。</li>
+        <li><strong class="text-snow-sheet">入侵防范</strong>——系统边界实时监控，异常检测，安全事件自动响应。</li>
+        <li><strong class="text-snow-sheet">数据完整性与保密性</strong>——传输和存储数据须使用批准的国家密码算法进行加密保护。</li>
+        <li><strong class="text-snow-sheet">剩余信息保护</strong>——确保前一个用户的数据不会被后续用户访问。</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">MAREF 如何支持等保三级</h2>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Agent 独立身份工牌</strong>——每个 Agent 拥有唯一的密码学身份，满足身份鉴别要求。</li>
+        <li><strong class="text-snow-sheet">基于角色的行为治理</strong>——MAREF 治理层实施基于属性的访问控制，支持可配置的角色层级。</li>
+        <li><strong class="text-snow-sheet">防篡改审计日志</strong>——Ed25519 签名、Merkle 链接的审计事件，满足安全审计的完整性和不可否认性要求。</li>
+        <li><strong class="text-snow-sheet">6 个月以上保留</strong>——可配置的日志保留策略，满足最低 6 个月要求，支持自动轮转和归档。</li>
+        <li><strong class="text-snow-sheet">异常检测</strong>——治理框架包含熔断器和降级计数器，可检测并响应 Agent 异常行为。</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">国密算法支持</h2>
+      <p class="text-brand-text-secondary mb-4">中国国家密码标准（商用密码）是政府和关键信息基础设施部署的强制要求。MAREF 原生支持 SM 系列算法：</p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">SM2（GB/T 32918）</strong>——椭圆曲线公钥密码，用于数字签名和密钥交换。MAREF 使用 SM2 作为 Ed25519 的替代方案，用于签名审计事件。</li>
+        <li><strong class="text-snow-sheet">SM3（GB/T 32905）</strong>——密码杂凑算法，输出 256 位摘要。MAREF 使用 SM3 替代 SHA-256，用于审计链的 Merkle 树链接。</li>
+        <li><strong class="text-snow-sheet">SM4-GCM（GB/T 32907）</strong>——分组密码 Galois/计数器模式认证加密。MAREF 使用 SM4-GCM 加密敏感审计数据和 Agent 间通信。</li>
+      </ul>
+      <p class="text-brand-text-secondary mt-4">算法选择在治理层可配置——你可以在 SM 系列和国际标准之间切换，无需修改应用代码。</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">中国合规检查清单</h2>
+      <ul class="space-y-3">
+        {checklist.map((c) => (
+          <li class="flex items-start gap-3 text-brand-text-secondary">
+            <span class="shrink-0 mt-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold" style="background-color: var(--color-brand-accent-blue); color: var(--color-brand-bg-primary);">✓</span>
+            {c.item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>
