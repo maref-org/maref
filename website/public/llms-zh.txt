@@ -65,5 +65,5 @@ MAREF（Multi-Agent Recursive Evolution Framework）是一个开源智能体治�
 ## 资源
 - GitHub: https://github.com/maref-org/maref
 - 许可证: Apache-2.0
-- 版本: v0.50.0
+- 版本: v0.55.4
 - AI 可读 FAQ（FAQPage JSON-LD）: https://maref.cc/ai-faq.json

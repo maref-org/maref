@@ -10,7 +10,7 @@ markdown: true
 # MAREF™: A Recursive Self-Evolving Governance Framework for Multi-Agent Systems
 
 **Authors**: MAREF Research Team  
-**Version**: v0.30.0-GA  
+**Version**: v0.55.4GA  
 **Date**: 2026-05-25  
 **Intended Venue**: arXiv cs.MA (Multiagent Systems), not yet submitted  
 **License**: Apache-2.0  
@@ -544,7 +544,7 @@ Gy = 0xBC3736A2_F4F6779C_59BDCEE3_6B692153_D0A9877C_C62A4740_02DF32E5_2139F0A0
 
 - **Repository**: https://github.com/maref-org
 - **License**: Apache-2.0
-- **Version**: v0.30.0-GA
+- **Version**: v0.55.4GA
 - **Python**: 3.10+
 - **Documentation**: https://maref.cc
 

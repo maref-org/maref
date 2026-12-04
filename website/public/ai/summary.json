@@ -7,7 +7,7 @@
   "url": "https://maref.cc",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS, Linux, Windows",
-  "softwareVersion": "0.50.0",
+  "softwareVersion": "0.55.4",
   "license": "Apache-2.0",
   "offers": {
     "@type": "Offer",

@@ -10,7 +10,7 @@ markdown: true
 # MAREF：多智能体系统递归自演进治理框架
 
 **作者**: MAREF 研究团队  
-**版本**: v0.30.0-GA  
+**版本**: v0.55.4GA  
 **日期**: 2026-05-25  
 **拟投方向**: arXiv cs.MA（多智能体系统），尚未提交  
 **许可证**: Apache-2.0  
@@ -544,7 +544,7 @@ Gy = 0xBC3736A2_F4F6779C_59BDCEE3_6B692153_D0A9877C_C62A4740_02DF32E5_2139F0A0
 
 - **仓库**: https://github.com/maref-org
 - **许可证**: Apache-2.0
-- **版本**: v0.30.0-GA
+- **版本**: v0.55.4GA
 - **Python**: 3.10+
 - **文档**: https://maref.cc
 
