@@ -1,4 +1,6 @@
-name = "maref-cc"
+# 部署目标：Cloudflare Pages 项目 maref-docs（由 .github/workflows/deploy-website.yml 发布）
+# 切勿改成 maref-cc —— 那是 website/ Astro 站（maref.cc）的项目。
+name = "maref-docs"
 compatibility_date = "2026-06-18"
 
 [pages]
