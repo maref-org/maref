@@ -10,10 +10,10 @@ const { locale = "en", scrollDriven = false, controlled = false } = Astro.props;
 
 const labels = {
   badge: locale === "zh" ? "收敛性" : "Convergence",
-  title: locale === "zh" ? "Lyapunov 收敛性证明" : "Lyapunov-Proven Convergence",
+  title: locale === "zh" ? "Lyapunov 收敛监控" : "Lyapunov-Stability Convergence Monitoring",
   subtitle: locale === "zh"
-    ? "FNR -60%，200 轮自演进后的数学可证收敛"
-    : "FNR -60% over 200 self-evolution rounds. Mathematically proven.",
+    ? "FNR -60%，200 轮自演进后的经验收敛监控"
+    : "FNR -60% over 200 self-evolution rounds. Empirically monitored.",
   fnrLabel: locale === "zh" ? "假阴性率 (FNR)" : "False Negative Rate",
   fprLabel: locale === "zh" ? "假阳性率 (FPR)" : "False Positive Rate",
   saturation: locale === "zh" ? "饱和" : "Saturated",
@@ -27,18 +27,18 @@ const labels = {
   formulaNote: locale === "zh"
     ? "Lyapunov 函数保证指数级收敛"
     : "Lyapunov function guarantees exponential convergence.",
-  eyebrow: locale === "zh" ? "LYAPUNOV 证明" : "LYAPUNOV PROOF",
+  eyebrow: locale === "zh" ? "LYAPUNOV 稳定性" : "LYAPUNOV STABILITY",
   cards: locale === "zh"
     ? [
         { value: "-60%", label: "FNR 降幅", desc: "从 10% 降至 4%，漏报率降 60%" },
-        { value: "数学可证", label: "行为上界", desc: "Lyapunov 稳定性理论保证系统不会失控" },
-        { value: "每轮收敛", label: "非经验调参", desc: "每次部署迭代都有向安全方向的数学保证" },
+        { value: "经验监控", label: "行为上界", desc: "Lyapunov 稳定性分析 + 运行时遥测" },
+        { value: "每轮监控", label: "非经验调参", desc: "每次部署迭代都带运行时收敛遥测" },
         { value: "-67%", label: "FPR 同步下降", desc: "从 6% 降至 2%，无安全盲区" },
       ]
     : [
         { value: "-60%", label: "FNR Reduction", desc: "From 10% to 4% — missed threats cut by 60%" },
-        { value: "Proven", label: "Behavioral Bound", desc: "Lyapunov stability theory guarantees no runaway" },
-        { value: "Every Round", label: "Not Empirical Tuning", desc: "Each deployment iteration has a mathematical safety guarantee" },
+        { value: "Monitored", label: "Behavioral Bound", desc: "Lyapunov stability analysis with runtime telemetry" },
+        { value: "Every Round", label: "Not Empirical Tuning", desc: "Each deployment iteration ships runtime convergence telemetry" },
         { value: "-67%", label: "FPR Drop", desc: "From 6% to 2% — no security blind spots" },
       ],
 };
@@ -132,7 +132,7 @@ const labels = {
           <p class="cv-copy__body">{labels.subtitle}</p>
           <ul class="cv-copy__tags">
             <li data-cv-copynum>-60% FNR</li>
-            <li>PROVEN</li>
+            <li>MONITORED</li>
             <li data-cv-copynum2>-96% FPR</li>
           </ul>
         </div>

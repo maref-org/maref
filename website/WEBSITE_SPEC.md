@@ -297,7 +297,7 @@ const AnimatedCounter = ({ target, duration = 2000 }) => { /* useMotionValue + u
 
 | 场景 | 动画手法 | 触发 |
 |------|---------|------|
-| Gray Code FSM | 状态灯 6bit 逐位跳转 + 连线高亮 | scroll reveal |
+| Gray Code FSM | 状态灯 4bit 逐位跳转 + 连线高亮 | scroll reveal |
 | 8层防御 | 攻击箭头逐层穿透 + 在第5层爆炸消散 | scroll reveal |
 | 四级决策树 | 操作流过 4 级节点，绿色/红色路径 | scroll reveal |
 | 收敛曲线 | SVG line 从抖动到平滑绘制 | scroll reveal |
