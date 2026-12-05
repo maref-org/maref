@@ -35,5 +35,8 @@
     "typescript": "^5.5",
     "vitest": "^2.0",
     "eslint": "^9.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0"
   }
 }
