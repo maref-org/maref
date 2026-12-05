@@ -1,51 +1,69 @@
-/* MAREF — Auros-inspired design system */
-/* Reference: Auros Style Reference v1 */
+/* MAREF — Brand Visual System v2 (docs/brand/BRAND_VISUAL_SYSTEM.md) */
+/* Gold + warm-dark palette · single accent, semantic colors for status only */
 
 @import "tailwindcss";
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/inter/900.css";
 @import "@fontsource/jetbrains-mono/400.css";
 
 @theme {
-  /* ── Colors ── */
-  --color-abyssal-teal: #012624;
-  --color-midnight-current: #011d1c;
-  --color-tide-pool-teal: #003734;
-  --color-fog-veil: #bbc7c6;
-  --color-ice-mist: #edfffe;
-  --color-ash-gray: #333333;
-  --color-snow-sheet: #ffffff;
-  --color-lilac-wisp: #fde9ff;
-  --color-current-gradient: #00827c;
-  --color-aurora-gradient: #cbfffc;
-  --color-twilight-gradient: #fad1ff;
+  /* ── Colors (gold + warm-dark v2) ── */
+  --color-abyssal-teal: #0f0b08;
+  --color-midnight-current: #1a1410;
+  --color-tide-pool-teal: #231d17;
+  --color-fog-veil: #a09888;
+  --color-ice-mist: #e8c547;
+  --color-ash-gray: #231d17;
+  --color-snow-sheet: #f5f2ed;
+  --color-current-gradient: #c9a84c;
+  --color-aurora-gradient: #8b7536;
+
+  /* ────────────────────────────────────────────────────────────────
+     ⚠️ 命名债锁定（2026-08-20 单金收敛遗留，勿按名字理解这些值）
+     下列 token 名源自 v2 彩虹/tech 主题，收敛时"只换值、未改名"，
+     其**当前值就是品牌金阶**（金三阶 = #c9a84c 主 / #e8c547 亮 / #8b7536 暗）：
+       - accent-blue / accent-orange            → 值为主/亮金
+       - accent-cyan                            → 值为亮金 #e8c547
+       - accent-purple / aurora-gradient        → 值为暗金 #8b7536
+       - abyssal-teal / tide-pool-teal / midnight-current → 暖黑基底（非 teal）
+    铁律:
+       1. 禁止把这些 token 改回真 tech 色（蓝/青/紫/霓虹）。
+          brand_gold_gate 自 2026-09-05 起从本文件动态解析白名单，
+          改回真赛博色会被 SUSPECT 列表当场拦截（tech-suspect）。
+       2. 真语义色仅 green/amber/red（状态值）可保留原名。
+       3. 重构债：应重命名为 --brand-gold-{primary|bright|deep} 并全仓替换
+          （约 360+ 处引用），属品牌 Token 重构专项——登记见
+          docs/brand/BRAND_VISUAL_SYSTEM.md §13.12（2026-09-05）。
+     ──────────────────────────────────────────────────────────────── */
 
   /* Brand aliases (backward compat) */
-  --color-brand-bg-primary: #012624;
-  --color-brand-bg-secondary: #011d1c;
-  --color-brand-bg-tertiary: #003734;
-  --color-brand-bg-code: #011d1c;
+  --color-brand-bg-primary: #0f0b08;
+  --color-brand-bg-secondary: #1a1410;
+  --color-brand-bg-tertiary: #231d17;
+  --color-brand-bg-code: #1a1410;
 
-  --color-brand-accent-blue: #00827c;
-  --color-brand-accent-cyan: #cbfffc;
-  --color-brand-accent-green: #00827c;
-  --color-brand-accent-amber: #ffe082;
-  --color-brand-accent-orange: #ffab91;
-  --color-brand-accent-purple: #fad1ff;
-  --color-brand-accent-red: #ef9a9a;
+  --color-brand-accent-blue: #c9a84c;
+  --color-brand-accent-cyan: #e8c547;
+  --color-brand-accent-green: #34d399;
+  --color-brand-accent-amber: #fbbf24;
+  --color-brand-accent-orange: #e8c547;
+  --color-brand-accent-purple: #8b7536;
+  --color-brand-accent-red: #f87171;
 
-  --color-brand-text-primary: #ffffff;
-  --color-brand-text-secondary: #bbc7c6;
-  --color-brand-text-muted: #8a9a98;
+  --color-brand-text-primary: #f5f2ed;
+  --color-brand-text-secondary: #a09888;
+  --color-brand-text-muted: #6b6258;
 
-  --color-brand-border: #1a3a38;
-  --color-brand-border-hover: #2a4a48;
+  --color-brand-border: rgba(201, 168, 76, 0.14);
+  --color-brand-border-hover: rgba(201, 168, 76, 0.28);
 
   /* Gradient tokens */
-  --gradient-current: linear-gradient(90deg, #00827c 0%, #cbfffc 100%);
-  --gradient-aurora: linear-gradient(90deg, #cbfffc 0%, #edfffe 26%, #fffdfa 48%, #fad1ff 89%);
+  --gradient-current: linear-gradient(90deg, #c9a84c 0%, #e8c547 100%);
+  --gradient-aurora: linear-gradient(90deg, #0f0b08 0%, #1a1410 50%, #231d17 100%);
 
   /* ── Typography ── */
   --font-matter: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -102,42 +120,24 @@
 
   /* ── Border Radius ── */
   --radius-tags: 6px;
-  --radius-cards: 16px;
+  --radius-cards: 12px;
   --radius-inputs: 6px;
   --radius-avatars: 9999px;
-  --radius-buttons: 6px;
+  --radius-buttons: 8px;
 
   /* ── Surfaces ── */
-  --surface-abyss: #012624;
-  --surface-trench: #011d1c;
-  --surface-reef: #003734;
-}
-
-/* Light theme */
-.light-theme {
-  --surface-abyss: #f5f2ed;
-  --surface-trench: #eeebe6;
-  --surface-reef: #e5e2dc;
-  --color-brand-bg-primary: #f5f2ed;
-  --color-brand-bg-secondary: #eeebe6;
-  --color-brand-bg-tertiary: #e5e2dc;
-  --color-brand-bg-code: #eeebe6;
-  --color-snow-sheet: #1a1a1a;
-  --color-brand-text-primary: #1a1a1a;
-  --color-brand-text-secondary: #5a5a5a;
-  --color-brand-text-muted: #6a6a6a;
-  --color-fog-veil: #5a5a5a;
-  --color-ice-mist: #c8e8e0;
-  --color-brand-border: #d4d0c8;
-  --color-brand-border-hover: #c4c0b8;
-  --gradient-current: linear-gradient(90deg, #00827c 0%, #20a098 100%);
-  --gradient-aurora: linear-gradient(90deg, #20a098 0%, #c8e8e0 26%, #e8e4d8 48%, #e0c8e0 89%);
+  --surface-abyss: #0f0b08;
+  --surface-trench: #1a1410;
+  --surface-reef: #231d17;
 }
 
 /* Base styles */
 html {
   font-family: var(--font-matter);
   scroll-behavior: smooth;
+  /* 背景铺满视口：body 内容不足一屏时，html 兜底，避免右下露出浏览器默认白色 */
+  background-color: var(--surface-abyss);
+  color: var(--color-snow-sheet);
 }
 
 body {
@@ -145,6 +145,24 @@ body {
   color: var(--color-snow-sheet);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* 金色玻璃面板（设计定稿 §1.3，与首页 .sc-panel 同规范）：各页面内容区复用 */
+.glass-card {
+  background: linear-gradient(160deg, rgba(34, 27, 19, 0.55), rgba(22, 17, 12, 0.42));
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 214, 150, 0.15);
+  border-radius: 20px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 860px), (pointer: coarse) {
+  .glass-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }
 
 /* Respect reduced motion */
@@ -164,6 +182,51 @@ code,
 pre {
   font-family: var(--font-family-code);
   font-size: 0.875em;
+}
+
+/* ── 浅色模式（<html data-theme="light">）── 覆盖全部品牌 token，让 utility 与 var() 引用全局切换 ── */
+[data-theme="light"] {
+  --color-abyssal-teal: #f7f4ee;
+  --color-midnight-current: #efece5;
+  --color-tide-pool-teal: #e6e2d8;
+  --color-fog-veil: #6b6258;
+  --color-ice-mist: #9a7b1f;
+  --color-ash-gray: #e6e2d8;
+  --color-snow-sheet: #1a1410;
+  --color-current-gradient: #8a6d1a;
+  --color-aurora-gradient: #6b5624;
+
+  --color-brand-bg-primary: #f7f4ee;
+  --color-brand-bg-secondary: #efece5;
+  --color-brand-bg-tertiary: #e6e2d8;
+  --color-brand-bg-code: #f0ede6;
+
+  --color-brand-accent-blue: #8a6d1a;
+  --color-brand-accent-cyan: #9a7b1f;
+  --color-brand-accent-green: #0f9d6b;
+  --color-brand-accent-amber: #b45309;
+  --color-brand-accent-orange: #9a7b1f;
+  --color-brand-accent-purple: #6b5624;
+  --color-brand-accent-red: #dc2626;
+
+  --color-brand-text-primary: #1a1410;
+  --color-brand-text-secondary: #5a5349;
+  --color-brand-text-muted: #8a8275;
+
+  --color-brand-border: rgba(138, 109, 26, 0.25);
+  --color-brand-border-hover: rgba(138, 109, 26, 0.45);
+
+  --surface-abyss: #f7f4ee;
+  --surface-trench: #efece5;
+  --surface-reef: #e6e2d8;
+}
+
+[data-theme="light"] .glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(138, 109, 26, 0.22);
+  box-shadow:
+    0 16px 44px rgba(120, 95, 25, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Selection */
@@ -190,71 +253,124 @@ pre {
   background: var(--color-ice-mist);
 }
 
-/* ── Blog article (markdown import) styling ── */
-.prose {
-  color: var(--color-fog-veil);
-  line-height: 1.75;
-  max-width: 72ch;
-}
-.prose h1, .prose h2, .prose h3, .prose h4 {
-  color: var(--color-ice-mist);
+/* ── 长文档 markdown 排版（白皮书等，作用域 .doc-content）── */
+.doc-content h1 {
+  font-size: 2rem;
   font-weight: 700;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  line-height: 1.25;
-}
-.prose h1 { font-size: 2rem; }
-.prose h2 { font-size: 1.5rem; border-bottom: 1px solid var(--surface-reef); padding-bottom: 0.5rem; }
-.prose h3 { font-size: 1.25rem; }
-.prose p { margin-bottom: 1.25rem; }
-.prose ul, .prose ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
-.prose ul { list-style: disc; }
-.prose ol { list-style: decimal; }
-.prose li { margin-bottom: 0.5rem; }
-.prose code {
-  background: var(--surface-reef);
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  font-size: 0.875em;
-}
-.prose pre {
-  background: var(--surface-abyss);
-  padding: 1.25rem;
-  border-radius: 8px;
-  overflow-x: auto;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   margin-bottom: 1.5rem;
-  border: 1px solid var(--surface-reef);
 }
-.prose pre code {
-  background: none;
-  padding: 0;
+.doc-content h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
 }
-.prose blockquote {
-  border-left: 3px solid var(--color-current-gradient);
-  padding-left: 1.25rem;
-  margin: 1.5rem 0;
+.doc-content h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+}
+.doc-content h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.doc-content p {
+  color: var(--color-brand-text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+}
+.doc-content ul,
+.doc-content ol {
+  color: var(--color-brand-text-secondary);
+  line-height: 1.8;
+  padding-left: 1.4rem;
+  margin-bottom: 1.1rem;
+}
+.doc-content ul {
+  list-style: disc;
+}
+.doc-content ol {
+  list-style: decimal;
+}
+.doc-content li {
+  margin-bottom: 0.4rem;
+}
+.doc-content strong {
+  color: var(--color-brand-text-primary);
+  font-weight: 700;
+}
+.doc-content em {
+  color: var(--color-brand-text-primary);
+}
+.doc-content blockquote {
+  border-left: 3px solid var(--color-brand-accent-blue);
+  padding-left: 1rem;
   color: var(--color-fog-veil);
   font-style: italic;
+  margin-bottom: 1.2rem;
 }
-.prose a {
-  color: var(--color-ice-mist);
+.doc-content a {
+  color: var(--color-brand-accent-blue);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.prose a:hover { opacity: 0.8; }
-.prose table {
+.doc-content code {
+  background-color: var(--color-brand-bg-code);
+  border: 1px solid var(--color-brand-border);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  font-size: 0.85em;
+  color: var(--color-brand-accent-cyan);
+}
+.doc-content pre {
+  background-color: var(--color-brand-bg-code);
+  border: 1px solid var(--color-brand-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.4rem;
+  line-height: 1.6;
+}
+.doc-content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.doc-content table {
   width: 100%;
   border-collapse: collapse;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
+  font-size: 0.9rem;
 }
-.prose th, .prose td {
-  border: 1px solid var(--surface-reef);
-  padding: 0.75rem 1rem;
+.doc-content th,
+.doc-content td {
+  border: 1px solid var(--color-brand-border);
+  padding: 0.6rem 0.8rem;
   text-align: left;
+  color: var(--color-brand-text-secondary);
+  vertical-align: top;
 }
-.prose th {
-  background: var(--surface-abyss);
+.doc-content th {
+  background-color: var(--color-brand-bg-tertiary);
+  color: var(--color-brand-text-primary);
   font-weight: 600;
 }
-.prose img { max-width: 100%; border-radius: 8px; margin: 1.5rem 0; }
-.prose hr { border: none; border-top: 1px solid var(--surface-reef); margin: 2.5rem 0; }
+.doc-content hr {
+  border-color: var(--color-brand-border);
+  margin: 2rem 0;
+}
+.doc-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  margin-bottom: 1.2rem;
+}

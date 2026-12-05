@@ -1,0 +1,178 @@
+---
+import GrayCodeFSM from "@/components/animations/GrayCodeFSM/GrayCodeFSM.astro";
+import TLAExplorer from "@/components/animations/TLAExplorer/TLAExplorer.astro";
+import ConvergenceChart from "@/components/animations/ConvergenceChart/ConvergenceChart.astro";
+import DefenseLayers from "@/components/animations/DefenseLayers/DefenseLayers.astro";
+import DecisionTree from "@/components/animations/DecisionTree/DecisionTree.astro";
+import CircuitBreaker from "@/components/animations/CircuitBreaker/CircuitBreaker.astro";
+import GovernanceShowcase from "@/components/animations/GovernanceShowcase/GovernanceShowcase.astro";
+import ScrollTimeline from "@/components/animations/ScrollTimeline/ScrollTimeline.astro";
+import "@/styles/global.css";
+
+const items = [
+  { id: "fsm", pri: "P0", name: "Gray Code 状态机", gate: "为什么状态机是安全的", where: "首页 C2 · features/governance" },
+  { id: "tla", pri: "P0", name: "TLA+ 状态空间巡查", gate: "形式化验证 = 系统自动巡查所有可能状态", where: "learn/agent-governance · how-it-works" },
+  { id: "conv", pri: "P0", name: "Lyapunov 收敛曲线", gate: "自改进被约束为收敛，而非失控", where: "首页 C4 · features/evolution" },
+  { id: "defense", pri: "P1", name: "8 层纵深防御", gate: "纵深防御从术语变成可见的攻防过程", where: "首页 C3 · features/defense" },
+  { id: "tree", pri: "P1", name: "四级治理决策树", gate: "常规自动化 + 边缘升级人工的层级", where: "features/governance" },
+  { id: "breaker", pri: "P1", name: "电路熔断器", gate: "自动化安全如何在故障时自动断电", where: "features/governance · how-it-works" },
+  { id: "gov", pri: "P2", name: "实时治理中枢", gate: "一次治理决策的生命周期（检查→签名→决策→审计）", where: "how-it-works" },
+];
+---
+
+<html lang="zh-CN" style="background-color: var(--color-brand-bg-primary);">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>P3 动画原型 — MAREF 技术动画确认</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    .proto-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .proto-nav a {
+      font-size: 0.75rem; font-family: var(--font-family-code);
+      color: var(--color-brand-text-secondary);
+      border: 1px solid var(--color-brand-border);
+      border-radius: 9999px; padding: 0.3rem 0.75rem; text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .proto-nav a:hover { color: var(--color-brand-accent-cyan); border-color: var(--color-brand-accent-cyan); }
+    .proto-section { border: 1px solid var(--color-brand-border); border-radius: 12px; overflow: clip; }
+    .proto-header { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--color-brand-border); }
+    .pri-pill { font-family: var(--font-family-code); font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 9999px; }
+    .pri-P0 { background: rgba(201,168,76,0.15); color: var(--color-brand-accent-blue); border: 1px solid var(--color-brand-accent-blue); }
+    .pri-P1 { background: rgba(232,197,71,0.12); color: var(--color-brand-accent-cyan); border: 1px solid var(--color-brand-accent-cyan); }
+    .pri-P2 { background: rgba(52,211,153,0.12); color: var(--color-brand-accent-green); border: 1px solid var(--color-brand-accent-green); }
+    .gate { font-size: 0.85rem; color: var(--color-brand-text-secondary); }
+    .gate b { color: var(--color-brand-text-primary); }
+    .where { font-family: var(--font-family-code); font-size: 0.7rem; color: var(--color-brand-text-muted); }
+    .scroll-pill {
+      font-family: var(--font-family-code); font-size: 0.7rem; font-weight: 700;
+      padding: 0.15rem 0.5rem; border-radius: 9999px;
+      background: rgba(6,182,212,0.12); color: var(--color-brand-accent-cyan); border: 1px solid var(--color-brand-accent-cyan);
+    }
+    .proto-stage-wrap { position: relative; }
+    .proto-scroll-hint {
+      position: absolute; top: 0.5rem; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-family-code); font-size: 0.7rem; color: var(--color-brand-text-muted);
+      background: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);
+      border-radius: 9999px; padding: 0.2rem 0.7rem; z-index: 5; white-space: nowrap;
+    }
+  </style>
+</head>
+<body style="background-color: var(--color-brand-bg-primary); color: var(--color-brand-text-primary);">
+  <div style="max-width: 1080px; margin: 0 auto; padding: 3rem 1.25rem 5rem;">
+
+    <!-- Page intro -->
+    <div style="margin-bottom: 3rem;">
+      <span style="font-family: var(--font-family-code); font-size: 0.7rem; letter-spacing: 2px; color: var(--color-brand-accent-cyan);">P3 · ANIMATION PROTOTYPE</span>
+      <h1 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.5rem 0;">MAREF 技术动画确认</h1>
+      <p style="color: var(--color-brand-text-secondary); max-width: 640px; line-height: 1.6;">
+        每个动画只用一句话说明「它降低了什么认知门槛」。请逐项确认：<b>传达是否准确、节奏是否合适、配色是否符合品牌金 v2</b>。
+        <b>P0 三个（FSM / TLA+ / 收敛曲线）已改为 scroll-world 滚动驱动</b>：向下滚动推进状态/扫描/绘制，检验滚动叙事的体验。
+        现有 5 项复用，新增 2 项（TLA+ 状态空间巡查、电路熔断器），并修复了 FSM 的格雷码编码。
+      </p>
+      <nav class="proto-nav" style="margin-top: 1.25rem;">
+        {items.map((it) => <a href={`#${it.id}`}>{it.name}</a>)}
+      </nav>
+    </div>
+
+    <!-- FSM -->
+    <section id="fsm" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P0">P0</span>
+        <span class="scroll-pill">⬇ 滚动驱动 · scroll-world</span>
+        <span class="gate"><b>{items[0].name}</b> — 降低的门槛：{items[0].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[0].where}</span>
+      </div>
+      <div class="proto-stage-wrap" style="background-color: var(--color-brand-bg-secondary);"><span class="proto-scroll-hint">向下滚动 → 状态逐位跳转（汉明距离=1）</span><GrayCodeFSM locale="zh" scrollDriven /></div>
+    </section>
+
+    <!-- TLA+ -->
+    <section id="tla" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P0">P0</span>
+        <span class="scroll-pill">⬇ 滚动驱动 · scroll-world</span>
+        <span class="gate"><b>{items[1].name}</b> — 降低的门槛：{items[1].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[1].where}</span>
+      </div>
+      <div class="proto-stage-wrap" style="background-color: var(--color-brand-bg-secondary);"><span class="proto-scroll-hint">向下滚动 → 扫描推进，违规状态被阻止</span><TLAExplorer locale="zh" scrollDriven /></div>
+    </section>
+
+    <!-- Convergence -->
+    <section id="conv" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P0">P0</span>
+        <span class="scroll-pill">⬇ 滚动驱动 · scroll-world</span>
+        <span class="gate"><b>{items[2].name}</b> — 降低的门槛：{items[2].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[2].where}</span>
+      </div>
+      <div class="proto-stage-wrap" style="background-color: var(--color-brand-bg-secondary);"><span class="proto-scroll-hint">向下滚动 → 收敛曲线从抖动绘制到平滑</span><ConvergenceChart locale="zh" scrollDriven /></div>
+    </section>
+
+    <!-- Defense -->
+    <section id="defense" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P1">P1</span>
+        <span class="gate"><b>{items[3].name}</b> — 降低的门槛：{items[3].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[3].where}</span>
+      </div>
+      <div style="background-color: var(--color-brand-bg-secondary);"><DefenseLayers locale="zh" /></div>
+    </section>
+
+    <!-- Decision tree -->
+    <section id="tree" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P1">P1</span>
+        <span class="gate"><b>{items[4].name}</b> — 降低的门槛：{items[4].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[4].where}</span>
+      </div>
+      <div style="background-color: var(--color-brand-bg-secondary);"><DecisionTree locale="zh" /></div>
+    </section>
+
+    <!-- Circuit breaker -->
+    <section id="breaker" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P1">P1</span>
+        <span class="gate"><b>{items[5].name}</b> — 降低的门槛：{items[5].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[5].where}</span>
+      </div>
+      <div style="background-color: var(--color-brand-bg-secondary);"><CircuitBreaker locale="zh" /></div>
+    </section>
+
+    <!-- Governance showcase -->
+    <section id="gov" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P2">P2</span>
+        <span class="gate"><b>{items[6].name}</b> — 降低的门槛：{items[6].gate}</span>
+        <span class="where" style="margin-left:auto;">{items[6].where}</span>
+      </div>
+      <div style="background-color: var(--color-brand-bg-secondary);"><GovernanceShowcase locale="zh" /></div>
+    </section>
+
+    <!-- Scroll Timeline — 非品牌示例，官方 containerAnimation 模式 -->
+    <section id="tl" class="proto-section" style="margin-bottom: 3rem;">
+      <div class="proto-header">
+        <span class="pri-pill pri-P2">P2</span>
+        <span class="scroll-pill">⬇ 滚动驱动 · scroll-world</span>
+        <span class="gate"><b>滚动时间线</b> — 降低的门槛：垂直滚动驱动横向平移（官方 containerAnimation 模式）</span>
+        <span class="where" style="margin-left:auto;">scroll-world · containerAnimation</span>
+      </div>
+      <div class="proto-stage-wrap" style="background-color: var(--color-brand-bg-secondary);"><span class="proto-scroll-hint">向下滚动 → 时间线横向平移，当前卡片高亮</span><ScrollTimeline locale="zh" /></div>
+    </section>
+
+    <!-- Footer note -->
+    <div style="border-top: 1px solid var(--color-brand-border); padding-top: 1.5rem; color: var(--color-brand-text-muted); font-size: 0.85rem; line-height: 1.7;">
+      确认范围提示：
+      <ul style="margin: 0.5rem 0 0 1.25rem; padding: 0;">
+        <li><b>传达</b>：动画是否把「抽象概念」变成了「可见过程」？「降低的门槛」那句话是否成立？</li>
+        <li><b>滚动驱动（scroll-world）</b>：P0 三个的「滚动范围/推进速度」是否合适？滚动→状态跳转、扫描推进、曲线绘制是否符合直觉？最终页面 C0-C5 将按此机制编排。</li>
+        <li><b>节奏</b>：P1 熔断器倒计时、防御层穿透、决策树分支速度是否合适？</li>
+        <li><b>配色</b>：品牌金 v2（主金 #c9a84c / 亮金 #e8c547 / 暗金 #8b7536）+ 状态绿（#34d399）/ 琥珀（#fbbf24）/ 红（#f87171）是否统一？</li>
+        <li><b>范围</b>：每页 ≤3 动画区；P3 确认后进入 P4 用 GSAP 编排进 6 章节叙事。</li>
+        <li><b>红线</b>：本页及后续设计阶段产物均 <b>不推送生产环境</b>（local dev 仅测试）。</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="Defense in Depth, Eight Layers Deep: Anatomy of MAREF's Safety Stack"
+  description="MAREF doesn't put a single guardrail between agents and disaster — it puts eight. Inside the pipeline: input controller, file safety guard, clipboard sanitization, 19-class threat detection, a 4-tier decision tree, and an immutable audit layer."
+  date="2026-08-15"
+  author="MAREF Engineering"
+  tags={["defense in depth", "security", "runtime safety", "agent governance", "threat detection"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  A single guardrail is a single point of failure. The PocketOS incident — nine seconds from "credential mismatch" to a wiped production database — happened because <em>one</em> gate was missed: there was no confirmation step on a destructive action. MAREF's answer isn't a better gate. It's <strong>eight of them</strong>, arranged so that no single layer's failure is fatal.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  This is the second post in a series drawn from the <a href="/en/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF technical whitepaper</a>. It walks the defense-in-depth stack layer by layer, using the numbers from the paper.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Why Layers, Not Features</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Defense-in-depth is the principle that security should degrade gracefully. If an attacker — or a runaway agent — gets past one layer, seven more stand between them and the blast radius. Each layer has a different enforcement mechanism, so a failure at one layer doesn't replicate at the next. The input controller can't be defeated the same way the filesystem guard can.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">The Eight Layers</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  The stack runs on every operation, in order:
+</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-sm border-collapse" style="border: 1px solid var(--color-brand-border);">
+    <thead>
+      <tr>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">#</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Layer</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">What it enforces</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">1</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">RedactionEngine</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Masks API keys and passwords in screen capture</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">InputSafetyGate</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Frequency, hotkey, and dangerous-text filtering on input</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">FileSafetyGuard</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3-level protection + sandbox redirect for file operations</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">4</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">Clipboard</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Sensitive-content detection + auto-sanitization</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">5</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">DesktopSafetyGateV2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">19-class threat detection + 3-strike auto-lock</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">6</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">PolicyDecisionTree</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">4-tier decision: Rule → Mode → SafetyGate → Human</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">7</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">DesktopGovernance</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">6-state governance: HEALTHY → DEGRADED → OSCILLATING → LOCKED → RECOVERING → HALT</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">8</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">ActionRecorder</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Immutable operation audit trail</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">The 4-Tier Decision Tree</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Layer 6 is where most operations get resolved, through a four-tier decision tree: <strong>Rule → Mode → SafetyGate → Human</strong>. The production distribution from the paper: Rule decides 40% of actions instantly, Mode 20%, SafetyGate 37%, and only 3% escalate to a human. The system handles 97% of decisions without human round-trips — while keeping the human on the 3% that matter: ambiguous or high-stakes actions. A confirmation gate, when it exists, sits exactly where PocketOS had none.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">19-Class Threat Detection + 3-Strike Lock</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Layer 5 runs 19 classes of runtime threat detection — from anomalous tool-call patterns to behavioral drift. When three anomalies fire in a row, the system auto-locks and triggers a circuit breaker with a cooldown. This is the automated version of the human instinct to "pull the plug": the system does it before the human has to run to the machine.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">What It Stops in Practice</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Layer by layer, the PocketOS scenario gets intercepted long before the destructive call: the API token with root permissions never makes it to execution (Layer 3 + 6 scoping), the anomalous volume-delete pattern fires 19-class detection (Layer 5), three strikes trigger the circuit breaker (Layer 5 + 7), and even if something slips through, every action lands in an immutable log the agent can't rewrite (Layer 8).
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The full architecture — including the formal spec of the decision tree and the TLA+ verification of the governance states — is in <a href="/en/whitepaper/technical/" class="text-brand-accent-blue hover:underline">Section 4 of the technical whitepaper</a> and the <a href="/zh/whitepaper/security/" class="text-brand-accent-blue hover:underline">Security Whitepaper</a>. See the layers in 40 seconds in <a href="/en/video/#shorts" class="text-brand-accent-blue hover:underline">E07: 8 Layers of Defense</a>.
+</p>
+
+<div class="glass-card my-10 p-6">
+  <h3 class="text-lg font-semibold text-brand-text-primary mb-2">Eight layers, one command.</h3>
+  <p class="text-sm text-brand-text-secondary mb-4">
+    Every MAREF install brings the full stack with zero configuration. Open source, Apache 2.0, no GPU.
+  </p>
+  <a href="/en/docs/quickstart/" class="inline-block rounded-lg px-5 py-2.5 text-sm font-semibold" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+    Deploy MAREF in 5 minutes →
+  </a>
+</div>
+
+</BlogLayout>

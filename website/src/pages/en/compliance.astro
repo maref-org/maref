@@ -1,0 +1,84 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "Agent Compliance";
+const description = "EU AI Act compliance for AI agents — high-risk obligations, 6-month log retention, and how MAREF makes your audit trail defensible.";
+const canonical = "/en/compliance";
+
+const checklist = [
+  { item: "Record every AI decision with a tamper-evident trail", mar: true },
+  { item: "Retain automatic logs for the required period (6 months for high-risk AI systems)", mar: true },
+  { item: "Bind every action to an auditable, accountable identity", mar: true },
+  { item: "Keep a human review lane for high-risk actions", mar: true },
+  { item: "Be able to reproduce, offline, how a decision was made", mar: true },
+];
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 800px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      Agent Compliance:<br />
+      <span class="text-brand-accent-blue">Be Audit-Ready</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">EU AI Act obligations are here. Can you prove, years from now, what your AI decided today?</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">EU AI Act Timeline</h2>
+      <ul class="space-y-4 text-brand-text-secondary">
+        <li class="flex gap-4">
+          <span class="shrink-0 font-bold text-snow-sheet">Feb 2025</span>
+          <span><strong class="text-snow-sheet">Article 5 — prohibited practices</strong> took effect. Social scoring, manipulation exploiting vulnerability, and other banned uses are now unlawful.</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="shrink-0 font-bold text-snow-sheet">Aug 2026</span>
+          <span><strong class="text-snow-sheet">High-risk AI obligations apply</strong> — including governance, transparency, and human oversight duties for high-risk systems.</span>
+        </li>
+        <li class="flex gap-4">
+          <span class="shrink-0 font-bold text-snow-sheet">Article 19</span>
+          <span><strong class="text-snow-sheet">Automatic log retention</strong> — high-risk AI systems must automatically record events for at least <strong class="text-snow-sheet">6 months</strong>, and retain them for the system's lifetime.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">What Non-Compliance Costs</h2>
+      <p class="text-brand-text-secondary mb-4">EU AI Act fines are tiered by violation type:</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Article 5 (prohibited practices):</strong> up to €35 million or 7% of worldwide annual turnover.</li>
+        <li><strong class="text-snow-sheet">Other obligations (incl. logging):</strong> up to €15 million or 3% of worldwide annual turnover.</li>
+      </ul>
+      <p class="text-brand-text-secondary">The requirement to prove how a decision was made doesn't go away when the quarter ends. The evidence has to survive the audit.</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">How MAREF Helps You Comply</h2>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Tamper-evident audit chain</strong> — every action is Ed25519-signed and Merkle-linked, so logs can't be silently altered.</li>
+        <li><strong class="text-snow-sheet">Offline verification CLI</strong> — prove the integrity of the audit trail on your own infrastructure, without shipping data to a third party.</li>
+        <li><strong class="text-snow-sheet">Accountable identity</strong> — every agent gets a per-agent identity (badge); every action binds to it.</li>
+        <li><strong class="text-snow-sheet">Human review lane</strong> — a 4-level decision tree routes only a small share of actions to human review, keeping high-risk decisions supervised.</li>
+        <li><strong class="text-snow-sheet">Retention-ready logging</strong> — automatic event logging aligned with the 6-month retention requirement.</li>
+        <li><strong class="text-snow-sheet">Chinese national cryptography</strong> — SM2/SM3/SM4-GCM support (SM family: GB/T 32918 SM2, GB/T 32905 SM3, GB/T 32907 SM4) for deployments that require domestic cryptographic standards.</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Audit-Readiness Checklist</h2>
+      <ul class="space-y-3">
+        {checklist.map((c) => (
+          <li class="flex items-start gap-3 text-brand-text-secondary">
+            <span class="shrink-0 mt-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold" style="background-color: var(--color-brand-accent-blue); color: var(--color-brand-bg-primary);">✓</span>
+            {c.item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>

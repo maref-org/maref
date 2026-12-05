@@ -1,0 +1,85 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "NIST Alignment — AI Agent Standards Initiative & AI RMF 1.0";
+const description = "How MAREF maps to the real NIST programs: the AI Agent Standards Initiative (announced Feb 2026) and the NIST AI Risk Management Framework 1.0. Precise, non-fabricated alignment reference.";
+const canonical = "/en/compliance/nist-ai-agent-standards";
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+<main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 860px;">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    NIST Alignment
+  </h1>
+  <p class="text-lg text-brand-text-secondary mb-6">
+    MAREF is designed around the concerns NIST has made concrete. This page maps MAREF to the
+    <strong class="text-snow-sheet">real</strong> NIST programs — and states precisely what MAREF does
+    <em>not</em> claim.
+  </p>
+
+  <section class="mb-10">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">1. NIST AI Agent Standards Initiative</h2>
+    <p class="text-brand-text-secondary mb-4">
+      In February 2026, NIST's CAISI announced the <em>AI Agent Standards Initiative</em>, focused on making AI agents
+      <strong class="text-snow-sheet">interoperable, secure, and trustworthy</strong> — covering agent security and safety,
+      identity and attestation, and inter-agent interoperability. MAREF is a governance-first runtime purpose-built for these concerns.
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-fog-veil uppercase tracking-wider">
+            <th class="py-3 pr-4 border-b border-fog-veil/20">Initiative focus</th>
+            <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF mechanism</th>
+            <th class="py-3 pr-4 border-b border-fog-veil/20">Evidence</th>
+          </tr>
+        </thead>
+        <tbody class="text-brand-text-secondary">
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Security &amp; safety</td><td class="py-3 pr-4 border-b border-fog-veil/10">Gray Code governance FSM, circuit breaker HALT, 4-level safety tree</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/formal/ · src/maref/governance/</code></td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Identity &amp; attestation</td><td class="py-3 pr-4 border-b border-fog-veil/10">Zero-trust per-agent Ed25519 identity, time-scoped credentials</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/identity/</code></td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">Interoperability</td><td class="py-3 pr-4 border-b border-fog-veil/10">MCP (6 transports) + A2A v0.3 bridge + framework adapters</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/mcp/ · src/maref/integration/</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">2. NIST AI Risk Management Framework 1.0</h2>
+    <p class="text-brand-text-secondary mb-4">
+      MAREF operationalizes the AI RMF 1.0 core functions at <strong class="text-snow-sheet">runtime</strong>, inside the agent loop:
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-fog-veil uppercase tracking-wider">
+            <th class="py-3 pr-4 border-b border-fog-veil/20">RMF function</th>
+            <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF implementation</th>
+          </tr>
+        </thead>
+        <tbody class="text-brand-text-secondary">
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">GOVERN</td><td class="py-3 pr-4 border-b border-fog-veil/10">Constitutional layer: policy engine, autonomy tiering, 4-level decision tree</td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">MAP</td><td class="py-3 pr-4 border-b border-fog-veil/10">Per-tool risk classification; threat-to-control mapping across all 10 OWASP agentic risk classes</td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">MEASURE</td><td class="py-3 pr-4 border-b border-fog-veil/10">Trust Engine v2 drift detection (KL/JS/Hellinger) + behavioral telemetry</td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">MANAGE</td><td class="py-3 pr-4 border-b border-fog-veil/10">Circuit breaker HALT, drift-triggered policy adjustment, Merkle audit chain</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rounded-cards p-6 mb-10" style="border: 1px solid var(--color-brand-border); background-color: var(--surface-reef);">
+    <h2 class="font-semibold text-lg text-snow-sheet mb-2">Honest scope</h2>
+    <ul class="space-y-2 text-brand-text-secondary">
+      <li>• MAREF is <strong class="text-snow-sheet">not NIST-certified</strong> and claims no NIST endorsement.</li>
+      <li>• MAREF does not reference a "NIST AI RMF Agentic Profile" — as of 2026, no such NIST document exists; agentic work lives under the AI Agent Standards Initiative above.</li>
+      <li>• Every mapping is claim → evidence, independently verifiable in the repository.</li>
+    </ul>
+  </section>
+
+  <p class="text-brand-text-secondary">
+    Repository reference: <a href="https://github.com/maref-org/maref/blob/main/docs/compliance/nist-ai-agent-standards.md" rel="noopener noreferrer" class="underline">docs/compliance/nist-ai-agent-standards.md</a>
+    · Related: <a href="/en/compliance/owasp-agentic-top10/" class="underline">OWASP coverage</a> ·
+    <a href="/en/llm-readers/" class="underline">For AI Agents / LLMs</a>
+  </p>
+</main>
+</BaseLayout>

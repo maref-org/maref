@@ -1,0 +1,82 @@
+---
+import DocLayout from "@/layouts/DocLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "Whitepapers & Technical Papers";
+const description = "MAREF's full technical papers and whitepapers: formal verification, Gray Code state machine, 8-layer defense, Lyapunov-stable recursive evolution, and SM2/SM3/SM4 national cryptography.";
+const canonical = "/en/whitepaper";
+
+const docs = [
+  {
+    href: "/en/whitepaper/technical/",
+    lang: "EN",
+    title: "Technical Whitepaper",
+    desc: "MAREF™: A Recursive Self-Evolving Governance Framework for Multi-Agent Systems. Layered architecture, Gray Code state machine, 8-layer defense, 4-tier decision tree, TLA+ verification results, Lyapunov-stable self-evolution, and SM2/SM3/SM4 national cryptography.",
+    meta: "v0.30.0-GA · 2026-05-25",
+  },
+  {
+    href: "/zh/whitepaper/technical/",
+    lang: "中文",
+    title: "技术白皮书",
+    desc: "MAREF：多智能体系统递归自演进治理框架（中文版）。面向中文技术读者。",
+    meta: "v0.30.0-GA · 2026-05-25",
+  },
+  {
+    href: "/en/whitepaper/convergence/",
+    lang: "EN",
+    title: "Convergence Whitepaper",
+    desc: "Formal guarantees for recursive self-evolution. Lyapunov convergence proof, 300-round empirical data, constitutional red lines verification, Pareto frontier analysis, and TLA+ model check results.",
+    meta: "v1.0 (RSI + RL Convergence Verified) · 2026-05-11",
+  },
+  {
+    href: "/zh/whitepaper/security/",
+    lang: "中文",
+    title: "安全白皮书",
+    desc: "STRIDE threat model, 8-layer defense-in-depth, formal spec of the 4-tier decision tree, TLA+ verified theorems, red-blue adversarial test results, competitor security comparison matrix, and compliance mapping.",
+    meta: "v2.0 · 2026-05-25",
+  },
+];
+---
+
+<DocLayout {title} {description} locale="en" section="docs">
+  <NavBar locale="en" />
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    Technical papers,<br />
+    <span class="text-brand-accent-blue">proved not claimed.</span>
+  </h1>
+  <p class="text-lg text-brand-text-secondary mb-8">
+    MAREF's formal verification, state machine design, convergence guarantees, and security architecture — published in full, with every theorem and every benchmark.
+  </p>
+
+  <div class="grid sm:grid-cols-2 gap-5 my-10">
+    {docs.map(doc => (
+      <a
+        href={doc.href}
+        class="glass-card p-6 group block transition-transform hover:-translate-y-1"
+      >
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="text-lg font-bold tracking-tight text-brand-text-primary group-hover:text-brand-accent-blue transition-colors">
+            {doc.title}
+          </h2>
+          <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+            {doc.lang}
+          </span>
+        </div>
+        <p class="text-sm text-brand-text-secondary leading-relaxed line-clamp-4">{doc.desc}</p>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-brand-text-muted" style="font-family: var(--font-family-code);">{doc.meta}</span>
+          <span class="text-brand-accent-blue group-hover:underline">Read →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="glass-card my-10 p-6">
+    <h3 class="font-semibold text-brand-text-primary mb-2">Full paper, hosted here</h3>
+    <p class="text-sm text-brand-text-secondary leading-relaxed">
+      The complete English technical whitepaper — every proof, every formula, every benchmark table —
+      is published in full on this site with native math typesetting. Read it end-to-end without leaving
+      the page. This is the canonical copy; it has not been submitted to arXiv.
+    </p>
+  </div>
+</DocLayout>

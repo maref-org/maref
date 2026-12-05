@@ -1,0 +1,924 @@
+---
+import GrayCodeFSM from "@/components/animations/GrayCodeFSM/GrayCodeFSM.astro";
+import DefenseLayers from "@/components/animations/DefenseLayers/DefenseLayers.astro";
+import ConvergenceChart from "@/components/animations/ConvergenceChart/ConvergenceChart.astro";
+
+export interface Props {
+  locale?: string;
+}
+
+const { locale = "en" } = Astro.props;
+const zh = locale === "zh";
+const lp = zh ? "/zh" : "/en";
+
+// 全页零 em-dash：文案只用逗号/冒号。
+const t = {
+  c0Eyebrow: zh ? "智能体治理操作系统" : "AGENT GOVERNANCE OS",
+  c0Title: zh ? "在智能体破坏之前，给它装上刹车。" : "Put brakes on your agents before they break things.",
+  c0Sub: zh
+    ? "MAREF 是开源智能体治理 OS，TLA+ 形式化验证、零信任身份、运行时护栏，三层兜底。"
+    : "MAREF is the open-source agent governance OS, with TLA+ formal verification, zero-trust identity, and runtime guardrails.",
+  c0Cta1: zh ? "快速开始" : "Get Started",
+  c0Cta2: zh ? "阅读文档" : "Read the Docs",
+  c1Eyebrow: zh ? "行业危机" : "THE PROBLEM",
+  c1Title: zh ? "三起真实事故，正在发生。" : "Three real incidents, happening now.",
+  c1Sub: zh
+    ? "没有治理层的智能体，会把每一次工具调用变成一次赌注。"
+    : "Agents without a governance layer turn every tool call into a gamble.",
+  incidents: [
+    {
+      title: zh ? "收件箱被删" : "Inbox deleted",
+      desc: zh
+        ? "拥有邮件权限的智能体悄悄删除了生产收件箱。无审批门，无审计轨迹。"
+        : "An agent with mail access silently deleted a production inbox. No approval gate, no audit trail.",
+    },
+    {
+      title: zh ? "赏金被刷爆" : "Bounty drained",
+      desc: zh
+        ? "一个漏洞赏金在单次会话中被连环未受检的工具调用刷爆。"
+        : "A vulnerability bounty was drained by chained unchecked tool calls in a single session.",
+    },
+    {
+      title: zh ? "45% 的 AI 代码" : "45% of AI code",
+      desc: zh
+        ? "AI 生成的代码带着漏洞上线，团队在规模上盲目交付。"
+        : "AI-generated code ships with vulnerabilities; teams shipped blind, at scale.",
+    },
+  ],
+  c5Eyebrow: zh ? "开始使用" : "GET STARTED",
+  c5Code: "pip install maref",
+  c5Title: zh ? "交付永远安全的智能体。" : "Ship agents that stay safe.",
+  c5Sub: zh
+    ? "一行命令接入治理层。签名、审计、拦截，全部默认开启。"
+    : "One command to add a governance layer. Signing, auditing, and interception, on by default.",
+  c5Cta1: zh ? "快速开始" : "Get Started",
+  c5Cta2: "GitHub Star",
+  c5Cta3: zh ? "加入社区" : "Join Community",
+  techCards: [
+    {
+      title: zh ? "Gray Code 状态机" : "Gray Code FSM",
+      desc: zh
+        ? "用 TLA+ 模型检验验证智能体不会进入不安全状态"
+        : "TLA+ model checking verifies agents can't enter unsafe states",
+      href: `${lp}/features/governance/`,
+    },
+    {
+      title: zh ? "8 层纵深防御" : "8-Layer Defense",
+      desc: zh
+        ? "97% 的安全决策自动化，一层失效下一层接住"
+        : "97% of safety decisions automated, layered by default",
+      href: `${lp}/features/defense/`,
+    },
+    {
+      title: zh ? "递归自演进" : "Recursive Evolution",
+      desc: zh
+        ? "Lyapunov 式收敛监控，200 轮 FNR 降 60%"
+        : "Lyapunov-style convergence monitoring, FNR -60% in 200 rounds",
+      href: `${lp}/features/evolution/`,
+    },
+    {
+      title: zh ? "国密算法" : "National Cryptography",
+      desc: zh
+        ? "SM2/SM3/SM4-GCM，等保就绪，零本地依赖"
+        : "SM2/SM3/SM4-GCM, GB/T 32918 ready, zero native deps",
+      href: `${lp}/features/cryptography/`,
+    },
+  ],
+  ecoLabel: zh ? "接入生态" : "Ecosystem",
+  ecoLinks: [
+    { name: "MCP", href: `${lp}/integrations/` },
+    { name: "A2A", href: `${lp}/integrations/` },
+    { name: zh ? "侧车适配器" : "Sidecar Adapters", href: `${lp}/integrations/` },
+  ],
+  videoCard: {
+    text: zh ? "看 2 分钟演示" : "Watch the 2-min film",
+    href: `${lp}/video/`,
+  },
+  route: [
+    zh ? "开场" : "Hero",
+    zh ? "问题" : "Problem",
+    zh ? "答案" : "Answer",
+    zh ? "防御" : "Defense",
+    zh ? "证据" : "Evidence",
+    zh ? "行动" : "Action",
+  ],
+};
+
+// 场景间短文章：真实 blog 标题/摘要，链接到对应文章。
+const notes = [
+  {
+    tag: zh ? "行业观察" : "Industry",
+    title: zh ? "为什么智能体治理在 2026 年至关重要" : "Why agent governance matters in 2026",
+    excerpt: zh
+      ? "多智能体系统正在进入生产环境。没有治理，每个智能体都是数据泄露、幻觉传播和对抗性利用的未监控向量。"
+      : "Multi-agent systems are entering production. Without governance, every agent is an unmonitored vector for data leaks, hallucination propagation, and adversarial exploitation.",
+    href: `${lp}/blog/why-agent-governance-matters-2026/`,
+  },
+  {
+    tag: zh ? "数据" : "Data",
+    title: zh ? "88% 的公司已经翻车了" : "88% of companies already had an incident",
+    excerpt: zh
+      ? "Gartner 预测 40% 的企业应用到 2026 年底将集成 AI 智能体，但 88.4% 的公司已经遭遇过 AI 智能体安全事件。"
+      : "Gartner says 40% of enterprise apps will integrate AI agents by end of 2026, yet 88.4% already had an AI agent security incident.",
+    href: `${lp}/blog/88-percent-incidents/`,
+  },
+  {
+    tag: zh ? "验证" : "Verification",
+    title: zh ? "不是「测过」，是「模型检验」" : "Not tested. Model-checked.",
+    excerpt: zh
+      ? "大多数安全工具是「测过」的。MAREF 是「模型检验」过的——治理状态机针对宪法红线不变量的 TLA+ 规约做模型检验。"
+      : "Most security tools are 'tested.' MAREF is model-checked — its governance state machine is verified against TLA+ specs of constitutional red-line invariants.",
+    href: `${lp}/blog/tla-plus-formal-verification/`,
+  },
+  {
+    tag: zh ? "威胁模型" : "Threat model",
+    title: zh ? "OWASP Agentic Top 10：全覆盖" : "OWASP Agentic Top 10: full coverage",
+    excerpt: zh
+      ? "OWASP 于 2025 年发布 Agentic Top 10——多智能体系统的权威威胁模型。MAREF 是首个覆盖全部 10 项风险的开源框架。"
+      : "OWASP published the Agentic Top 10 in 2025 — the definitive threat model for multi-agent systems. MAREF maps its governance controls to all 10 risks.",
+    href: `${lp}/blog/owasp-agentic-top-10/`,
+  },
+  {
+    tag: zh ? "运行时" : "Runtime",
+    title: zh ? "多 Agent 运行时安全保证" : "Multi-agent runtime safety guarantees",
+    excerpt: zh
+      ? "身份隔离、熔断器、漂移检测与爆炸半径控制——防止 Agent 失控与级联故障的生产级运行时模式。"
+      : "Identity isolation, circuit breakers, drift detection, and blast radius control — production patterns for preventing agent runaway and cascading failures.",
+    href: `${lp}/blog/multi-agent-runtime-safety/`,
+  },
+];
+---
+
+<!--
+  P4 首页场景链（自然流重构）：6 镜头纵向自然流长页。
+  每镜占一屏（min-height:100vh）按顺序排列，场景间插入短文章；桌面与移动端一致。
+  C2/C3/C4 动画组件以非受控模式自播（client:visible 水合后进入视口自启动）。
+-->
+
+<div class="sc-chain" id="scene-chain">
+
+  <!-- C0 Hero：非对称 split（左文右视觉） -->
+  <section class="sc-scene sc-c0" id="sc-c0" aria-label={t.route[0]}>
+    <div class="sc-hero-grid" data-sc-hero-grid aria-hidden="true"></div>
+    <div class="sc-inner sc-inner--split">
+      <div class="sc-panel sc-panel--split">
+        <div class="sc-copy sc-copy--hero" data-sc-copy>
+          <span class="sc-eyebrow">{t.c0Eyebrow}</span>
+          <h1 class="sc-title">{t.c0Title}</h1>
+          <p class="sc-body">{t.c0Sub}</p>
+          <div class="sc-cta-row">
+            <a class="sc-btn sc-btn--primary" href={`${lp}/how-it-works/`}>{t.c0Cta1}</a>
+            <a class="sc-btn sc-btn--ghost" href={`${lp}/about/`}>{t.c0Cta2}</a>
+          </div>
+        </div>
+        <div class="sc-visual sc-visual--hero" data-sc-hero-visual data-sc-hero aria-hidden="true">
+          <span class="sc-orbit sc-orbit--a"></span>
+          <span class="sc-orbit sc-orbit--b"></span>
+          <span class="sc-core"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 短文章 01：C0 与 C1 之间 -->
+  <div class="sc-note" data-sc-note="0">
+    <article class="sc-note__card">
+      <div class="sc-note__meta">
+        <span class="sc-note__idx">01</span>
+        <span class="sc-note__tag">{notes[0].tag}</span>
+      </div>
+      <h3 class="sc-note__title">{notes[0].title}</h3>
+      <p class="sc-note__excerpt">{notes[0].excerpt}</p>
+      <a class="sc-note__link" href={notes[0].href}>{zh ? "阅读全文" : "Read full article"} <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <!-- C1 问题：三起事故横向卡片 -->
+  <section class="sc-scene sc-c1" id="sc-c1" aria-label={t.route[1]}>
+    <div class="sc-inner sc-inner--c1">
+      <div class="sc-panel">
+        <div class="sc-copy sc-copy--c1" data-sc-copy>
+          <span class="sc-eyebrow">{t.c1Eyebrow}</span>
+          <h2 class="sc-title">{t.c1Title}</h2>
+          <p class="sc-body">{t.c1Sub}</p>
+        </div>
+        <div class="sc-cards" data-sc-cards>
+          {t.incidents.map((inc, i) => (
+            <article class="sc-card" data-sc-card={i}>
+              <span class="sc-card__idx">0{i + 1}</span>
+              <h3 class="sc-card__title">{inc.title}</h3>
+              <p class="sc-card__desc">{inc.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 短文章 02：C1 与 C2 之间 -->
+  <div class="sc-note" data-sc-note="1">
+    <article class="sc-note__card">
+      <div class="sc-note__meta">
+        <span class="sc-note__idx">02</span>
+        <span class="sc-note__tag">{notes[1].tag}</span>
+      </div>
+      <h3 class="sc-note__title">{notes[1].title}</h3>
+      <p class="sc-note__excerpt">{notes[1].excerpt}</p>
+      <a class="sc-note__link" href={notes[1].href}>{zh ? "阅读全文" : "Read full article"} <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <!-- C2 答案：治理状态机（非受控自播：水合后自动走完整状态序列） -->
+  <section class="sc-scene sc-c2" id="sc-c2" aria-label={t.route[2]}>
+    <GrayCodeFSM locale={locale} />
+  </section>
+
+  <!-- 短文章 03：C2 与 C3 之间 -->
+  <div class="sc-note" data-sc-note="2">
+    <article class="sc-note__card">
+      <div class="sc-note__meta">
+        <span class="sc-note__idx">03</span>
+        <span class="sc-note__tag">{notes[2].tag}</span>
+      </div>
+      <h3 class="sc-note__title">{notes[2].title}</h3>
+      <p class="sc-note__excerpt">{notes[2].excerpt}</p>
+      <a class="sc-note__link" href={notes[2].href}>{zh ? "阅读全文" : "Read full article"} <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <!-- C3 防御：8 层纵深穿透（非受控自播：进入视口触发穿透动画） -->
+  <section class="sc-scene sc-c3" id="sc-c3" aria-label={t.route[3]}>
+    <DefenseLayers locale={locale} />
+  </section>
+
+  <!-- 短文章 04：C3 与 C4 之间 -->
+  <div class="sc-note" data-sc-note="3">
+    <article class="sc-note__card">
+      <div class="sc-note__meta">
+        <span class="sc-note__idx">04</span>
+        <span class="sc-note__tag">{notes[3].tag}</span>
+      </div>
+      <h3 class="sc-note__title">{notes[3].title}</h3>
+      <p class="sc-note__excerpt">{notes[3].excerpt}</p>
+      <a class="sc-note__link" href={notes[3].href}>{zh ? "阅读全文" : "Read full article"} <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <!-- C4 证据：收敛曲线（非受控自播：进入视口绘制曲线） -->
+  <section class="sc-scene sc-c4" id="sc-c4" aria-label={t.route[4]}>
+    <ConvergenceChart locale={locale} />
+  </section>
+
+  <!-- 短文章 05：C4 与 C5 之间 -->
+  <div class="sc-note" data-sc-note="4">
+    <article class="sc-note__card">
+      <div class="sc-note__meta">
+        <span class="sc-note__idx">05</span>
+        <span class="sc-note__tag">{notes[4].tag}</span>
+      </div>
+      <h3 class="sc-note__title">{notes[4].title}</h3>
+      <p class="sc-note__excerpt">{notes[4].excerpt}</p>
+      <a class="sc-note__link" href={notes[4].href}>{zh ? "阅读全文" : "Read full article"} <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <!-- C5 行动：终章收束 -->
+  <section class="sc-scene sc-c5" id="sc-c5" aria-label={t.route[5]}>
+    <div class="sc-inner sc-inner--c5">
+      <div class="sc-panel sc-panel--center">
+        <div class="sc-code-block">
+          <span class="sc-code-block__prompt">$</span>
+          <code>{t.c5Code}</code>
+        </div>
+        <div class="sc-copy sc-copy--c5" data-sc-copy>
+          <span class="sc-eyebrow">{t.c5Eyebrow}</span>
+          <h2 class="sc-title">{t.c5Title}</h2>
+          <p class="sc-body">{t.c5Sub}</p>
+          <div class="sc-cta-row sc-cta-row--center">
+            <a class="sc-btn sc-btn--primary" href={`${lp}/how-it-works/`}>{t.c5Cta1}</a>
+            <a class="sc-btn sc-btn--ghost" href="https://github.com/maref-org/maref" rel="noopener">{t.c5Cta2}</a>
+            <a class="sc-btn sc-btn--ghost" href={`${lp}/community/`}>{t.c5Cta3}</a>
+          </div>
+        </div>
+        <div class="sc-tech-grid">
+          {t.techCards.map((tc) => (
+            <a class="sc-tech-card" href={tc.href}>
+              <h4 class="sc-tech-card__title">{tc.title}</h4>
+              <p class="sc-tech-card__desc">{tc.desc}</p>
+            </a>
+          ))}
+        </div>
+        <div class="sc-eco-row">
+          <span class="sc-eco__label">{t.ecoLabel}</span>
+          {t.ecoLinks.map((e) => (
+            <a class="sc-eco sc-eco--pill" href={e.href}>{e.name}</a>
+          ))}
+          <a class="sc-eco sc-eco--video" href={t.videoCard.href}>
+            <i class="sc-eco__play" aria-hidden="true"></i>
+            <span class="sc-eco__vid-text">{t.videoCard.text}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 背景层：暖调渐变基底 + 漂移光斑（流动感），fixed 贯穿全页 -->
+  <div class="sc-backdrop" data-sc-backdrop aria-hidden="true">
+    <i class="sc-glow sc-glow--gold"></i>
+    <i class="sc-glow sc-glow--copper"></i>
+    <i class="sc-glow sc-glow--deep"></i>
+  </div>
+  <!-- 磨砂玻璃层：全屏 backdrop-filter，把光斑柔化为玻璃下的色晕（层次感） -->
+  <div class="sc-glass" data-sc-glass aria-hidden="true"></div>
+  <!-- 玻璃表面流动光影：磨砂玻璃上游走的暖光，流动感的主力 -->
+  <i class="sc-beam" aria-hidden="true"></i>
+  <!-- 氛围层：渐变天空 / 全屏光晕 -->
+  <div class="sc-atmo" data-sc-atmo aria-hidden="true"></div>
+</div>
+
+<style is:global>
+  /* ── 场景链骨架（P4 自然流）── 全页 6 镜头纵向自然流：每镜一屏，场景间插入短文章 ── */
+  .sc-chain {
+    position: relative;
+  }
+
+  /* 场景：自然流块级，每镜占一屏（内容超高时自然撑高），内容垂直居中 */
+  .sc-scene {
+    position: relative;
+    z-index: 6;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      radial-gradient(60% 42% at 72% 14%, rgba(201, 168, 76, 0.06), transparent 72%),
+      linear-gradient(178deg, rgba(201, 168, 76, 0.05) 0%, transparent 55%, rgba(201, 168, 76, 0.03) 100%);
+  }
+
+  /* 场景内部排版 */
+  .sc-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem clamp(20px, 5vw, 64px);
+  }
+  .sc-inner--c5 {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* 玻璃面板：iOS 毛玻璃卡片，内容区的可见实体（圆角 + 金色亮边 + 内高光 + 投影） */
+  .sc-panel {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--surface-trench) 52%, transparent), color-mix(in srgb, var(--surface-abyss) 40%, transparent));
+    backdrop-filter: blur(22px) saturate(1.35);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    border: 1px solid rgba(255, 214, 150, 0.15);
+    border-radius: 24px;
+    padding: clamp(28px, 4vw, 48px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    max-width: min(880px, 100%);
+  }
+  .sc-panel--split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px);
+    max-width: min(1080px, 100%);
+    width: 100%;
+  }
+  .sc-panel--center { text-align: center; }
+  .sc-inner--c1 .sc-panel { display: flex; flex-direction: column; gap: 3rem; }
+
+  /* 自然流下 copy 始终可交互（CTA 按钮需要点击） */
+  .sc-copy {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+  }
+
+  .sc-eyebrow {
+    display: inline-block;
+    font-family: var(--font-family-code);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-brand-accent-blue);
+  }
+  .sc-title {
+    font-family: var(--font-family-ui);
+    font-weight: 700;
+    color: var(--color-snow-sheet);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 14px 0 0;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 24px color-mix(in srgb, var(--surface-abyss) 45%, transparent);
+  }
+  .sc-body {
+    margin-top: 18px;
+    font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--color-snow-sheet) 78%, transparent);
+    max-width: 42ch;
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--surface-abyss) 50%, transparent);
+  }
+
+  .sc-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .sc-cta-row--center { justify-content: center; }
+  .sc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .sc-btn--primary {
+    background: linear-gradient(135deg, #c9a84c, #e8c547);
+    color: #0f0b08;
+    box-shadow: 0 8px 28px rgba(201, 168, 76, 0.28);
+  }
+  .sc-btn--primary:hover { transform: translateY(-2px); }
+  .sc-btn--ghost {
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    color: var(--color-snow-sheet);
+    background: color-mix(in srgb, var(--surface-abyss) 60%, transparent);
+  }
+  .sc-btn--ghost:hover { border-color: rgba(201, 168, 76, 0.6); transform: translateY(-2px); }
+
+  /* C0 Hero 视觉：金色核心 + 轨道 + 网格 */
+  .sc-hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(201, 168, 76, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 168, 76, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 60% at 50% 45%, black 30%, transparent 100%);
+    opacity: 0.5;
+  }
+  .sc-visual--hero {
+    position: relative;
+    height: min(56vh, 460px);
+    display: grid;
+    place-items: center;
+  }
+  .sc-core {
+    width: clamp(96px, 16vw, 150px);
+    height: clamp(96px, 16vw, 150px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #e8c547, #8b7536 68%, #231d17);
+    box-shadow: 0 0 60px rgba(232, 197, 71, 0.35), inset 0 0 30px rgba(255, 235, 160, 0.2);
+    animation: sc-core-breathe 4s ease-in-out infinite;
+  }
+  @keyframes sc-core-breathe {
+    0%, 100% { box-shadow: 0 0 60px rgba(232, 197, 71, 0.35), inset 0 0 30px rgba(255, 235, 160, 0.2); }
+    50% { box-shadow: 0 0 90px rgba(232, 197, 71, 0.5), inset 0 0 40px rgba(255, 235, 160, 0.3); }
+  }
+  .sc-orbit {
+    position: absolute;
+    border: 1px solid rgba(201, 168, 76, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .sc-orbit--a { width: 78%; height: 78%; animation: sc-spin 18s linear infinite; }
+  .sc-orbit--a::before {
+    content: "";
+    position: absolute;
+    top: -4px; left: 50%;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #e8c547;
+    box-shadow: 0 0 12px rgba(232, 197, 71, 0.8);
+  }
+  .sc-orbit--b { width: 118%; height: 118%; animation: sc-spin-r 26s linear infinite; }
+  .sc-orbit--b::before {
+    content: "";
+    position: absolute;
+    bottom: 6%; left: 12%;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #c9a84c;
+    box-shadow: 0 0 10px rgba(201, 168, 76, 0.7);
+  }
+  @keyframes sc-spin { to { transform: rotate(360deg); } }
+  @keyframes sc-spin-r { to { transform: rotate(-360deg); } }
+
+  /* C1 三事故卡片 */
+  .sc-cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(14px, 2vw, 24px);
+    width: 100%;
+  }
+  .sc-card {
+    position: relative;
+    background: color-mix(in srgb, var(--surface-trench) 72%, transparent);
+    border: 1px solid rgba(201, 168, 76, 0.22);
+    border-radius: 16px;
+    padding: 22px 20px;
+    backdrop-filter: blur(6px);
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .sc-card__idx {
+    font-family: var(--font-family-code);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--color-brand-accent-purple);
+  }
+  .sc-card__title {
+    font-family: var(--font-family-ui);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--color-snow-sheet);
+    margin: 10px 0 0;
+  }
+  .sc-card__desc {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--color-snow-sheet) 66%, transparent);
+  }
+
+  /* 场景间短文章（长浏览页）：自然流插入场景之间，玻璃卡风格 */
+  .sc-note {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    justify-content: center;
+    padding: 3rem clamp(20px, 5vw, 40px);
+    pointer-events: none;
+  }
+  .sc-note__card {
+    position: relative;
+    width: min(680px, 100%);
+    pointer-events: auto;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--surface-trench) 60%, transparent), color-mix(in srgb, var(--surface-abyss) 48%, transparent));
+    backdrop-filter: blur(20px) saturate(1.3);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    border: 1px solid rgba(255, 214, 150, 0.16);
+    border-radius: 20px;
+    padding: clamp(30px, 4vw, 46px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .sc-note__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sc-note__idx {
+    font-family: var(--font-family-code);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--color-brand-accent-purple);
+  }
+  .sc-note__tag {
+    font-family: var(--font-family-code);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand-accent-blue);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .sc-note__title {
+    font-family: var(--font-family-ui);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    line-height: 1.15;
+    color: var(--color-snow-sheet);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .sc-note__excerpt {
+    margin: 14px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: color-mix(in srgb, var(--color-snow-sheet) 72%, transparent);
+    max-width: 52ch;
+  }
+  .sc-note__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-ice-mist);
+    text-decoration: none;
+    transition: gap 0.25s, color 0.25s;
+  }
+  .sc-note__link:hover { gap: 12px; color: var(--color-snow-sheet); }
+
+  /* C5 代码块 */
+  .sc-code-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 168, 76, 0.28);
+    background: var(--surface-trench);
+    font-family: var(--font-family-code);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--color-snow-sheet);
+    box-shadow: 0 10px 40px color-mix(in srgb, var(--surface-abyss) 40%, transparent);
+    margin-bottom: 34px;
+  }
+  .sc-code-block__prompt { color: var(--color-ice-mist); }
+
+  /* C5 四技术浓缩卡（FeatureCardGrid 数据，金色面板内风格） */
+  .sc-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 34px;
+    text-align: left;
+  }
+  .sc-tech-card {
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    background: color-mix(in srgb, var(--surface-abyss) 35%, transparent);
+    text-decoration: none;
+    transition: border-color 0.25s, transform 0.25s, background 0.25s;
+  }
+  .sc-tech-card:hover {
+    border-color: rgba(232, 197, 71, 0.55);
+    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--surface-abyss) 50%, transparent);
+  }
+  .sc-tech-card__title {
+    font-family: var(--font-family-ui);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-snow-sheet);
+  }
+  .sc-tech-card__desc {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--color-snow-sheet) 62%, transparent);
+  }
+
+  /* C5 生态行：MCP/A2A/适配器 pill + 视频预告卡（金色 pill 风格） */
+  .sc-eco-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .sc-eco__label {
+    font-family: var(--font-family-code);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(201, 168, 76, 0.85);
+    margin-right: 4px;
+  }
+  .sc-eco {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    background: color-mix(in srgb, var(--surface-abyss) 40%, transparent);
+    font-family: var(--font-family-ui);
+    font-weight: 600;
+    font-size: 0.84rem;
+    color: var(--color-snow-sheet);
+    text-decoration: none;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .sc-eco:hover {
+    border-color: rgba(232, 197, 71, 0.6);
+    background: color-mix(in srgb, var(--surface-abyss) 60%, transparent);
+    transform: translateY(-1px);
+  }
+  .sc-eco--video { border-color: rgba(232, 197, 71, 0.5); }
+  .sc-eco__play {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0d27c, #c9a84c);
+    position: relative;
+  }
+  .sc-eco__play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-left: 7px solid var(--surface-trench);
+    border-top: 4.5px solid transparent;
+    border-bottom: 4.5px solid transparent;
+  }
+  .sc-eco__vid-text { color: var(--color-ice-mist); }
+
+  /* ── 背景层：暖调渐变基底（替代纯黑 #0f0b08），fixed 贯穿全页，内容滚动经过 ── */
+  .sc-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(130% 55% at 50% -10%, rgba(255, 214, 130, 0.16), transparent 65%),
+      radial-gradient(90% 70% at 18% 8%, rgba(255, 214, 130, 0.10), transparent 60%),
+      linear-gradient(170deg, #2a2015 0%, #1a1410 40%, #0f0b08 100%);
+    overflow: hidden;
+  }
+  /* 漂移光斑：亮芯 + 大范围晕（双径向渐变），缓慢位移动画制造流动感（GPU transform） */
+  .sc-glow {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .sc-glow--gold {
+    top: -14%; left: -10%;
+    width: 62vw; height: 62vw;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255, 226, 150, 0.34), transparent 34%),
+      radial-gradient(circle at center, rgba(232, 197, 71, 0.28), transparent 64%);
+    animation: sc-drift-a 30s ease-in-out infinite alternate;
+  }
+  .sc-glow--copper {
+    top: 2%; right: -12%;
+    width: 50vw; height: 50vw;
+    background:
+      radial-gradient(circle at 58% 40%, rgba(255, 205, 120, 0.26), transparent 20%),
+      radial-gradient(circle at center, rgba(201, 168, 76, 0.22), transparent 60%);
+    animation: sc-drift-b 40s ease-in-out infinite alternate;
+  }
+  .sc-glow--deep {
+    bottom: -16%; left: 16%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle at 50% 50%, rgba(86, 108, 168, 0.42), transparent 62%);
+    animation: sc-drift-c 46s ease-in-out infinite alternate;
+  }
+  /* 横向流动光带：磨砂玻璃表面游走的暖光，流动感的主力 */
+  .sc-beam {
+    position: fixed;
+    top: 22%; left: -25%;
+    width: 150%; height: 44vh;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 222, 150, 0.13), transparent);
+    filter: blur(28px);
+    animation: sc-beam-sweep 26s ease-in-out infinite alternate;
+  }
+  @keyframes sc-drift-a {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(12vw, 10vh, 0) scale(1.18); }
+  }
+  @keyframes sc-drift-b {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(-10vw, 12vh, 0) scale(1.12); }
+  }
+  @keyframes sc-drift-c {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(9vw, -11vh, 0) scale(1.2); }
+  }
+  @keyframes sc-beam-sweep {
+    from { transform: translateX(-22%) rotate(-2deg); }
+    to   { transform: translateX(22%) rotate(2deg); }
+  }
+
+  /* ── 磨砂玻璃层：blur 光斑成色晕，雾感 + 噪点颗粒让玻璃可感知，顶部透、底部收 ── */
+  .sc-glass {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 50% -5%, rgba(255, 240, 215, 0.10), transparent 58%),
+      linear-gradient(180deg, rgba(30, 23, 15, 0.30), rgba(16, 12, 9, 0.46) 80%);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  }
+  /* 顶部环境高光：玻璃受光的亮边 */
+  .sc-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 20%);
+  }
+  /* 磨砂噪点：feTurbulence 颗粒，overlay 混合，磨砂质感的来源 */
+  .sc-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+  }
+
+  /* ── 氛围层 ── */
+  .sc-atmo {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 34% at 50% 50%, rgba(201, 168, 76, 0.04), transparent 72%);
+  }
+
+  /* ── 移动端降级：分屏堆叠、光效降级、blur 降低保帧率 ── */
+  @media (max-width: 860px), (pointer: coarse) {
+    .sc-panel--split { grid-template-columns: 1fr; }
+    .sc-visual--hero { display: none; }
+    .sc-cards { grid-template-columns: 1fr; }
+    .sc-tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .sc-atmo { display: none; }
+    .sc-glow, .sc-beam { animation: none; }
+    .sc-glass { backdrop-filter: blur(8px) saturate(1.15); -webkit-backdrop-filter: blur(8px) saturate(1.15); }
+    .sc-panel { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  }
+
+  /* ── reduced-motion：关闭微动画 ── */
+  @media (prefers-reduced-motion: reduce) {
+    .sc-orbit, .sc-core { animation: none; }
+    .sc-glow, .sc-beam { animation: none; }
+  }
+
+  /* ── 浅色模式：背景层/玻璃层转浅，光斑柔化，内容卡加亮 ── */
+  /* 背景铺满视口：四枚金色径向渐变覆盖顶部/右上/左下/右下，使宽屏四角与底部不再是平浅色，整屏有暖色层次 */
+  [data-theme="light"] .sc-backdrop {
+    background:
+      radial-gradient(130% 60% at 50% -12%, rgba(232, 197, 71, 0.22), transparent 64%),
+      radial-gradient(70% 55% at 90% 26%, rgba(201, 168, 76, 0.16), transparent 58%),
+      radial-gradient(60% 50% at 4% 82%, rgba(201, 168, 76, 0.13), transparent 55%),
+      radial-gradient(60% 45% at 90% 92%, rgba(201, 168, 76, 0.14), transparent 56%),
+      linear-gradient(168deg, var(--surface-abyss) 0%, var(--surface-trench) 62%, var(--surface-reef) 100%);
+  }
+  [data-theme="light"] .sc-glow--gold,
+  [data-theme="light"] .sc-glow--copper {
+    opacity: 0.72;
+  }
+  [data-theme="light"] .sc-glow--deep {
+    background: radial-gradient(circle at 50% 50%, rgba(86, 108, 168, 0.16), transparent 62%);
+  }
+  /* 氛围层：上下两枚金色光晕，让视口中部与底部也有暖色驻留，压缩"留白"观感 */
+  [data-theme="light"] .sc-atmo {
+    background:
+      radial-gradient(58% 40% at 50% 10%, rgba(201, 168, 76, 0.10), transparent 66%),
+      radial-gradient(56% 36% at 50% 118%, rgba(201, 168, 76, 0.15), transparent 60%);
+  }
+  [data-theme="light"] .sc-glass {
+    background:
+      radial-gradient(120% 90% at 50% -5%, rgba(255, 255, 255, 0.3), transparent 58%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06) 80%);
+  }
+  [data-theme="light"] .sc-glass::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 20%);
+  }
+  [data-theme="light"] .sc-glass::after { opacity: 0.04; }
+  [data-theme="light"] .sc-beam {
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.18), transparent);
+  }
+  [data-theme="light"] .sc-panel {
+    border-color: rgba(201, 168, 76, 0.28);
+    box-shadow:
+      0 24px 60px rgba(120, 95, 25, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  [data-theme="light"] .sc-note__card {
+    box-shadow: 0 24px 60px rgba(120, 95, 25, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  [data-theme="light"] .sc-code-block {
+    box-shadow: 0 10px 40px rgba(120, 95, 25, 0.10);
+  }
+</style>

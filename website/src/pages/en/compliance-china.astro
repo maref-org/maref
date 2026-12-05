@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "China AI Compliance: MAREF";
+const description = "China's Generative AI Interim Measures, Classified Protection (等保三级), and SM national cryptography — how MAREF addresses compliance requirements for enterprise and government deployments.";
+const canonical = "/en/compliance-china";
+
+const checklist = [
+  { item: "Deploy SM2/SM3/SM4-GCM cryptography for the entire audit chain", mar: true },
+  { item: "Every agent action is traceable to an accountable identity with tamper-evident logs", mar: true },
+  { item: "Identity-based access control with multi-factor authentication support", mar: true },
+  { item: "All audit data stays on-premises; no cross-border data transfer", mar: true },
+  { item: "Offline verification of the full audit trail without third-party dependencies", mar: true },
+];
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 800px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      China AI Compliance:<br />
+      <span class="text-brand-accent-blue">Deploy with Confidence</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">China's AI regulatory framework — the Interim Measures, Grade-3 Classified Protection (等保三级), and national cryptography standards — and how MAREF helps you meet every requirement.</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Generative AI Interim Measures (2023)</h2>
+      <p class="text-brand-text-secondary mb-4">The <strong class="text-snow-sheet">Interim Measures for the Management of Generative AI Services</strong> (《生成式人工智能服务管理暂行办法》), effective August 15, 2023, is China's primary regulation for generative AI. Key obligations include:</p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Algorithm filing</strong> — providers must register algorithms with the CAC (Cyberspace Administration of China).</li>
+        <li><strong class="text-snow-sheet">Content safety accountability</strong> — providers bear primary responsibility for generated content, must implement content filtering and real-time monitoring.</li>
+        <li><strong class="text-snow-sheet">Training data legality</strong> — training data must come from legitimate sources, respect intellectual property, and not contain discriminatory or harmful content.</li>
+        <li><strong class="text-snow-sheet">User information protection</strong> — personal information collected during use must be protected, not shared with third parties without consent, and users have the right to delete their data.</li>
+        <li><strong class="text-snow-sheet">Transparency and labeling</strong> — AI-generated content must be labeled, and users must be informed they are interacting with AI.</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">How MAREF Addresses the Interim Measures</h2>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Algorithm audit trail</strong> — every decision an agent makes is recorded in a tamper-evident chain, providing the evidence needed for algorithm filings and compliance review.</li>
+        <li><strong class="text-snow-sheet">Content safety gate</strong> — human review lanes and 4-level decision routing ensure content from high-risk agent actions is monitored before execution.</li>
+        <li><strong class="text-snow-sheet">Data provenance</strong> — MAREF's audit chain logs which data sources and models were used in each decision, supporting training data traceability.</li>
+        <li><strong class="text-snow-sheet">On-premises deployment</strong> — MAREF runs entirely on your infrastructure, so user data never leaves your controlled environment.</li>
+        <li><strong class="text-snow-sheet">Labeling enforcement</strong> — the governance layer can enforce AI content labeling policies at the agent action level.</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">等保三级 (GB/T 22239-2019)</h2>
+      <p class="text-brand-text-secondary mb-4"><strong class="text-snow-sheet">Information Security Technology — Baseline for Classified Protection of Cybersecurity</strong> (GB/T 22239-2019) is China's mandatory standard for information systems handling sensitive data. AI Agent systems deployed in government or enterprise environments typically fall under <strong class="text-snow-sheet">Level 3 (等保三级)</strong>, which requires:</p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Identity authentication</strong> — two-factor or multi-factor authentication for administrator access; unique user IDs with no shared accounts.</li>
+        <li><strong class="text-snow-sheet">Access control</strong> — least-privilege principle, granular role-based permissions, mandatory access control policies.</li>
+        <li><strong class="text-snow-sheet">Security audit</strong> — comprehensive logging of all security-relevant events, with logs protected against tampering and retained for at least 6 months.</li>
+        <li><strong class="text-snow-sheet">Intrusion prevention</strong> — real-time monitoring of system boundaries, anomaly detection, and automated response to security events.</li>
+        <li><strong class="text-snow-sheet">Data integrity and confidentiality</strong> — cryptographic protection for data in transit and at rest, using approved national cryptography algorithms.</li>
+        <li><strong class="text-snow-sheet">Residual information protection</strong> — ensure that data from previous users is not accessible to subsequent users.</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">How MAREF Supports 等保三级</h2>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">Per-agent identity badges</strong> — every agent gets a unique cryptographic identity, satisfying the identity authentication requirement.</li>
+        <li><strong class="text-snow-sheet">Role-based action governance</strong> — MAREF's governance layer enforces attribute-based access control with configurable role hierarchies.</li>
+        <li><strong class="text-snow-sheet">Tamper-evident audit log</strong> — Ed25519-signed, Merkle-linked audit events that meet the integrity and non-repudiation requirements of security auditing.</li>
+        <li><strong class="text-snow-sheet">6-month+ retention</strong> — configurable log retention aligned with the minimum 6-month requirement, with automatic rotation and archival policies.</li>
+        <li><strong class="text-snow-sheet">Anomaly detection</strong> — the governance framework includes circuit breakers and fail-mode counters that detect and respond to unusual agent behavior.</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">SM National Cryptography (国密算法)</h2>
+      <p class="text-brand-text-secondary mb-4">China's national cryptography standards (商用密码) are required for government and critical information infrastructure deployments. MAREF natively supports the SM family of algorithms:</p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">SM2 (GB/T 32918)</strong> — elliptic curve public-key cryptography for digital signatures and key exchange. MAREF uses SM2 as an alternative to Ed25519 for signing audit events.</li>
+        <li><strong class="text-snow-sheet">SM3 (GB/T 32905)</strong> — cryptographic hash function producing 256-bit digests. MAREF uses SM3 as an alternative to SHA-256 for Merkle tree linking in the audit chain.</li>
+        <li><strong class="text-snow-sheet">SM4-GCM (GB/T 32907)</strong> — block cipher with Galois/Counter Mode for authenticated encryption. MAREF uses SM4-GCM for encrypting sensitive audit data and inter-agent communication.</li>
+      </ul>
+      <p class="text-brand-text-secondary mt-4">Algorithm selection is configurable at the governance layer — you can switch between SM family and international standards without changing your application code.</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">China Compliance Checklist</h2>
+      <ul class="space-y-3">
+        {checklist.map((c) => (
+          <li class="flex items-start gap-3 text-brand-text-secondary">
+            <span class="shrink-0 mt-1 inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold" style="background-color: var(--color-brand-accent-blue); color: var(--color-brand-bg-primary);">✓</span>
+            {c.item}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>

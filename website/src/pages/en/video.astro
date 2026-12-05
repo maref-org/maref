@@ -1,0 +1,281 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "Videos";
+const description = "All MAREF videos — product intros, feature deep dives, architecture walkthroughs, and more.";
+const canonical = "/en/video";
+
+interface Video {
+  src: string;
+  label: string;
+  desc: string;
+  duration: string;
+  lang: string;
+  date: string;
+}
+
+interface Collection {
+  id: string;
+  title: string;
+  subtitle: string;
+  videos: Video[];
+}
+
+const collections: Collection[] = [
+  {
+    id: "intro",
+    title: "Introduction",
+    subtitle: "The 2-minute version — what MAREF is, why it matters, how it works.",
+    videos: [
+      {
+        src: "/videos/maref-intro-en-x.mp4",
+        label: "MAREF Product Intro",
+        desc: "Full product introduction — whiteboard hook, risk alert, IDE showcase, brand close. 100 seconds of governance storytelling.",
+        duration: "~100s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-english-v1.mp4",
+        label: "MAREF — Quick Look",
+        desc: "21-second speed intro: what MAREF does and why it matters for agent governance.",
+        duration: "21s",
+        lang: "English",
+        date: "2026-06",
+      },
+    ],
+  },
+  {
+    id: "deep",
+    title: "Deep Dives",
+    subtitle: "Animation, tech talk, and Agent explainer — English animation is live, more in production.",
+    videos: [
+      {
+        src: "/videos/maref-animation-en.mp4",
+        label: "MAREF Animation",
+        desc: "A 97-second animation unpacking the multi-agent recursive evolution framework: identity, permissions, audit, to self-evolving defense — layer by layer, how the governance system contains runaway.",
+        duration: "~97s",
+        lang: "English",
+        date: "2026-08",
+      },
+    ],
+  },
+  {
+    id: "shorts",
+    title: "Short Series",
+    subtitle: "E01–E14: one pain point per story, ~30 seconds each.",
+    videos: [
+      {
+        src: "/videos/maref-short-e01-en.mp4",
+        label: "E01: AI Deleted Her Inbox",
+        desc: "Meta AI researcher's agent deleted hundreds of emails despite 3 \"STOP\" commands. Real story.",
+        duration: "35s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e02-en.mp4",
+        label: "E02: AI Spam Killed a 7-Year Project",
+        desc: "CURL shut down its bug bounty program — 95% of submissions were AI-generated spam.",
+        duration: "30s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e03-en.mp4",
+        label: "E03: 45% of AI Code Ships with Bugs",
+        desc: "470 PRs scanned: 45% of AI code had vulnerabilities. Severity 1.7× higher than human code.",
+        duration: "30s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e04-en.mp4",
+        label: "E04: Nobody Set the Rules",
+        desc: "88% of enterprises reported AI agent incidents last year. MAREF gives every agent a constitution.",
+        duration: "30s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e05-en.mp4",
+        label: "E05: Circuit Breaker",
+        desc: "3 consecutive anomalies trigger auto-circuit-break + 30s cooldown. Identity → Permission → Audit in 0.3s.",
+        duration: "30s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e06-en.mp4",
+        label: "E06: Immutable Audit Log",
+        desc: "Every operation signed, traceable, immutable. Audit comes? Export the report. Done.",
+        duration: "25s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e07-en.mp4",
+        label: "E07: 8 Layers of Defense",
+        desc: "Input sanitization → tool audit → permissions → sandbox → safety gate → policy tree → threat detection → telemetry.",
+        duration: "40s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e08-en.mp4",
+        label: "E08: TLA+ Model-Checked State Machine",
+        desc: "Gray Code FSM: 10 states, Hamming distance = 1, HALT is absorbing. Model-checked with TLA+.",
+        duration: "40s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e09-en.mp4",
+        label: "E09: Self-Evolving Defense",
+        desc: "Red-blue adversarial evolution with Lyapunov-style convergence monitoring. TLA+ model-checked.",
+        duration: "40s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e10-en.mp4",
+        label: "E10: National-Grade Crypto",
+        desc: "SM2/SM3/SM4 national cryptography built-in. Every operation signed. Export and done.",
+        duration: "25s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e11-en.mp4",
+        label: "E11: Six-Layer Architecture",
+        desc: "Governance sits in the middle. Works with LangGraph, CrewAI, AutoGen, Claude Code, Cursor, Trae over MCP + A2A.",
+        duration: "35s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e12-en.mp4",
+        label: "E12: 7 Dimensions vs 6 Frameworks",
+        desc: "TLA+ model checking, defense-in-depth, zero trust, Gray Code FSM, self-evolution, national crypto, observability.",
+        duration: "30s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e13-en.mp4",
+        label: "E13: MAREF Lite — One Command",
+        desc: "docker run maref/lite — 12 preset governance rules, zero config. Auto-block dangerous operations.",
+        duration: "25s",
+        lang: "English",
+        date: "2026-07",
+      },
+      {
+        src: "/videos/maref-short-e14-en.mp4",
+        label: "E14: Not a Tool, a Voice",
+        desc: "pip install maref. Open source, Apache 2.0. 15,000+ tests, production ready. Make失控可控.",
+        duration: "25s",
+        lang: "English",
+        date: "2026-07",
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main id="main-content">
+    <div class="px-6 md:px-8 py-40 md:py-80">
+      <div class="mx-auto max-w-(--content-max)">
+
+        <!-- Header -->
+        <div class="text-center mb-64">
+          <span class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-tags mb-4" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border); color: var(--color-brand-accent-cyan);">
+            MAREF Video Gallery
+          </span>
+          <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">Watch MAREF in action.</h1>
+          <p class="text-lg text-brand-text-secondary max-w-2xl mx-auto">Product intros, architecture deep dives, and governance explainers — all in one place.</p>
+        </div>
+
+        <!-- Collection nav -->
+        <nav class="flex flex-wrap justify-center gap-3 mb-80">
+          {collections.map((c) => (
+            <a
+              href={`#${c.id}`}
+              class="text-xs font-semibold px-4 py-2 rounded-full transition-all hover:-translate-y-0.5"
+              style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border); color: var(--color-brand-text-secondary);"
+            >
+              {c.title}
+              <span class="ml-1.5" style="color: var(--color-brand-accent-purple);">{c.videos.length}</span>
+            </a>
+          ))}
+        </nav>
+
+        <!-- Collections -->
+        {collections.map((c) => (
+          <section id={c.id} class="scroll-mt-28 mb-120">
+            <div class="mb-8">
+              <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-2">{c.title}</h2>
+              <p class="text-sm" style="color: var(--color-fog-veil);">{c.subtitle}</p>
+            </div>
+            {c.videos.length > 0 ? (
+              <div class="grid md:grid-cols-2 gap-40 xl:gap-48">
+                {c.videos.map((v) => (
+                  <div
+                    class="rounded-cards overflow-hidden border flex flex-col"
+                    style="border-color: var(--color-brand-border); background-color: var(--color-brand-bg-secondary);"
+                  >
+                    <video
+                      src={v.src}
+                      controls
+                      preload="metadata"
+                      playsinline
+                      class="w-full aspect-video"
+                      style="background: var(--surface-abyss);"
+                    >
+                      Your browser does not support the video tag.
+                    </video>
+                    <div class="px-5 py-4 flex-1 flex flex-col justify-between gap-3">
+                      <div>
+                        <div class="flex items-center gap-2 mb-1">
+                          <p class="text-sm font-semibold" style="font-family: var(--font-family-code);">{v.label}</p>
+                          <span class="text-[10px] font-medium uppercase tracking-wider px-2 py-0.5 rounded" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">{v.lang}</span>
+                        </div>
+                        <p class="text-xs mt-1" style="color: var(--color-fog-veil);">{v.desc}</p>
+                      </div>
+                      <div class="flex items-center gap-3 text-[11px]" style="color: var(--color-brand-text-muted);">
+                        <span class="flex items-center gap-1">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                          {v.duration}
+                        </span>
+                        <span>{v.date}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div class="rounded-cards border border-dashed px-8 py-14 text-center" style="border-color: var(--color-brand-border); background-color: var(--color-brand-bg-secondary);">
+                <p class="text-sm mb-1 font-semibold" style="color: var(--color-brand-text-secondary);">English deep dives are in production.</p>
+                <p class="text-xs" style="color: var(--color-fog-veil);">The animation, tech talk, and Agent explainer will appear here once English versions are ready.</p>
+              </div>
+            )}
+          </section>
+        ))}
+
+      </div>
+    </div>
+  </main>
+
+  <Footer {locale} />
+
+</BaseLayout>
+
+<style>
+  :global(html) { scroll-behavior: smooth; }
+</style>

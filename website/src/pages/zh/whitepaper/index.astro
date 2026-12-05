@@ -1,0 +1,95 @@
+---
+import DocLayout from "@/layouts/DocLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "白皮书与技术论文";
+const description = "MAREF 完整技术论文与白皮书：形式化验证、Gray Code 状态机、八层纵深防御、Lyapunov 稳定的递归自演进、国密 SM2/SM3/SM4。";
+const canonical = "/zh/whitepaper";
+
+const docs = [
+  {
+    href: "/zh/whitepaper/technical/",
+    lang: "中文",
+    title: "技术白皮书",
+    desc: "MAREF：多智能体系统递归自演进治理框架。分层架构、Gray Code 状态机、八层纵深防御、四级决策树、TLA+ 验证结果、Lyapunov 稳定的自演进、国密 SM2/SM3/SM4。",
+    meta: "v0.30.0-GA · 2026-05-25",
+  },
+  {
+    href: "/en/whitepaper/technical/",
+    lang: "EN",
+    title: "Technical Whitepaper",
+    desc: "MAREF™: A Recursive Self-Evolving Governance Framework for Multi-Agent Systems（英文版）。",
+    meta: "v0.30.0-GA · 2026-05-25",
+  },
+  {
+    href: "/zh/whitepaper/security/",
+    lang: "中文",
+    title: "安全白皮书",
+    desc: "STRIDE 威胁模型、八层纵深防御、四级决策树形式化规约、TLA+ 已验证定理、红蓝对抗测试结果、竞品安全对比矩阵、合规映射。",
+    meta: "v2.0 · 2026-05-25",
+  },
+  {
+    href: "/en/whitepaper/convergence/",
+    lang: "EN",
+    title: "Convergence Whitepaper",
+    desc: "递归自演进的形式化保证：Lyapunov 收敛证明、300 轮经验数据、宪法红线验证、Pareto 前沿分析、TLA+ 模型检验结果。",
+    meta: "v1.0 (RSI + RL Convergence Verified) · 2026-05-11",
+  },
+  {
+    href: "/zh/whitepaper/volume-1/",
+    lang: "中文",
+    title: "五卷白皮书 · 卷一：Agent 治理 — 从护栏到操作系统",
+    desc: "治理为何是位于编排层之下的独立操作系统。失控的三类现场、编排层为何不能兼任治理、治理操作系统的五维模型（身份/权限/行为/异常/合规）、MAREF 参考实现与行业实践。",
+    meta: "v1.0 · 2026-09-08 · 系列首卷",
+  },
+  {
+    href: "/en/whitepaper/volume-1/",
+    lang: "EN",
+    title: "Five-Volume Whitepaper · Vol.1: Agent Governance — From Guardrails to Operating System",
+    desc: "Why governance is an independent operating system beneath the orchestration layer. Three runaway scenarios, why orchestration can't double as governance, the five-dimension model, MAREF's reference implementation, and industry practice.",
+    meta: "v1.0 · 2026-09-08 · Series Vol.1",
+  },
+];
+---
+
+<DocLayout {title} {description} locale="zh" section="docs">
+  <NavBar locale="zh" />
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    技术论文，<br />
+    <span class="text-brand-accent-blue">证明过，不是宣称过。</span>
+  </h1>
+  <p class="text-lg text-brand-text-secondary mb-8">
+    MAREF 的形式化验证、状态机设计、收敛保证与安全架构——完整公开，每条定理、每个基准都可复现。
+  </p>
+
+  <div class="grid sm:grid-cols-2 gap-5 my-10">
+    {docs.map(doc => (
+      <a
+        href={doc.href}
+        class="glass-card p-6 group block transition-transform hover:-translate-y-1"
+      >
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="text-lg font-bold tracking-tight text-brand-text-primary group-hover:text-brand-accent-blue transition-colors">
+            {doc.title}
+          </h2>
+          <span class="shrink-0 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+            {doc.lang}
+          </span>
+        </div>
+        <p class="text-sm text-brand-text-secondary leading-relaxed line-clamp-4">{doc.desc}</p>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-brand-text-muted" style="font-family: var(--font-family-code);">{doc.meta}</span>
+          <span class="text-brand-accent-blue group-hover:underline">阅读 →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="glass-card my-10 p-6">
+    <h3 class="font-semibold text-brand-text-primary mb-2">全文已完整发布在本站</h3>
+    <p class="text-sm text-brand-text-secondary leading-relaxed">
+      技术白皮书的英文原版与中文版都已全文托管在本站——每条证明、每个公式、每张基准表都原生渲染，
+      无需跳转即可完整阅读。本站为唯一正式版本，尚未提交至 arXiv。
+    </p>
+  </div>
+</DocLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+import Footer from "@/components/ui/Footer.astro";
 
 export interface Props {
   title: string;
@@ -20,7 +21,9 @@ const {
 } = Astro.props;
 
 const site = "https://maref.cc";
-const fullUrl = canonical ? `${site}${canonical}` : Astro.url.href;
+const fullUrl = canonical
+  ? `${site}${canonical}${canonical.endsWith("/") ? "" : "/"}`
+  : Astro.url.href;
 ---
 
 <BaseLayout {title} {description} {locale} ogType="article">
@@ -47,6 +50,11 @@ const fullUrl = canonical ? `${site}${canonical}` : Astro.url.href;
       mainEntityOfPage: {
         "@type": "WebPage",
         "@id": fullUrl,
+      },
+      isPartOf: {
+        "@type": "Blog",
+        "@id": `${site}/${locale}/blog/`,
+        name: locale === "zh" ? "MAREF 博客 — 智能体治理" : "MAREF Blog — Agent Governance",
       },
     })} />
   )}
@@ -76,19 +84,101 @@ const fullUrl = canonical ? `${site}${canonical}` : Astro.url.href;
     </article>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href={`/${locale}/privacy/`} class="hover:text-snow-sheet transition-colors">{locale === "zh" ? "隐私" : "Privacy"}</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">{locale === "zh" ? "联系" : "Contact"}</a>
-        </p>
-        <p>{locale === "zh" ? "Apache-2.0 许可证" : "Apache-2.0 License"}</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>
+
+<style is:global>
+  /* 母稿/collection markdown 排版（GEO L3c, 2026-09-05）— prose-custom 内容通道统一样式 */
+  .prose-custom {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--color-snow-sheet) 88%, transparent);
+  }
+  .prose-custom h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-snow-sheet);
+    margin: 2.4rem 0 0.9rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--color-brand-border);
+  }
+  .prose-custom h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-snow-sheet);
+    margin: 1.8rem 0 0.6rem;
+  }
+  .prose-custom p {
+    margin: 0 0 1.1rem;
+  }
+  .prose-custom ul,
+  .prose-custom ol {
+    margin: 0 0 1.1rem;
+    padding-left: 1.4rem;
+  }
+  .prose-custom ul { list-style: disc; }
+  .prose-custom ol { list-style: decimal; }
+  .prose-custom li { margin: 0.35rem 0; }
+  .prose-custom strong {
+    color: var(--color-snow-sheet);
+    font-weight: 700;
+  }
+  .prose-custom a {
+    color: var(--color-brand-text-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-snow-sheet) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .prose-custom a:hover { color: var(--color-snow-sheet); }
+  .prose-custom code {
+    font-family: var(--font-family-code);
+    font-size: 0.86em;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    background-color: var(--color-brand-bg-code);
+    border: 1px solid var(--color-brand-border);
+  }
+  .prose-custom pre {
+    margin: 0 0 1.2rem;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    border-radius: 10px;
+    background-color: var(--surface-reef);
+    border: 1px solid var(--color-brand-border);
+  }
+  .prose-custom pre code {
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 0.88em;
+  }
+  .prose-custom blockquote {
+    margin: 1.4rem 0;
+    padding: 0.6rem 1.1rem;
+    border-left: 3px solid var(--color-brand-border);
+    color: var(--color-brand-text-secondary);
+    font-style: italic;
+  }
+  .prose-custom table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.92em;
+  }
+  .prose-custom th,
+  .prose-custom td {
+    text-align: left;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--color-brand-border);
+    vertical-align: top;
+  }
+  .prose-custom th {
+    color: var(--color-snow-sheet);
+    font-weight: 600;
+  }
+  .prose-custom img {
+    max-width: 100%;
+    border-radius: 10px;
+    margin: 1.2rem 0;
+  }
+</style>

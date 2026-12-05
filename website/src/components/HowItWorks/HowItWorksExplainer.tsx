@@ -127,12 +127,11 @@ export default function HowItWorksExplainer({ content, locale = "en" }: Props) {
           </AnimateInView>
 
           <AnimateInView
-            className="relative mx-auto rounded-xl overflow-hidden"
+            className="glass-card relative mx-auto overflow-hidden"
             delay={0.2}
             style={{
               maxWidth: "800px",
-              background: "var(--color-brand-bg-secondary)",
-              border: "1px solid rgba(239,68,68,0.2)",
+              border: "1px solid rgba(239,68,68,0.3)",
             }}
           >
             <svg viewBox="0 0 800 360" className="w-full h-auto" style={{ overflow: "visible" }}>
@@ -201,12 +200,10 @@ export default function HowItWorksExplainer({ content, locale = "en" }: Props) {
           </AnimateInView>
 
           <AnimateInView
-            className="relative mx-auto rounded-xl overflow-hidden"
+            className="glass-card relative mx-auto overflow-hidden"
             delay={0.2}
             style={{
               maxWidth: "800px",
-              background: "var(--color-brand-bg-primary)",
-              border: "1px solid var(--color-brand-border)",
             }}
           >
             <svg viewBox="0 0 800 360" className="w-full h-auto" style={{ overflow: "visible" }}>
@@ -278,13 +275,9 @@ export default function HowItWorksExplainer({ content, locale = "en" }: Props) {
             ].map((stage, i) => (
               <AnimateInView
                 key={i}
-                className="relative rounded-xl p-8 text-center"
+                className="glass-card relative p-8 text-center"
                 delay={stage.delay}
                 duration={0.5}
-                style={{
-                  background: "var(--color-brand-bg-secondary)",
-                  border: "1px solid var(--color-brand-border)",
-                }}
               >
                 <div className="text-3xl mb-4">{stage.icon}</div>
                 <h3 className="text-lg font-bold text-brand-text-primary mb-2">{stage.label}</h3>
@@ -316,13 +309,12 @@ export default function HowItWorksExplainer({ content, locale = "en" }: Props) {
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <AnimateInView
-              className="rounded-xl p-8"
+              className="glass-card p-8"
               x={-30}
               y={0}
               duration={0.5}
               style={{
-                background: "rgba(16,185,129,0.06)",
-                border: "1px solid rgba(16,185,129,0.25)",
+                border: "1px solid rgba(16,185,129,0.3)",
               }}
             >
               <div className="flex items-center gap-3 mb-4">
@@ -346,14 +338,13 @@ export default function HowItWorksExplainer({ content, locale = "en" }: Props) {
             </AnimateInView>
 
             <AnimateInView
-              className="rounded-xl p-8"
+              className="glass-card p-8"
               x={30}
               y={0}
               delay={0.15}
               duration={0.5}
               style={{
-                background: "rgba(239,68,68,0.06)",
-                border: "1px solid rgba(239,68,68,0.25)",
+                border: "1px solid rgba(239,68,68,0.3)",
               }}
             >
               <div className="flex items-center gap-3 mb-4">

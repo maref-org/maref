@@ -1,0 +1,244 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "MAREF × 414号政策：AI应用服务商安全治理入池指南";
+const description = "工信部414号文件要求3000家AI服务商入池，安全治理是四大硬能力之一。MAREF提供生产级Agent治理，5行代码接入，OWASP Agentic Top 10全覆盖。";
+const canonical = "/zh/case-studies/maref-414-policy";
+
+const stats = [
+  { value: "3000+", label: "服务商入池目标" },
+  { value: "4/4", label: "安全治理=硬门槛" },
+  { value: "10/10", label: "OWASP覆盖率" },
+  { value: "5行", label: "代码接入" },
+];
+
+const painPoints = [
+  {
+    title: "有Agent，无治理",
+    description: "多Agent系统裸奔，无审批门、熔断机制、审计链",
+    icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z",
+  },
+  {
+    title: "有安全意识，无安全基线",
+    description: "OWASP Agentic Top 10已发布，国内覆盖框架屈指可数",
+    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+  },
+  {
+    title: "有合规需求，无合规工具",
+    description: "国央企采购需等保/关基/数据安全法合规证据",
+    icon: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
+  },
+];
+
+const solutions = [
+  {
+    title: "10态Gray Code治理状态机",
+    description: "Hamming距离=1设计，任何状态转移不会跳过安全门",
+    features: ["3次连续失败自动HALT", "30秒冷却期防级联故障", "可机检的安全保证"],
+  },
+  {
+    title: "OWASP Agentic Top 10全覆盖",
+    description: "8层防御架构层层拦截，10/10风险覆盖",
+    features: ["输入清洗 + 权限检查", "工具调用审计 + 沙箱隔离", "安全门 + 策略决策树"],
+  },
+  {
+    title: "可验证审计链 + 国密合规",
+    description: "Ed25519签名 + Merkle树聚合，支持离线验证",
+    features: ["国密SM2/SM3/SM4-GCM原生支持", "跨组织联邦审计", "不可篡改证据链"],
+  },
+];
+
+const timeline = [
+  { date: "2026-08-31", event: "414号文件发布" },
+  { date: "2026-12-01", event: "首批报送截止" },
+  { date: "2026年底", event: "全国突破2000家" },
+  { date: "2027年底", event: "不少于3000家" },
+];
+
+const codeExample = `from maref.loop import GovernedLoop
+
+# 5行代码接入任何Agent框架
+loop = GovernedLoop(governance=MAREF_OVERLAY)
+result = await loop.run(agent=my_crewai_crew)
+
+# 一键安全体检
+maref audit --level L3
+
+# 应急响应
+maref halt --scope all-agents --reason "suspicious-tool-chain"`;
+---
+
+<BaseLayout {title} {description} {canonical} locale="zh">
+  <NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 1000px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      MAREF × 414号政策
+    </h1>
+    <p class="text-xl text-brand-text-secondary mb-8">
+      AI应用服务商安全治理入池指南
+    </p>
+
+    <div class="bg-surface-secondary rounded-xl p-8 mb-12">
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">政策依据</strong>：工信厅科函〔2026〕414号《关于开展人工智能应用服务商培育专项行动的通知》
+      </p>
+      <p class="text-brand-text-secondary">
+        <strong class="text-snow-sheet">核心要求</strong>：2026年底全国服务商资源池突破2000家，2027年底不少于3000家。安全治理是四大靶向能力之一。
+      </p>
+    </div>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">关键数据</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {stats.map((stat) => (
+          <div class="bg-surface-secondary rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-brand-gold mb-2">{stat.value}</div>
+            <div class="text-sm text-brand-text-secondary">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">三大痛点</h2>
+      <div class="space-y-6">
+        {painPoints.map((pain) => (
+          <div class="bg-surface-secondary rounded-xl p-6 flex gap-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center">
+              <svg class="w-6 h-6 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={pain.icon} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-snow-sheet mb-2">{pain.title}</h3>
+              <p class="text-brand-text-secondary">{pain.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">MAREF解法</h2>
+      <div class="space-y-8">
+        {solutions.map((solution) => (
+          <div class="bg-surface-secondary rounded-xl p-8">
+            <h3 class="text-2xl font-bold text-snow-sheet mb-4">{solution.title}</h3>
+            <p class="text-brand-text-secondary mb-6">{solution.description}</p>
+            <ul class="space-y-3">
+              {solution.features.map((feature) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-brand-gold mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span class="text-brand-text-secondary">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">代码示例</h2>
+      <div class="bg-surface-secondary rounded-xl p-6 overflow-x-auto">
+        <pre class="text-sm text-brand-text-secondary font-mono"><code>{codeExample}</code></pre>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">政策时间线</h2>
+      <div class="relative">
+        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-gold/30"></div>
+        <div class="space-y-8">
+          {timeline.map((item, i) => (
+            <div class="flex gap-6 items-start">
+              <div class="relative z-10 w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-sm font-bold text-snow-dark">
+                {i + 1}
+              </div>
+              <div class="bg-surface-secondary rounded-xl p-6 flex-1">
+                <div class="text-brand-gold font-semibold mb-1">{item.date}</div>
+                <div class="text-snow-sheet">{item.event}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">政府视角：安全治理成熟度模型</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <div class="space-y-4">
+          {[
+            { level: "L1", name: "基础日志记录", desc: "操作日志结构化存储" },
+            { level: "L2", name: "输入清洗 + 权限检查", desc: "基础安全防护" },
+            { level: "L3", name: "工具调用审计 + 沙箱隔离", desc: "入池推荐等级" },
+            { level: "L4", name: "安全门 + 策略决策树 + 威胁检测", desc: "生产级安全" },
+            { level: "L5", name: "形式化验证 + 可验证审计链 + 国密合规", desc: "最高安全等级" },
+          ].map((item) => (
+            <div class="flex items-center gap-4 p-4 bg-surface-primary rounded-lg">
+              <div class="w-12 h-12 bg-brand-gold/20 rounded-lg flex items-center justify-center text-brand-gold font-bold">
+                {item.level}
+              </div>
+              <div class="flex-1">
+                <div class="font-semibold text-snow-sheet">{item.name}</div>
+                <div class="text-sm text-brand-text-secondary">{item.desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="text-sm text-brand-text-secondary mt-6">
+          服务商运行 <code class="bg-surface-primary px-2 py-1 rounded">maref audit --level L3</code> 即可自动生成入池评估报告
+        </p>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">FDE能力对接</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <p class="text-brand-text-secondary mb-6">
+          414号文件首次在国家层面提出<strong class="text-snow-sheet">前线部署工程师（FDE）</strong>职业序列。MAREF为FDE提供"Agent安全运维瑞士军刀"：
+        </p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-surface-primary rounded-lg p-6">
+            <h4 class="font-semibold text-snow-sheet mb-2">现场安全巡检</h4>
+            <code class="text-sm text-brand-gold">maref fde check --target production</code>
+          </div>
+          <div class="bg-surface-primary rounded-lg p-6">
+            <h4 class="font-semibold text-snow-sheet mb-2">应急响应</h4>
+            <code class="text-sm text-brand-gold">maref halt --scope all-agents</code>
+          </div>
+          <div class="bg-surface-primary rounded-lg p-6">
+            <h4 class="font-semibold text-snow-sheet mb-2">跨框架统一治理</h4>
+            <p class="text-sm text-brand-text-secondary">LangGraph/CrewAI/AutoGen通用</p>
+          </div>
+          <div class="bg-surface-primary rounded-lg p-6">
+            <h4 class="font-semibold text-snow-sheet mb-2">能力认证对接</h4>
+            <p class="text-sm text-brand-text-secondary">治理矩阵映射分级标准</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-brand-gold/20 to-transparent rounded-xl p-8 border border-brand-gold/30">
+        <h2 class="text-2xl font-bold text-snow-sheet mb-4">入池倒计时：不到100天</h2>
+        <p class="text-brand-text-secondary mb-6">
+          安全治理能力，不是入池后的加分项，而是入池前的必选项。MAREF开源、免费、Apache 2.0协议。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/zh/docs/quickstart/" class="px-6 py-3 bg-brand-gold text-snow-dark font-semibold rounded-lg hover:opacity-90 transition-opacity">
+            快速开始
+          </a>
+          <a href="https://github.com/maref-org/maref" class="px-6 py-3 bg-surface-secondary text-snow-sheet font-semibold rounded-lg hover:bg-surface-primary transition-colors" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

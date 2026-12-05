@@ -1,0 +1,82 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "案例与实现模式";
+const description = "MAREF 在实践中如何落地——我们支持的三种集成模式，以及我们如何治理自己的开发流水线。真实实现，如实记录。";
+const canonical = "/zh/cases";
+---
+
+<BaseLayout {title} {description} {canonical} locale="zh">
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      案例与<span class="text-brand-accent-blue">模式。</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">MAREF 实际如何部署——三种集成模式，如实记录。</p>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">如实说明</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        MAREF 仍处于采纳曲线早期，我们不会为了把本页填满而虚构客户 logo。我们能给你看的是真实、可验证的：框架发布的三种集成模式、我们在自己流水线上运行的参考实现，以及你可以自己复现的基准测试。当外部案例研究出现时，它们会出现在这里。
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        本页所有内容都追溯到开源仓库——没有匿名的"某财富 500 强客户"式说法。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">模式一 —— 通过 MCP 治理工具调用</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        对于已经说 Model Context Protocol 的 Agent 宿主（Claude Code、Cursor、Windsurf），MAREF 守在工具边界上。节点发出的每一次调用，都会在触达外部服务器之前经过安全门检查。这是最快上生产的路径——分步教程见
+        <a href="/zh/blog/mcp-integration-tutorial/" class="text-brand-accent-blue hover:underline">我们的 MCP 教程</a>。
+      </p>
+      <p class="text-sm text-brand-text-muted">关键代码：<code>src/maref/integration/mcp_bridge.py</code> —— MCPBridge.invoke_tool</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">模式二 —— 通过 A2A 治理任务编排</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        对于多 Agent 部署（supervisor 图委派给 worker），MAREF 成为一个受 A2A 治理的 Agent。它在整个联邦里创建、委派、中止任务，每一次状态变更都用 HMAC 签名写入审计日志。具体接线见
+        <a href="/zh/blog/langgraph-integration-tutorial/" class="text-brand-accent-blue hover:underline">LangGraph 集成指南</a>。
+      </p>
+      <p class="text-sm text-brand-text-muted">关键代码：<code>src/maref/integration/a2a_bridge.py</code> —— A2ABridge.create_task / delegate_task / force_halt_task</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">模式三 —— Sidecar 部署</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        对于 Kubernetes 和 Docker，MAREF 以 sidecar 方式部署——治理贴近负载，不动应用代码。框架专属的原生适配器正按照
+        <a href="/zh/docs/quickstart/" class="text-brand-accent-blue hover:underline">快速上手</a>
+        中定义的契约开发；AutoGen 适配器已经发布。
+      </p>
+      <p class="text-sm text-brand-text-muted">关键代码：<code>src/sidecar/adapters/autogen.py</code> —— AutoGenAdapter（已发布）；LangGraph 适配器在 roadmap</p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">参考实现：我们治理自己</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        现在最清晰的案例就是 MAREF 自己的开发流水线。这个网站就是通过受治理的工作流构建和部署的——pre-push hook 验证仓库完整性，pre-commit hook 剥离未授权 remote，每一次部署都是一个经过测试的产物。我们在这项目维护中使用的 Agent 上，就用 MAREF 治理。
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        所以我们把
+        <a href="/zh/blog/performance-benchmarks-are-public/" class="text-brand-accent-blue hover:underline">SLA 基准发布为可执行测试</a>
+        ——我们用自己的流水线，守着我们要你采纳的同一根标准线。
+      </p>
+    </section>
+
+    <section class="glass-card mb-12 p-6">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">想一起做一个案例？</h2>
+      <p class="text-brand-text-secondary mb-6">
+        我们在寻找早期部署，把它记录为公开、可归因的案例研究——经你许可、用你的数字、任何内容发布前都由你审阅。
+      </p>
+      <a href="mailto:admin@maref.cc?subject=%E6%A1%88%E4%BE%8B%E5%90%88%E4%BD%9C" class="inline-block py-3 px-6 rounded-lg font-medium text-white transition-colors" style="background-color: var(--color-brand-accent-blue);">联系我们</a>
+    </section>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

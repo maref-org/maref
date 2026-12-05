@@ -13,7 +13,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 
 <p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
   Every agent framework now claims to handle safety. But there is a wide gap between "we have some guardrails"
-  and "every agent action is verified by a TLA+ proven state machine." Here is how to evaluate agent governance
+  and "every agent action is verified by a TLA+ model-checked state machine." Here is how to evaluate agent governance
   frameworks for production multi-agent deployments.
 </p>
 
@@ -50,7 +50,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
     </thead>
     <tbody>
       <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">Governance state machine</td><td class="py-3 px-4">10-state Gray Code</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td></tr>
-      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">Formal verification</td><td class="py-3 px-4">TLA+ (5 theorems)</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">Formal verification</td><td class="py-3 px-4">TLA+ model-checked invariants</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td></tr>
       <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">Circuit breaker</td><td class="py-3 px-4">HALT absorbing state</td><td class="py-3 px-4">Basic retry</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td></tr>
       <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">Per-agent identity</td><td class="py-3 px-4">Ed25519 signed cards</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td></tr>
       <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">Drift detection</td><td class="py-3 px-4">LoRA + ontology</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td><td class="py-3 px-4">None</td></tr>
@@ -95,26 +95,29 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">Can I use MAREF alongside my existing LangGraph or CrewAI setup?</h2>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  Yes. MAREF provides production-ready adapters for all major frameworks. The governance layer intercepts
-  agent actions before they reach your orchestrator, verifies them against the state machine and permission
-  matrix, and only forwards approved actions. The integration is a single Python import:
+  Yes. MAREF is designed as a governance overlay — it sits alongside your existing orchestrator. Integration
+  works today at the protocol level via MCP for tool calls and A2A for inter-agent handoff. Native sidecar
+  adapters are rolling out — the AutoGen adapter is shipped; LangGraph's is specified but not yet merged (see
+  docs/quickstart §3.3). The governance layer intercepts agent actions before they reach your orchestrator,
+  verifies them against the state machine and permission matrix, and only forwards approved actions:
 </p>
 
-<div class="my-8 p-4 rounded-lg" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
-<pre class="text-sm font-code text-brand-text-secondary"><code>from maref import SafetyGateV2
+<div class="glass-card my-8 p-4">
+<pre class="text-sm font-code text-brand-text-secondary"><code>from maref.recursive.safety_gate_v2 import SafetyGateV2
 
-# Wrap your existing LangGraph/CrewAI/AutoGen deployment
-safety = SafetyGateV2(
-    permission_matrix=my_permissions,
-    circuit_breaker=CircuitBreaker(threshold=3)
+gate = SafetyGateV2()
+
+# Validate an agent action before it reaches your orchestrator.
+assessment = gate.validate_handoff(
+    from_agent="researcher-01",
+    to_agent="coder-01",
+    from_capabilities=["search"],
+    to_capabilities=["halt"],
 )
-
-for action in agent_actions:
-    decision = await safety.check(action)
-    if decision.allowed:
-        await execute(action)
-    else:
-        await escalate(action, decision.reason)</code></pre>
+if assessment.blocked:
+    gate.block(f"blocked: &#123;assessment.reason&#125;")
+else:
+    execute(action)</code></pre>
 </div>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">

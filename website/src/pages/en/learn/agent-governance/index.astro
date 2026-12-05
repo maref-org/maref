@@ -6,7 +6,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 <DocLayout
   locale="en"
   title="Agent Governance Framework — What It Is and Why You Need One"
-  description="Agent governance is the system of runtime guardrails, trust verification, and safety enforcement that keeps AI agents operating within their intended boundaries. Learn how MAREF implements provable governance."
+  description="Agent governance is the system of runtime guardrails, trust verification, and safety enforcement that keeps AI agents operating within their intended boundaries. Learn how MAREF implements model-checked governance."
   section="features"
 >
 
@@ -14,7 +14,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   Agent Governance for Production AI Systems
 </h1>
 <p class="text-lg text-brand-text-secondary mb-10">
-  Runtime safety, trust enforcement, and provable guardrails for multi-agent deployments. MAREF is the first open-source framework purpose-built for agent governance.
+  Runtime safety, trust enforcement, and model-checked guardrails for multi-agent deployments. MAREF is an open-source framework purpose-built for agent governance.
 </p>
 
 <!-- Quick answers for AI extraction -->
@@ -26,7 +26,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   Agent governance is the discipline of controlling, verifying, and auditing the behavior of autonomous AI agents at runtime. Unlike application security (AppSec) which protects static code, agent governance must handle dynamic, LLM-driven behavior that cannot be fully predicted at deployment time.
 </p>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  An agent governance framework provides: identity verification for every agent, a state machine with mathematically provable transitions, runtime safety gates that intercept unsafe actions before execution, drift detection to catch model degradation, and a circuit breaker that halts runaway behavior automatically.
+  An agent governance framework provides: identity verification for every agent, a state machine with model-checked transitions, runtime safety gates that intercept unsafe actions before execution, drift detection to catch model degradation, and a circuit breaker that halts runaway behavior automatically.
 </p>
 <p class="text-base text-brand-text-secondary leading-relaxed">
   The <a href="https://maref.cc/en/" class="text-brand-accent-cyan hover:underline">MAREF</a> framework implements all of these as a cohesive governance operating system — not as features bolted onto an orchestration tool.
@@ -52,9 +52,9 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   Specific differentiators:
 </p>
 <ul class="list-disc pl-6 space-y-2 text-base text-brand-text-secondary mb-4">
-  <li><strong class="text-brand-text-primary">TLA+ formal verification</strong> — Five theorems prove the state machine converges correctly. No other agent governance framework can make this claim.</li>
+  <li><strong class="text-brand-text-primary">TLA+ model checking</strong> — the governance FSM is model-checked against TLA+ specs of its constitutional red-line invariants.</li>
   <li><strong class="text-brand-text-primary">10-state Gray Code FSM</strong> — Hamming distance = 1 ensures every transition changes exactly one dimension of trust state. No ambiguous intermediate states.</li>
-  <li><strong class="text-brand-text-primary">Four-level safety decision tree</strong> — Rule → Mode → SafetyGate → User escalation, with clear audit trails.</li>
+  <li><strong class="text-brand-text-primary">Four-level safety decision tree</strong> — Rule → Mode → SafetyGate → User escalation, resolving routine decisions automatically and escalating edge cases to human judgment, with clear audit trails.</li>
   <li><strong class="text-brand-text-primary">Runtime drift detection</strong> — LoRA/ontology dual detection catches model drift before it causes safety failures.</li>
   <li><strong class="text-brand-text-primary">Circuit Breaker with HALT absorption</strong> — Three consecutive failures trigger an irreversible halt that only human override can release.</li>
 </ul>
@@ -63,7 +63,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 <div>
 <h2 class="text-2xl font-bold tracking-tight mb-4">How does the governance state machine work?</h2>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  MAREF's governance engine uses a 10-state finite state machine encoded in 6-bit Gray code. Each state represents a distinct trust level, from full autonomy to complete halt. The Gray code encoding ensures adjacent states differ by exactly one bit — eliminating ambiguous transitions.
+  MAREF's governance engine uses a 10-state finite state machine encoded in 4-bit Gray code. Each state represents a distinct trust level, from full autonomy to complete halt. The Gray code encoding ensures adjacent states differ by exactly one bit — eliminating ambiguous transitions.
 </p>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
   The state machine includes an absorbing HALT state. When three consecutive safety failures occur within a configurable time window, the system transitions to HALT. No agent, pipeline, or automated process can override this state. Only explicit human authentication can release it.
@@ -71,25 +71,20 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
 <CodeBlock
   lang="python"
   title="State machine integration example"
-  code={`from maref import GovernanceEngine, CircuitBreaker
+  code={`from maref import GovernanceStateMachine, GovernanceState
 
-engine = GovernanceEngine(
-    circuit_breaker=CircuitBreaker(threshold=3, window=300),
-    verify_fa  # TLA+ verification enabled
-)
+sm = GovernanceStateMachine()
+sm.transition(GovernanceState.OBSERVE, "start monitoring")
 
-if await engine.approve(agent_action):
-    return await execute(agent_action)
-else:
-    # Action denied, reason logged, state may escalate
-    await engine.escalate(reason, agent_id)`}
+# HALT (state 9) is absorbing — no outgoing edges.
+# Leaving it requires an explicit, authenticated human override.`}
 />
 </div>
 
 <div>
 <h2 class="text-2xl font-bold tracking-tight mb-4">Can I use MAREF with existing frameworks?</h2>
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  Yes. MAREF is designed as a governance overlay — it sits <em>above</em> or <em>alongside</em> your existing orchestration framework. MAREF provides production-ready adapters for LangGraph, CrewAI, AutoGen, Dify, and Coze. The governance layer intercepts agent actions before execution, verifies trust state, applies safety rules, and only then forwards approved actions to your orchestrator.
+  Yes. MAREF is designed as a governance overlay — it sits <em>above</em> or <em>alongside</em> your existing orchestration framework. Integration works today at the protocol level via MCP for tool calls and A2A for inter-agent handoff. Native sidecar adapters are rolling out — the AutoGen adapter is shipped; LangGraph's is specified but not yet merged (see docs/quickstart §3.3). The governance layer intercepts agent actions before execution, verifies trust state, applies safety rules, and only then forwards approved actions to your orchestrator.
 </p>
 <p class="text-base text-brand-text-secondary leading-relaxed">
   This complementary architecture means you keep your existing agent workflows and add governance without rewriting anything. <strong class="text-brand-text-primary">pip install maref</strong> is all it takes to get started.
@@ -120,14 +115,14 @@ else:
 
 </div>
 
-<div class="my-20 p-8 rounded-xl" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
+<div class="glass-card my-20 p-8">
   <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-text-muted mb-6">Key Concepts</h3>
   <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
     <div class="text-brand-text-muted">Definition</div><div class="text-brand-text-primary">Runtime governance for AI agents</div>
     <div class="text-brand-text-muted">Primary function</div><div class="text-brand-text-primary">Verify, enforce, and audit agent behavior</div>
     <div class="text-brand-text-muted">Key technology</div><div class="text-brand-text-primary">10-state Gray Code FSM + TLA+ verification</div>
     <div class="text-brand-text-muted">OWASP coverage</div><div class="text-brand-text-primary">10/10 Agentic Top 10 categories</div>
-    <div class="text-brand-text-muted">Decision tree</div><div class="text-brand-text-primary">4 levels (Rule → Mode → SafetyGate → Human)</div>
+    <div class="text-brand-text-muted">Decision tree</div><div class="text-brand-text-primary">Rule → Mode → SafetyGate → Human escalation</div>
     <div class="text-brand-text-muted">Integration</div><div class="text-brand-text-primary">pip install maref, works with any framework</div>
   </div>
 </div>

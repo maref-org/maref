@@ -48,7 +48,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">你用 AI 变慢了，但你完全感觉不到</h2>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  Meter 做了一个随机对照实验。结果：用 AI 的人实际上慢了 <strong>19%</strong>，但他们觉得自己快了 <strong>20%</strong>。
+  METR（Model Evaluation &amp; Threat Research）对 16 名资深开源开发者做了随机对照实验（2025 上半年工具）。结果：用 AI 的人实际上慢了 <strong>19%</strong>，但他们觉得自己快了 <strong>20%</strong>。
 </p>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
@@ -114,9 +114,9 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 
 <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
   <li><strong>每次工具调用都被审计</strong>——AI 做了什么、改了哪个文件、调了什么 API，全部记录在案，密码学签名。</li>
-  <li><strong>危险操作被自动拦截</strong>——删除数据库？修改生产环境？先过 4 级决策树。常规自动判定，异常升级人工。</li>
+  <li><strong>危险操作被自动拦截</strong>——删除数据库？修改生产环境？先过 4 级决策树。常规决策自动判定，模糊或高风险动作升级人工。</li>
   <li><strong>安全策略持续演进</strong>——每次误报、每次绕过尝试，都反馈到治理引擎，让它变得更聪明。</li>
-  <li><strong>形式化验证</strong>——不是"我们希望这样更安全"，是从数学上证明系统向安全收敛。</li>
+  <li><strong>模型检验</strong>——不是"我们希望这样更安全"。治理状态机针对其安全不变量的 TLA+ 规约做模型检验，收敛是被追踪而非假设的。</li>
 </ul>
 
 <div class="border-l-4 pl-6 my-8 text-lg text-brand-text-secondary" style="border-color: var(--color-brand-accent-blue);">
@@ -148,7 +148,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <hr class="my-12 border-brand-border" />
 
 <p class="text-sm text-brand-text-muted">
-  <em>📊 数据来源：GitHub Octoverse 报告、卡内基梅隆大学假 star 研究、Socket 安全报告、CodeRabbit 470 PR 分析、Meter RCT 实验、curl/BT/Ghost/Tailscale 官方公告。MAREF 是开源智能体治理操作系统。<a href="/zh/docs/quickstart/" class="text-brand-accent-blue hover:underline">5 分钟快速上手</a>。</em>
+  <em>📊 数据来源：GitHub Octoverse 报告、卡内基梅隆大学假 star 研究、Socket 安全报告、CodeRabbit 470 PR 分析、METR RCT 实验、curl/BT/Ghost/Tailscale 官方公告。MAREF 是开源智能体治理操作系统。<a href="/zh/docs/quickstart/" class="text-brand-accent-blue hover:underline">5 分钟快速上手</a>。</em>
 </p>
 
 </BlogLayout>

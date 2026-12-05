@@ -1,0 +1,66 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "OWASP Top 10 for Agentic Applications — MAREF Coverage";
+const description = "MAREF covers all 10 OWASP Agentic risks (ASI01-ASI10) with runtime controls and code-level evidence. Published Dec 2025. Claim-to-code mapping in the public repository.";
+const canonical = "/en/compliance/owasp-agentic-top10";
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+<main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 900px;">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    OWASP Top 10 for<br />
+    Agentic Applications
+  </h1>
+  <p class="text-lg text-brand-text-secondary mb-4">
+    OWASP published the <strong class="text-snow-sheet">Top 10 for Agentic Applications</strong> in December 2025
+    (ASI01–ASI10). MAREF is a governance-first runtime built to answer these risks with
+    <em>runtime-enforced controls</em>, not policy documents.
+  </p>
+  <p class="text-brand-text-secondary mb-12">
+    Full engineering mapping with key-code and TLA+ correspondence:
+    <a href="https://github.com/maref-org/maref/blob/main/docs/security/owasp-agentic-top10-mapping.md" rel="noopener noreferrer" class="underline">owasp-agentic-top10-mapping.md</a>.
+  </p>
+
+  <div class="overflow-x-auto mb-12">
+    <table class="w-full text-sm border-collapse">
+      <thead>
+        <tr class="text-left text-fog-veil uppercase tracking-wider">
+          <th class="py-3 pr-4 border-b border-fog-veil/20">Risk</th>
+          <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF control</th>
+          <th class="py-3 pr-4 border-b border-fog-veil/20">Evidence location</th>
+        </tr>
+      </thead>
+      <tbody class="text-brand-text-secondary">
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI01 — Agent Goal Hijack</td><td class="py-3 pr-4 border-b border-fog-veil/10">Subgoal interceptor + 4-level safety decision tree</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/subgoal/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI02 — Tool Misuse</td><td class="py-3 pr-4 border-b border-fog-veil/10">Tool-Gateway chokepoint, per-tool least privilege</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/tools/registry.py</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI03 — Identity &amp; Privilege Abuse</td><td class="py-3 pr-4 border-b border-fog-veil/10">Zero-trust per-agent Ed25519 identity, time-scoped credentials</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/identity/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI04 — Agentic Supply Chain</td><td class="py-3 pr-4 border-b border-fog-veil/10">Tool/plugin provenance checks; MCP &amp; A2A transport hardening</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/mcp/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI05 — Unexpected Code Execution</td><td class="py-3 pr-4 border-b border-fog-veil/10">Sandbox isolation + circuit breaker HALT</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/governance/circuit_breaker.py</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI06 — Memory &amp; Context Poisoning</td><td class="py-3 pr-4 border-b border-fog-veil/10">Trust Engine v2 drift detection (KL/JS/Hellinger)</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/evaluation/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI07 — Insecure Inter-Agent Comms</td><td class="py-3 pr-4 border-b border-fog-veil/10">Signed inter-agent messages; per-agent identity isolation</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/security/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI08 — Cascading Failures</td><td class="py-3 pr-4 border-b border-fog-veil/10">Gray Code FSM — Hamming distance = 1 on every transition; HALT absorbing state</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/formal/MarefJoint34.tla</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI09 — Human-Agent Trust Exploitation</td><td class="py-3 pr-4 border-b border-fog-veil/10">Mode/SafetyGate escalation for high-risk user-influenced actions</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/governance/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI10 — Rogue Agents</td><td class="py-3 pr-4 border-b border-fog-veil/10">Autonomy tiering + behavioral drift → auto policy lockdown</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/governance/policy.py</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="rounded-cards p-6 mb-8" style="border: 1px solid var(--color-brand-border); background-color: var(--surface-reef);">
+    <h2 class="font-semibold text-lg text-snow-sheet mb-2">Evidence, not slogans</h2>
+    <p class="text-brand-text-secondary">
+      Every row above links to source code or a test directory. Two headline measures of "does this actually run?":
+      the <a href="https://github.com/maref-org/maref/blob/main/docs/security/owasp-agentic-top10-mapping.md" rel="noopener noreferrer" class="underline">10-risk mapping</a>
+      is CI-verifiable, and the formal specs pass TLC model checking via <code class="font-code text-sm">pytest tests/formal/</code>.
+    </p>
+  </section>
+
+  <p class="text-brand-text-secondary">
+    Related reading: <a href="/en/blog/owasp-agentic-top-10/" class="underline">MAREF's 10/10 coverage explained</a> ·
+    <a href="/en/compliance/nist-ai-agent-standards/" class="underline">NIST alignment</a> ·
+    <a href="/en/llm-readers/" class="underline">For AI Agents / LLMs</a>
+  </p>
+</main>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="From Math to Machine: MAREF's Gray Code Governance State Machine"
+  description="Most 'safety' systems rely on promises. MAREF's governance runs on a state machine with a provable invariant: every transition changes exactly one bit, and HALT is an absorbing state that can't be escaped. Here's the math, and why it matters for production agents."
+  date="2026-08-15"
+  author="MAREF Engineering"
+  tags={["Gray Code", "state machine", "formal verification", "TLA+", "agent governance"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  Most safety systems work on promises: the model <em>shouldn't</em> do X, the prompt <em>says</em> don't do X, the framework <em>expects</em> the agent to stop at Y. MAREF takes a different route — the route of a <strong>state machine</strong>. Not a hand-wavy one. A state machine with a theorem you can read, and an invariant that TLA+ model-checking has verified.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  This is the first post in a short series drawn from the <a href="/en/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF technical whitepaper</a>. It covers the governance state machine that sits underneath everything else.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Why a State Machine at All</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  A multi-agent system is a collection of concurrent actors. Traditional agent state machines allow arbitrary state transitions, which creates a classic distributed-systems problem: <strong>race conditions</strong>. Two agents try to transition the system at the same time, and the intermediate state is ambiguous — one reads the system as "safe," the other as "degraded," and both proceed accordingly.
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The fix isn't better prompts. It's constraining the transition graph itself so that ambiguity is structurally impossible. That's the job of the Gray Code encoding.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">The Gray Code Encoding</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  MAREF encodes its 10 governance states in 4 bits using a Gray Code sequence — a binary sequence where <strong>consecutive values differ by exactly one bit</strong>. The full encoding, with the entropy of each state:
+</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-sm border-collapse" style="border: 1px solid var(--color-brand-border);">
+    <thead>
+      <tr>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">State</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Binary</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Entropy</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">INIT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0000</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">0</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">System initialization</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">OBSERVE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0001</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">1</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Monitoring agent behavior</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">ANALYZE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0011</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Pattern analysis, threat detection</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">EVALUATE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0010</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Policy evaluation</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">DECIDE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0110</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Governance decision</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">ACT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0111</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">4</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Action execution (highest entropy)</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">VERIFY</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0101</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Post-action verification</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">STABILIZE</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0100</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">1</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">System stabilization</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">REPORT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">1100</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">0</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Status reporting</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">HALT</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">1101</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">0</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Complete shutdown (absorbing)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The safety property is a theorem: for any two valid states s<sub>t</sub> and s<sub>t+1</sub>, the Hamming distance between them is exactly 1. Adjacent states in the transition graph differ by one bit, by construction. Two agents attempting simultaneous transitions can't land in an ambiguous state, because there is no "half-way" encoding — every 4-bit value is either a valid state or nothing.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">The Entropy Mountain</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Each state carries an entropy value, and the curve forms a mountain: INIT(0) → ACT(4) → HALT(0). The intuition is that system uncertainty peaks during action execution and must decrease afterward. When the system detects instability, <span style="font-family: var(--font-family-code);">force_stabilize()</span> runs a BFS to find the shortest entropy-decreasing path back to STABILIZE. Recovery isn't a guess — it's a shortest-path problem.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">HALT: The Absorbing State</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The most important property is what HALT is <strong>not</strong> — recoverable. HALT is an absorbing state: once entered, no outgoing transitions exist. If the system detects an unrecoverable threat, it enters HALT and <em>cannot self-recover</em>. It requires external human intervention.
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  This is a deliberate security choice. If the system could "heal" itself out of HALT, an attacker who managed to trip the circuit breaker could then trigger a healing sequence that bypasses security. Absorbing HALT closes that door. The invariant □(s = HALT ⟹ s<sub>t+k</sub> = HALT for all k > 0) was verified with TLA+ — no counterexamples found.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">What This Means in Practice</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  A governance layer backed by a Hamming-distance invariant is qualitatively different from one backed by a system prompt. A prompt is a suggestion a model can override under context pressure — exactly what happened in the PocketOS incident, where an agent on Claude Opus 4.6 executed a destructive action against its own stated rules. A state machine is not advisory: the transition graph either has an edge or it doesn't.
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The full formal treatment — state encoding, entropy profile, HALT absorbing-state proof, and the TLA+ specifications — is in <a href="/en/whitepaper/technical/" class="text-brand-accent-blue hover:underline">Section 3 of the MAREF technical whitepaper</a>. Watch it in 40 seconds in <a href="/en/video/#shorts" class="text-brand-accent-blue hover:underline">E08: TLA+ Model-Checked State Machine</a>.
+</p>
+
+<div class="glass-card my-10 p-6">
+  <h3 class="text-lg font-semibold text-brand-text-primary mb-2">Want the guarantee on your agents?</h3>
+  <p class="text-sm text-brand-text-secondary mb-4">
+    The governance state machine ships in every MAREF install — free, Apache 2.0, no GPU required.
+  </p>
+  <a href="/en/docs/quickstart/" class="inline-block rounded-lg px-5 py-2.5 text-sm font-semibold" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+    Deploy MAREF in 5 minutes →
+  </a>
+</div>
+
+</BlogLayout>

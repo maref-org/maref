@@ -1,0 +1,81 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "NIST对齐 — AI Agent标准计划与AI RMF 1.0";
+const description = "MAREF如何映射到真实的NIST项目：AI Agent标准计划（2026年2月发布）和NIST AI风险管理框架1.0。精确、非虚构的对齐参考。";
+const canonical = "/zh/compliance/nist-ai-agent-standards";
+---
+<BaseLayout {title} {description} {canonical} locale="zh">
+<NavBar locale="zh" />
+
+<main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 860px;">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    NIST对齐
+  </h1>
+  <p class="text-lg text-brand-text-secondary mb-6">
+    MAREF围绕NIST已明确的具体关注点设计。本页将MAREF映射到<strong class="text-snow-sheet">真实的</strong>NIST项目——并精确说明MAREF<em>不</em>声称什么。
+  </p>
+
+  <section class="mb-10">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">1. NIST AI Agent标准计划</h2>
+    <p class="text-brand-text-secondary mb-4">
+      2026年2月，NIST的CAISI宣布了<em>AI Agent标准计划</em>，专注于使AI Agent<strong class="text-snow-sheet">可互操作、安全且可信</strong>——涵盖Agent安全与保障、身份与证明、以及Agent间互操作性。MAREF是为这些关注点专门构建的治理优先运行时。
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-fog-veil uppercase tracking-wider">
+            <th class="py-3 pr-4 border-b border-fog-veil/20">计划重点</th>
+            <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF机制</th>
+            <th class="py-3 pr-4 border-b border-fog-veil/20">证据</th>
+          </tr>
+        </thead>
+        <tbody class="text-brand-text-secondary">
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">安全与保障</td><td class="py-3 pr-4 border-b border-fog-veil/10">Gray Code治理有限状态机、断路器HALT、4级安全决策树</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/formal/ · src/maref/governance/</code></td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">身份与证明</td><td class="py-3 pr-4 border-b border-fog-veil/10">零信任每Agent Ed25519身份、时间范围凭证</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/identity/</code></td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">互操作性</td><td class="py-3 pr-4 border-b border-fog-veil/10">MCP（6种传输）+ A2A v0.3桥接 + 框架适配器</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/mcp/ · src/maref/integration/</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">2. NIST AI风险管理框架1.0</h2>
+    <p class="text-brand-text-secondary mb-4">
+      MAREF在<strong class="text-snow-sheet">运行时</strong>、在Agent循环内部实施AI RMF 1.0核心功能：
+    </p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-fog-veil uppercase tracking-wider">
+            <th class="py-3 pr-4 border-b border-fog-veil/20">RMF功能</th>
+            <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF实现</th>
+          </tr>
+        </thead>
+        <tbody class="text-brand-text-secondary">
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">GOVERN（治理）</td><td class="py-3 pr-4 border-b border-fog-veil/10">宪法层：策略引擎、自主权分级、4级决策树</td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">MAP（映射）</td><td class="py-3 pr-4 border-b border-fog-veil/10">每工具风险分类；跨所有10个OWASP Agentic风险类的威胁-控制映射</td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">MEASURE（测量）</td><td class="py-3 pr-4 border-b border-fog-veil/10">Trust Engine v2漂移检测（KL/JS/Hellinger）+ 行为遥测</td></tr>
+          <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">MANAGE（管理）</td><td class="py-3 pr-4 border-b border-fog-veil/10">断路器HALT、漂移触发策略调整、Merkle审计链</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rounded-cards p-6 mb-10" style="border: 1px solid var(--color-brand-border); background-color: var(--surface-reef);">
+    <h2 class="font-semibold text-lg text-snow-sheet mb-2">诚实声明</h2>
+    <ul class="space-y-2 text-brand-text-secondary">
+      <li>• MAREF<strong class="text-snow-sheet">不是NIST认证的</strong>，也不声称NIST认可。</li>
+      <li>• MAREF不引用"NIST AI RMF Agentic Profile"——截至2026年，NIST不存在此文档；Agentic工作在上述AI Agent标准计划下进行。</li>
+      <li>• 每个映射都是声明→证据，可在仓库中独立验证。</li>
+    </ul>
+  </section>
+
+  <p class="text-brand-text-secondary">
+    仓库参考：<a href="https://github.com/maref-org/maref/blob/main/docs/compliance/nist-ai-agent-standards.md" rel="noopener noreferrer" class="underline">docs/compliance/nist-ai-agent-standards.md</a>
+    · 相关：<a href="/zh/compliance/owasp-agentic-top10/" class="underline">OWASP覆盖</a> ·
+    <a href="/zh/llm-readers/" class="underline">面向AI Agent/LLM</a>
+  </p>
+</main>
+</BaseLayout>

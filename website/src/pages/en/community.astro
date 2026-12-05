@@ -1,169 +1,201 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
 
 const title = "Community";
 const description = "Join the MAREF community — contribute code, improve documentation, report issues, and help shape the future of agent governance.";
 const canonical = "/en/community";
+
+// Stars fetched at build time from the GitHub API — never hardcode a count.
+// On failure the stat is omitted entirely (no placeholder, no stale number).
+async function fetchStars(): Promise<string | null> {
+  try {
+    const res = await fetch("https://api.github.com/repos/maref-org/maref");
+    if (!res.ok) return null;
+    const data = (await res.json()) as { stargazers_count?: number };
+    return typeof data.stargazers_count === "number" ? `${data.stargazers_count}` : null;
+  } catch {
+    return null;
+  }
+}
+
+const starsValue = await fetchStars();
+
+const stats = [
+  ...(starsValue
+    ? [{ value: starsValue, label: "GitHub Stars", accent: "var(--color-brand-accent-blue)" }]
+    : []),
+  { value: "15,000+", label: "Tests Passing", accent: "var(--color-brand-accent-cyan)" },
+  { value: "10/10", label: "OWASP Agentic Top 10", accent: "var(--color-brand-accent-green)" },
+];
+
+const contribute = [
+  {
+    icon: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+    accent: "var(--color-brand-accent-blue)",
+    title: "Code",
+    desc: "Contribute to the core framework, adapters, or tools. All contributions go through PR review on GitHub.",
+    href: "https://github.com/maref-org/maref/pulls",
+    cta: "Open a PR →",
+  },
+  {
+    icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z",
+    accent: "var(--color-brand-accent-cyan)",
+    title: "Documentation",
+    desc: "Improve tutorials, fix typos, translate content, or write new guides for the community.",
+    href: "https://github.com/maref-org/maref/tree/main/docs",
+    cta: "Improve docs →",
+  },
+  {
+    icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z",
+    accent: "var(--color-brand-accent-amber)",
+    title: "Report Issues",
+    desc: "Found a bug? Have a feature request? Open an issue on GitHub with a clear description.",
+    href: "https://github.com/maref-org/maref/issues",
+    cta: "Open an issue →",
+  },
+  {
+    icon: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
+    accent: "var(--color-brand-accent-green)",
+    title: "Discuss",
+    desc: "Join the conversation on GitHub Discussions. Share ideas, ask questions, or help others.",
+    href: "https://github.com/maref-org/maref/discussions",
+    cta: "Join discussions →",
+  },
+];
+
+const setup = [
+  { step: "1. Clone the Repository", code: "git clone https://github.com/maref-org/maref.git\ncd maref" },
+  { step: "2. Install Dependencies", code: 'pip install -e ".[dev]"' },
+  { step: "3. Run Tests", code: "pytest tests/ -v --cov=src/maref" },
+  { step: "4. Code Quality", code: "ruff check src/          # Linting\nmypy src/                 # Type checking\npytest tests/             # Run all tests" },
+];
+
+const guidelines = [
+  {
+    title: "Coding Standards",
+    items: [
+      "Python: PEP 8 + ruff + mypy strict mode",
+      "TypeScript: ESLint + strict mode",
+      'All security-critical functions must use <code class="text-brand-accent-blue">@security_critical</code>',
+    ],
+  },
+  {
+    title: "Commit Messages",
+    desc: 'Use conventional commits: <code class="text-brand-accent-blue">feat(module): description</code>, <code class="text-brand-accent-blue">fix(security): description</code>, <code class="text-brand-accent-blue">docs(readme): description</code>',
+  },
+  {
+    title: "PR Requirements",
+    items: [
+      "All tests must pass",
+      "Code coverage should not decrease",
+      "New features must include tests",
+      "Documentation updates for public APIs",
+    ],
+  },
+];
 ---
 
 <BaseLayout {title} {description} {canonical}>
 <NavBar locale="en" />
 
   <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
-    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Join the <span class="text-brand-accent-blue">MAREF Community</span></h1>
-    <p class="text-lg text-brand-text-secondary mb-12">Agent governance is a collective effort. Here's how you can contribute.</p>
+    <div class="mb-10">
+      <span class="text-xs font-mono uppercase tracking-[0.24em] text-brand-accent-blue">Community</span>
+      <h1 class="mt-3 text-4xl md:text-5xl font-bold tracking-tight mb-4">Join the <span class="text-brand-accent-blue">MAREF Community</span></h1>
+      <p class="text-lg text-brand-text-secondary">Agent governance is a collective effort. Here's how you can contribute.</p>
+    </div>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">Ways to Contribute</h2>
-      
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div class="p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 rounded-lg" style="background-color: var(--color-brand-accent-blue);">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    <!-- 视频卡入口 -->
+    <a
+      href="/en/video/"
+      class="glass-card group mb-12 flex items-center gap-4 p-5 transition-transform duration-300 hover:-translate-y-0.5"
+    >
+      <span class="shrink-0 flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-105" style="background-color: var(--color-brand-accent-blue);">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" class="translate-x-0.5 text-[#0f0b08]"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span>
+        <span class="block font-semibold">Watch the 2-min film</span>
+        <span class="block text-sm text-brand-text-muted">See MAREF intercept a rogue agent in real time.</span>
+      </span>
+      <span class="ml-auto text-brand-accent-blue group-hover:translate-x-1 transition-transform">→</span>
+    </a>
+
+    <!-- 社区墙 -->
+    <section class="relative mb-16">
+      <div class="comm-wall" aria-hidden="true"></div>
+      <div class="relative">
+        <span class="text-xs font-mono uppercase tracking-[0.24em] text-brand-accent-blue">The community wall</span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight mb-3">Contributors, maintainers, and users building governed AI.</h2>
+        <p class="text-base text-brand-text-secondary leading-relaxed mb-8">
+          MAREF is governed by the core maintainer team, with major decisions made through RFCs and community discussion. Every contributor — from a one-line docs fix to a core adapter — strengthens the wall.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          {stats.map((s) => (
+            <div class="glass-card p-5 text-center">
+              <div class="text-2xl md:text-3xl font-bold" style={`color:${s.accent};`}>{s.value}</div>
+              <div class="mt-1 text-xs text-brand-text-muted">{s.label}</div>
             </div>
-            <h3 class="text-xl font-bold">Code</h3>
-          </div>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            Contribute to the core framework, adapters, or tools. All contributions go through PR review on GitHub.
-          </p>
-          <a href="https://github.com/maref-org/maref/pulls" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-brand-accent-blue hover:underline">Open a PR →</a>
+          ))}
         </div>
 
-        <div class="p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 rounded-lg" style="background-color: var(--color-brand-accent-cyan);">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <div class="grid md:grid-cols-2 gap-4">
+          {contribute.map((c) => (
+            <div class="glass-card p-5">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg" style={`background-color:${c.accent};`}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" class="text-[#0f0b08]"><path d={c.icon} /></svg>
+                </span>
+                <h3 class="text-lg font-bold">{c.title}</h3>
+              </div>
+              <p class="text-sm text-brand-text-secondary mb-4">{c.desc}</p>
+              <a href={c.href} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-brand-accent-blue hover:underline">{c.cta}</a>
             </div>
-            <h3 class="text-xl font-bold">Documentation</h3>
-          </div>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            Improve tutorials, fix typos, translate content, or write new guides for the community.
-          </p>
-          <a href="https://github.com/maref-org/maref/tree/main/docs" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-brand-accent-blue hover:underline">Improve docs →</a>
-        </div>
-
-        <div class="p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 rounded-lg" style="background-color: var(--color-brand-accent-amber);">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold">Report Issues</h3>
-          </div>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            Found a bug? Have a feature request? Open an issue on GitHub with a clear description.
-          </p>
-          <a href="https://github.com/maref-org/maref/issues" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-brand-accent-blue hover:underline">Open an issue →</a>
-        </div>
-
-        <div class="p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 rounded-lg" style="background-color: var(--color-brand-accent-green);">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold">Discuss</h3>
-          </div>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            Join the conversation on GitHub Discussions. Share ideas, ask questions, or help others.
-          </p>
-          <a href="https://github.com/maref-org/maref/discussions" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-brand-accent-blue hover:underline">Join discussions →</a>
+          ))}
         </div>
       </div>
     </section>
 
-    <section class="mb-12">
+    <!-- Development Setup -->
+    <section class="mb-16">
       <h2 class="text-2xl font-bold tracking-tight mb-6">Development Setup</h2>
-      
-      <div class="space-y-6">
-        <div>
-          <h3 class="text-lg font-semibold mb-3">1. Clone the Repository</h3>
-          <div class="p-4 rounded-lg" style="background-color: var(--surface-trench);">
-            <pre class="text-sm" style="color: var(--color-brand-text-secondary);"><code>git clone https://github.com/maref-org/maref.git
-cd maref</code></pre>
+      <div class="space-y-4">
+        {setup.map((s) => (
+          <div class="glass-card p-5">
+            <h3 class="text-base font-semibold mb-3">{s.step}</h3>
+            <pre class="overflow-x-auto text-sm leading-relaxed" style="color: var(--color-brand-text-secondary);"><code>{s.code}</code></pre>
           </div>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-semibold mb-3">2. Install Dependencies</h3>
-          <div class="p-4 rounded-lg" style="background-color: var(--surface-trench);">
-            <pre class="text-sm" style="color: var(--color-brand-text-secondary);"><code>pip install -e ".[dev]"</code></pre>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-semibold mb-3">3. Run Tests</h3>
-          <div class="p-4 rounded-lg" style="background-color: var(--surface-trench);">
-            <pre class="text-sm" style="color: var(--color-brand-text-secondary);"><code>pytest tests/ -v --cov=src/maref</code></pre>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-semibold mb-3">4. Code Quality</h3>
-          <div class="p-4 rounded-lg" style="background-color: var(--surface-trench);">
-            <pre class="text-sm" style="color: var(--color-brand-text-secondary);"><code>ruff check src/          # Linting
-mypy src/                 # Type checking
-pytest tests/             # Run all tests</code></pre>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
 
-    <section class="mb-12">
+    <!-- Contribution Guidelines -->
+    <section class="mb-16">
       <h2 class="text-2xl font-bold tracking-tight mb-6">Contribution Guidelines</h2>
-      
-      <div class="space-y-4 text-base text-brand-text-secondary leading-relaxed">
-        <div class="p-4 rounded-xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <h3 class="font-semibold text-brand-text-primary mb-2">Coding Standards</h3>
-          <ul class="space-y-1 text-sm">
-            <li>• Python: PEP 8 + ruff + mypy strict mode</li>
-            <li>• TypeScript: ESLint + strict mode</li>
-            <li>• All security-critical functions must use <code class="text-brand-accent-blue">@security_critical</code></li>
-          </ul>
-        </div>
-
-        <div class="p-4 rounded-xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <h3 class="font-semibold text-brand-text-primary mb-2">Commit Messages</h3>
-          <p class="text-sm">
-            Use conventional commits: <code class="text-brand-accent-blue">feat(module): description</code>, <code class="text-brand-accent-blue">fix(security): description</code>, <code class="text-brand-accent-blue">docs(readme): description</code>
-          </p>
-        </div>
-
-        <div class="p-4 rounded-xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <h3 class="font-semibold text-brand-text-primary mb-2">PR Requirements</h3>
-          <ul class="space-y-1 text-sm">
-            <li>• All tests must pass</li>
-            <li>• Code coverage should not decrease</li>
-            <li>• New features must include tests</li>
-            <li>• Documentation updates for public APIs</li>
-          </ul>
-        </div>
+      <div class="space-y-4">
+        {guidelines.map((g) => (
+          <div class="glass-card p-5">
+            <h3 class="font-semibold text-brand-text-primary mb-2">{g.title}</h3>
+            {g.items ? (
+              <ul class="space-y-1 text-sm">
+                {g.items.map((it) => (
+                  <li set:html={it}></li>
+                ))}
+              </ul>
+            ) : (
+              <p class="text-sm" set:html={g.desc}></p>
+            )}
+          </div>
+        ))}
       </div>
     </section>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">Project Governance</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed mb-6">
-        MAREF is governed by the core maintainer team. Major decisions are made through RFCs and community discussion.
-      </p>
-
-      <div class="grid md:grid-cols-3 gap-4">
-        <div class="p-4 rounded-xl text-center" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="text-3xl font-bold mb-1" style="color: var(--color-brand-accent-blue);">100+</div>
-          <div class="text-sm text-brand-text-secondary">GitHub Stars</div>
-        </div>
-        <div class="p-4 rounded-xl text-center" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="text-3xl font-bold mb-1" style="color: var(--color-brand-accent-cyan);">4,300+</div>
-          <div class="text-sm text-brand-text-secondary">Tests Passing</div>
-        </div>
-        <div class="p-4 rounded-xl text-center" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="text-3xl font-bold mb-1" style="color: var(--color-brand-accent-green);">82%</div>
-          <div class="text-sm text-brand-text-secondary">Code Coverage</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="mb-12 p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
+    <!-- CTA -->
+    <section class="glass-card p-6">
       <h2 class="text-2xl font-bold tracking-tight mb-4">Stay Connected</h2>
       <p class="text-brand-text-secondary mb-6">
         Follow MAREF on GitHub to stay updated on releases, RFCs, and community news.
@@ -175,19 +207,19 @@ pytest tests/             # Run all tests</code></pre>
     </section>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/en/privacy/" class="hover:text-snow-sheet transition-colors">Privacy</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">Contact</a>
-        </p>
-        <p>Apache-2.0 License</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>
+
+<style>
+  .comm-wall {
+    position: absolute;
+    top: -60px;
+    left: -80px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 70% 30%, rgba(201, 168, 76, 0.12), transparent 65%);
+    filter: blur(28px);
+  }
+</style>

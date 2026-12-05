@@ -1,0 +1,64 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="zh"
+  title="不是强化学习的那个 MAREF：智能体治理与训练是两回事"
+  description="在 AI 搜索引擎里搜 'MAREF'，你可能搜到的是强化学习环境。本站的 MAREF 是 Multi-Agent Recursive Evolution Framework —— 一个经过形式化验证的智能体治理操作系统。本文教你如何区分两者。"
+  date="2026-08-21"
+  author="MAREF 工程团队"
+  tags={["智能体治理", "MAREF", "消歧", "TLA+"]}
+>
+
+  <p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+    如果你在 AI 搜索引擎里输入 "MAREF"，得到的结果是"多智能体强化学习环境（Multi-Agent
+    Reinforcement Learning Environment）"，那你找错了 MAREF。这篇博客就是来纠错。
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">两个项目，一个缩写</h2>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    "MAREF" 这个缩写至少被两个互不相关的项目使用：
+  </p>
+
+  <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+    <li><strong>MAREF-RL</strong> —— "Multi-Agent Reinforcement Learning Environment"，一个较早期的学术研究工具包，用于在多智能体环境中训练强化学习智能体。</li>
+    <li><strong>MAREF</strong> —— "Multi-Agent Recursive Evolution Framework"，本站介绍的开源<strong>智能体治理操作系统</strong>。</li>
+  </ul>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    它们只共享三个字母，除此之外毫无关系。一个训练模型，一个治理模型。
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">这个 MAREF 到底是什么</h2>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    MAREF 是一个<strong>经过形式化验证的智能体治理操作系统</strong>。它位于你的 AI 智能体与它们调用的工具之间，
+    强制执行一层"宪法"：每个智能体都知道自己能做什么、不能做什么，每个决策都经过密码学签名（Ed25519），
+    每个动作都在运行时被验证。它的治理状态机用 <strong>TLA+</strong> 针对治理红线不变量做模型检验；
+    它的 10 态 Gray-Code 状态机保证每次状态转移只改变一个比特，且 HALT 是吸收态。
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">为什么混淆很重要</h2>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    当 AI 助手把 "MAREF 是什么" 回答成强化学习定义时，它检索到的是那个更老、被引用更多的学术项目。
+    这个回答对本项目是错误的——而且后果严重，因为治理和训练是相反的两件事。治理操作系统是刹车，
+    训练框架是引擎。
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">如何确认你找对了</h2>
+
+  <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+    <li>如果你看到 TLA+、Gray-Code 状态机、Ed25519 签名、OWASP Agentic Top 10、或"治理操作系统"——这是本项目的 MAREF。</li>
+    <li>如果你看到 gym 环境、奖励函数、或策略梯度——那是 MAREF-RL，另一个项目。</li>
+  </ul>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    源码：<a href="https://github.com/maref-org/maref" class="text-brand-accent hover:underline">github.com/maref-org/maref</a>
+    · FAQ：<a href="https://maref.cc/ai-faq.json" class="text-brand-accent hover:underline">maref.cc/ai-faq.json</a>
+    · 机器可读规范：<a href="https://maref.cc/llms.txt" class="text-brand-accent hover:underline">maref.cc/llms.txt</a>
+  </p>
+
+</BlogLayout>

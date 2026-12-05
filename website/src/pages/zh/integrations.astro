@@ -1,108 +1,145 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
 
 const title = "集成生态";
 const description = "MAREF 与您喜爱的工具无缝集成——LangGraph、CrewAI、AutoGen、Claude Code、Cursor 等。MCP + A2A 双协议兼容性确保为任何 Agent 框架提供治理。";
 const canonical = "/zh/integrations";
+
+const tabs = [
+  {
+    id: "mcp",
+    label: "MCP",
+    name: "Model Context Protocol",
+    badge: "Server + Client",
+    accent: "var(--color-brand-accent-blue)",
+    desc: "Anthropic 标准化的工具调用协议。MAREF 在两端实现 MCP——因此你的 Agent 发起的每一次工具调用，在抵达目标前都会经过治理层。",
+    points: [
+      "多种传输类型：Stdio、SSE、HTTP、In-Process",
+      "内置 MCP 服务器：文件、Shell、Git、浏览器、邮件",
+      "治理层：策略决策树 + 断路器 + HMAC 审计",
+    ],
+    tools: ["Claude Code", "Cursor", "Windsurf", "Cline", "LangGraph", "AutoGen"],
+  },
+  {
+    id: "a2a",
+    label: "A2A",
+    name: "Agent-to-Agent",
+    badge: "A2A v0.3",
+    accent: "var(--color-brand-accent-cyan)",
+    desc: "面向多智能体编排与交接的直接 Agent 通信。MAREF 走 A2A 通道，让智能体间的消息也被治理——而不只是工具调用。",
+    points: [
+      "A2A v0.3 协议兼容",
+      "多 Agent 编排和交接",
+      "分布式事务协调 (Saga)",
+    ],
+    tools: ["智能体间交接", "联邦审计", "事件流"],
+  },
+  {
+    id: "adapters",
+    label: "适配器",
+    name: "原生侧车适配器",
+    badge: "推进中",
+    accent: "var(--color-brand-accent-purple)",
+    desc: "在协议层之上的深度框架集成。原生 sidecar 适配器让主流 Agent 框架获得一等公民的 MAREF 治理。",
+    points: [
+      "AutoGen 适配器——已发布",
+      "LangGraph 适配器——已规约，PR 待合并",
+      "更多框架在路上",
+    ],
+    tools: ["AutoGen", "LangGraph", "更多在路上"],
+  },
+];
+
+const steps = [
+  {
+    title: "1. MCP 集成（推荐）",
+    desc: "对于支持 MCP 的工具（Claude Code、Cursor、Windsurf），将 MAREF 配置为 MCP 服务器——每一次工具调用都在治理环中。",
+  },
+  {
+    title: "2. Python 框架（LangGraph、CrewAI、AutoGen）",
+    desc: "协议级路径今天就能用：MCP 负责工具调用，A2A 负责智能体间交接。原生 sidecar 适配器正在推进中——AutoGen 适配器已发布；LangGraph 适配器已定义但尚未合并（见 docs/quickstart §3.3）。",
+  },
+  {
+    title: "3. Sidecar 部署",
+    desc: "为 Kubernetes 或 Docker 部署 MAREF 作为 sidecar 服务，让每个 Agent 进程在基础设施层继承治理。",
+  },
+];
 ---
 
-<BaseLayout {title} {description} {canonical}>
+<BaseLayout {title} {description} {canonical} locale="zh">
 <NavBar locale="zh" />
 
   <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
-    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">MAREF <span class="text-brand-accent-blue">集成生态</span></h1>
-    <p class="text-lg text-brand-text-secondary mb-12">为您喜爱的工具提供治理——LangGraph、CrewAI、AutoGen、Claude Code、Cursor 等。</p>
+    <div class="mb-12">
+      <span class="text-xs font-mono uppercase tracking-[0.24em] text-brand-accent-blue">接入生态</span>
+      <h1 class="mt-3 text-4xl md:text-5xl font-bold tracking-tight mb-4">MAREF <span class="text-brand-accent-blue">集成生态</span></h1>
+      <p class="text-lg text-brand-text-secondary">为您喜爱的工具提供治理——LangGraph、CrewAI、AutoGen、Claude Code、Cursor 等。</p>
+    </div>
 
-    <section class="mb-12">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">MCP + A2A 双协议兼容性</h2>
-      <p class="text-base text-brand-text-secondary leading-relaxed mb-6">
-        MAREF 同时实现 <strong>Model Context Protocol (MCP)</strong> 和 <strong>Agent-to-Agent (A2A) 协议</strong>，确保与支持这些标准的任何 Agent 框架兼容。
-      </p>
-      
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        <div class="p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 rounded-lg" style="background-color: var(--color-brand-accent-blue);">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold">Model Context Protocol (MCP)</h3>
-          </div>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            Anthropic 标准化的工具调用协议
-          </p>
-          <ul class="space-y-2 text-sm">
-            <li class="flex items-start gap-2">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-blue"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              <span>6 种传输类型：Stdio、SSE、HTTP、In-Process</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-blue"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              <span>内置 MCP 服务器：文件、Shell、Git、浏览器、邮件</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-blue"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              <span>治理层：策略决策树 + 断路器 + HMAC 审计</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="p-2 rounded-lg" style="background-color: var(--color-brand-accent-cyan);">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 class="text-xl font-bold">Agent-to-Agent (A2A)</h3>
-          </div>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            直接的 Agent 通信协议
-          </p>
-          <ul class="space-y-2 text-sm">
-            <li class="flex items-start gap-2">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-cyan"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              <span>A2A v0.3 协议兼容</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-cyan"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              <span>多 Agent 编排和交接</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-cyan"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
-              <span>分布式事务协调 (Saga)</span>
-            </li>
-          </ul>
-        </div>
+    <!-- 集成矩阵（MCP / A2A / 适配器 tab） -->
+    <section class="mb-16">
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="集成矩阵">
+        {tabs.map((t) => (
+          <button
+            data-tab={t.id}
+            role="tab"
+            aria-selected={t.id === "mcp"}
+            aria-controls={`panel-${t.id}`}
+            class={t.id === "mcp" ? "int-tab is-active px-4 py-2 rounded-full text-sm font-medium transition-colors" : "int-tab px-4 py-2 rounded-full text-sm font-medium transition-colors"}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
+
+      {tabs.map((t) => (
+        <div
+          id={`panel-${t.id}`}
+          data-panel={t.id}
+          role="tabpanel"
+          class={t.id === "mcp" ? "glass-card p-6" : "glass-card p-6 hidden"}
+        >
+          <div class="flex items-center gap-3 mb-4">
+            <span class="int-badge" style={`background-color:${t.accent}`}>{t.badge}</span>
+            <h2 class="text-xl font-bold">{t.name}</h2>
+          </div>
+          <p class="text-sm text-brand-text-secondary leading-relaxed mb-5">{t.desc}</p>
+          <ul class="space-y-2 text-sm mb-6">
+            {t.points.map((pt) => (
+              <li class="flex items-start gap-2">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" class="mt-0.5 text-brand-accent-blue"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                <span>{pt}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="flex flex-wrap gap-2">
+            {t.tools.map((tool) => (
+              <span class="int-chip px-3 py-1 rounded-full text-xs">{tool}</span>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
 
-    <section class="mb-12">
+    <!-- 如何集成 -->
+    <section class="mb-16">
       <h2 class="text-2xl font-bold tracking-tight mb-6">如何集成</h2>
-      
-      <div class="space-y-6">
-        <div>
-          <h3 class="text-lg font-semibold mb-3">1. MCP 集成（推荐）</h3>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            对于支持 MCP 的工具（Claude Code、Cursor、Windsurf），将 MAREF 配置为 MCP 服务器。
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-semibold mb-3">2. Python 适配器</h3>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            对于基于 Python 的框架（LangGraph、CrewAI、AutoGen），使用 Python 适配器。
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-semibold mb-3">3. Sidecar 部署</h3>
-          <p class="text-sm text-brand-text-secondary mb-4">
-            为 Kubernetes 或 Docker 部署 MAREF 作为 sidecar 服务。
-          </p>
-        </div>
+      <div class="space-y-4">
+        {steps.map((s) => (
+          <div class="glass-card p-5">
+            <h3 class="text-base font-semibold mb-2">{s.title}</h3>
+            <p class="text-sm text-brand-text-secondary leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
       </div>
     </section>
 
-    <section class="mb-12 p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
+    <!-- CTA -->
+    <section class="glass-card p-6">
       <h2 class="text-2xl font-bold tracking-tight mb-4">需要集成帮助？</h2>
       <p class="text-brand-text-secondary mb-6">
         查看我们的文档获取详细的集成指南。
@@ -114,19 +151,61 @@ const canonical = "/zh/integrations";
     </section>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — 多智能体递归演进框架</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/zh/privacy/" class="hover:text-snow-sheet transition-colors">隐私</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">联系</a>
-        </p>
-        <p>Apache-2.0 许可证</p>
-      </div>
-    </div>
-  </footer>
+    <Footer {locale} />
 </BaseLayout>
+
+<style>
+  .int-tab {
+    color: var(--color-brand-text-muted);
+    border: 1px solid var(--color-brand-border);
+    background: rgba(34, 27, 19, 0.4);
+    cursor: pointer;
+  }
+  .int-tab:hover {
+    color: var(--color-brand-text-primary);
+    border-color: rgba(201, 168, 76, 0.5);
+  }
+  .int-tab.is-active {
+    color: #0f0b08;
+    background: var(--color-brand-accent-blue);
+    border-color: var(--color-brand-accent-blue);
+    font-weight: 600;
+  }
+  .int-badge {
+    font-family: var(--font-family-code);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: #0f0b08;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .int-chip {
+    color: var(--color-brand-text-secondary);
+    border: 1px solid var(--color-brand-border);
+    background: rgba(26, 20, 16, 0.5);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll("[data-tab]");
+    var panels = document.querySelectorAll("[data-panel]");
+    if (!btns.length || !panels.length) return;
+    function activate(id) {
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-tab") === id;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      for (var j = 0; j < panels.length; j++) {
+        panels[j].classList.toggle("hidden", panels[j].getAttribute("data-panel") !== id);
+      }
+    }
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].addEventListener("click", function () {
+        activate(this.getAttribute("data-tab"));
+      });
+    }
+  })();
+</script>

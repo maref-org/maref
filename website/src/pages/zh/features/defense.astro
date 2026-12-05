@@ -5,17 +5,17 @@ import DecisionTree from "@/components/animations/DecisionTree/DecisionTree.astr
 import CodeBlock from "@/components/ui/CodeBlock.astro";
 ---
 
-<DocLayout locale="zh" title="8 层纵深防御 — 智能体安全" description="八层独立防御体系。四级安全决策。HMAC 签名审计追踪。" section="features">
+<DocLayout locale="zh" title="8 层纵深防御 — 智能体安全" description="八层独立防御体系。四级自动化决策树。HMAC 签名审计追踪。" section="features">
 
   <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
     每条攻击路径。<br />
     <span class="text-brand-accent-cyan">在开始之前被阻断。</span>
   </h1>
-  <p class="text-lg text-brand-text-secondary mb-10">八层独立防御。四级决策树。常规操作自动放行，不确定的升级人工。</p>
+  <p class="text-lg text-brand-text-secondary mb-10">八层独立防御。四级决策树。常规决策自动完成，边缘案例升级到人工判断。</p>
 
   <DefenseLayers locale="zh" />
 
-  <div class="my-20 px-6 py-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+  <div class="glass-card my-20 px-6 py-8">
     <p class="text-base text-brand-text-secondary leading-relaxed">
       大多数智能体安全只是一道墙：一次检查、一道门、一个单点故障。
       MAREF 部署了 <strong class="text-brand-text-primary">八层独立防御</strong> —
@@ -24,15 +24,15 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
   </div>
 
   <div class="grid md:grid-cols-3 gap-8 my-20">
-    <div class="p-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+    <div class="glass-card p-8">
       <h3 class="font-semibold text-brand-accent-cyan mb-2">八道屏障。一道即可。</h3>
       <p class="text-sm text-brand-text-secondary">纵深防御。攻击者必须突破全部 8 层，但任何一层都可以独立拦截。</p>
     </div>
-    <div class="p-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+    <div class="glass-card p-8">
       <h3 class="font-semibold text-brand-accent-green mb-2">常规自动。异常升级。</h3>
       <p class="text-sm text-brand-text-secondary">四级决策树过滤噪音。你的团队只看到真正需要人工判断的边缘案例。</p>
     </div>
-    <div class="p-8 rounded-xl" style="background-color: var(--color-brand-bg-secondary); border: 1px solid var(--color-brand-border);">
+    <div class="glass-card p-8">
       <h3 class="font-semibold text-brand-accent-purple mb-2">签名。不可变。可审计。</h3>
       <p class="text-sm text-brand-text-secondary">每个 MCP 工具调用和治理决策都经过 HMAC-SHA256 签名。审计追踪不可篡改。</p>
     </div>
@@ -52,7 +52,7 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
       <h2 class="text-2xl font-bold tracking-tight mb-6">四级决策。三级自动。</h2>
       <p class="text-base text-brand-text-secondary leading-relaxed mb-6">
         决策树流经四级：规则（策略匹配）、模式（上下文检查）、安全门控（风险阈值）、人工（升级）。
-        常规决策在前三级自动完成。你的安全团队只审查真正需要人工判断的部分。
+        前三层自动完成大部分常规决策。你的安全团队只审查真正需要人工判断的边缘案例。
       </p>
       <DecisionTree locale="zh" />
     </div>
@@ -74,12 +74,12 @@ import CodeBlock from "@/components/ui/CodeBlock.astro";
     </div>
   </div>
 
-  <div class="my-20 p-8 rounded-xl" style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);">
+  <div class="glass-card my-20 p-8">
     <h3 class="text-sm font-semibold uppercase tracking-wider text-brand-text-muted mb-6">技术规格</h3>
     <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
       <div class="text-brand-text-muted">防御层数</div><div class="text-brand-text-primary">8 层独立防御</div>
       <div class="text-brand-text-muted">决策树</div><div class="text-brand-text-primary">4 级：规则 → 模式 → 安全门控 → 人工</div>
-      <div class="text-brand-text-muted">状态机</div><div class="text-brand-text-primary">10 态 Gray Code（汉明距离=1）</div>
+      <div class="text-brand-text-muted">决策自动化</div><div class="text-brand-text-primary">1-3 级自动；模糊/高风险动作升级到人工</div>
       <div class="text-brand-text-muted">审计签名</div><div class="text-brand-text-primary">HMAC-SHA256</div>
       <div class="text-brand-text-muted">关键拦截层</div><div class="text-brand-text-primary">第 5 层 — SafetyGate</div>
     </div>

@@ -1,0 +1,166 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+import CodeBlock from "@/components/ui/CodeBlock.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="How to Connect MAREF to Your Agent via MCP — Step-by-Step"
+  description="Model Context Protocol is how Claude Code, Cursor, and Windsurf talk to tools. Here's how MAREF plugs into that loop — as both an MCP client and an MCP server — so every tool call runs through the governance layer."
+  date="2026-08-14"
+  author="MAREF Engineering"
+  tags={["MCP", "tutorial", "Model Context Protocol", "integration", "agent governance"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  <strong>Model Context Protocol (MCP)</strong> has become the universal interface for agent-to-tool communication. Claude Code, Cursor, and Windsurf all speak it. The question isn't whether your agent will use MCP — it's whether anyone is watching the tools it calls. MAREF speaks MCP on both sides of that conversation, so governance is a layer, not a bolt-on.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  This tutorial is written against the real MAREF API (<code class="text-brand-accent-blue">maref.integration.mcp_client</code> and <code class="text-brand-accent-blue">maref.integration.mcp_bridge</code>). Everything below runs on a stock <code class="text-brand-accent-blue">pip install maref</code>.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Two roles, one protocol</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  MAREF works in two directions over MCP, and understanding which one you need is the whole setup:
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+  <li><strong>MAREF as MCP client</strong> — MAREF reaches out to external MCP servers (file, shell, browser, email, or a third-party tool server), lists their tools, and runs every invocation through its security gate before the call goes through.</li>
+  <li><strong>MAREF as MCP server</strong> — Claude Code / Cursor / Windsurf connect to MAREF as a tool server. Every tool the agent would call becomes a governed tool in MAREF's registry.</li>
+</ul>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-8">
+  Most teams start with the first and graduate to the second. Both are covered below.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">1. MAREF as an MCP client — governing external tools</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  The entry point is <code class="text-brand-accent-blue">MCPClient</code>. You register an external server with an <code class="text-brand-accent-blue">MCPServerConfig</code>, and MAREF manages the connection lifecycle — initialize, capability negotiation, reconnects — for you:
+</p>
+
+<CodeBlock lang="python" title="Connect to an external MCP server" code={`from maref.integration.mcp_client import MCPClient, MCPServerConfig
+
+client = MCPClient()
+
+config = MCPServerConfig(
+    command=["npx", "-y", "@some/tool-server"],
+    transport_type="stdio",          # or "sse" with url=
+    server_name="my-tool-server",
+    env={"TOOL_API_KEY": "..."},
+)
+
+conn = client.register_server(config)   # returns an MCPConnection
+tools = client.list_tools(conn)         # list[MCPToolDef]`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Now the interesting part. A raw <code class="text-brand-accent-blue">MCPClient.call_tool</code> skips governance. The safe path is <code class="text-brand-accent-blue">MCPBridge</code>, which wraps every call in the security gate:
+</p>
+
+<CodeBlock lang="python" title="Every tool call goes through the security gate" code={`from maref.integration.mcp_bridge import MCPBridge
+
+bridge = MCPBridge(client)               # optional: pass your own MCPSecurityGate
+
+# watch governance events
+bridge.on("maref.mcp.invoke", lambda e: print("governed:", e.data))
+
+bridge.discover_tools(conn)              # security-check each tool once
+
+result = bridge.invoke_tool(
+    conn,
+    tool_name="create_file",
+    args={"path": "/tmp/demo.txt", "content": "hello"},
+)
+# if the security gate returns DENY, invoke_tool returns
+# {"error": "Tool blocked by security gate", "tool": ...} — the
+# external server is never even contacted.`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  That one line — <code class="text-brand-accent-blue">bridge.invoke_tool</code> — is the difference between "an agent that can call any tool" and "an agent that can call tools its policy allows." Every invocation emits a <code class="text-brand-accent-blue">maref.mcp.invoke</code> event you can route to your audit log, SIEM, or dashboards.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">2. MAREF as an MCP server — governing Claude Code / Cursor</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  If your agent host already speaks MCP, expose MAREF's own tool registry as an MCP server. The <code class="text-brand-accent-blue">MCPServerAdapter</code> bridges MAREF's <code class="text-brand-accent-blue">ToolRegistry</code> to the MCP wire protocol — <code class="text-brand-accent-blue">list_tools</code> and <code class="text-brand-accent-blue">handle_tool_call</code> are the two methods the protocol needs:
+</p>
+
+<CodeBlock lang="python" title="Expose MAREF's registry as an MCP server" code={`from maref.mcp.router import MCPServerAdapter
+from maref.tools import ToolRegistry
+
+registry = ToolRegistry()                # your governed tools live here
+adapter = MCPServerAdapter(registry)
+
+# MCP JSON-RPC requests come in, governed responses go out
+adapter.handle_tool_call("send_email", {"to": "x@example.com"})`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  In practice you usually mount this behind the full <code class="text-brand-accent-blue">MCPServer</code> implementation (<code class="text-brand-accent-blue">maref.integration.mcp_server</code>), which gives you resources, prompts, and sampling callbacks on top of tools. MAREF doesn't ship a built-in <code class="text-brand-accent-blue">maref mcp serve</code> CLI command — the stdio entrypoint is a ~15-line launcher wired straight to the real <code class="text-brand-accent-blue">MCPServer</code> API:
+</p>
+
+<CodeBlock lang="python" title="mcp_stdio.py — MAREF stdio launcher" code={`import json, sys
+from maref.integration.mcp_transport import JSONRPCRequest
+from maref.integration.mcp_server import MCPServer
+
+server = MCPServer(name="maref-mcp-server", security_gate=gate)  # gate: your security gate
+# ... server.register_tool(...) register your governed tools ...
+
+for line in sys.stdin:                     # newline-delimited JSON-RPC 2.0
+    msg = json.loads(line)
+    req = JSONRPCRequest(method=msg["method"], params=msg.get("params"), id=msg.get("id", 0))
+    resp = server.handle_request(req)
+    sys.stdout.write(json.dumps({"jsonrpc": resp.jsonrpc, "result": resp.result, "error": resp.error, "id": resp.id}, ensure_ascii=False) + "\n")
+    sys.stdout.flush()`} />
+
+<CodeBlock lang="json" title="Claude Code configuration — point it at the launcher" code={`{
+  "mcpServers": {
+    "maref": {
+      "command": "python3",
+      "args": ["/path/to/mcp_stdio.py"]
+    }
+  }
+}`} />
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  From that point on, when Claude Code or Cursor calls any tool, the call passes through MAREF's governance state machine — policy decision tree, safety gates, and audit trail — before it touches the world.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">3. What governance actually blocks</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Governance isn't a suggestion. It's a decision, and it's made four ways in the policy tree — <strong>Rule → Mode → SafetyGate → User</strong>:
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+  <li>A <strong>hard rule</strong> (never touch <code class="text-brand-accent-blue">/etc</code>) blocks instantly, no model consultation.</li>
+  <li>The <strong>current mode</strong> (read-only, triage, full) narrows what's permitted.</li>
+  <li>The <strong>safety gate</strong> catches risky operations — high blast radius, untrusted targets, anomalous patterns.</li>
+  <li><strong>Human escalation</strong> fires for the genuinely dangerous cases, with a named approver and an audit line.</li>
+</ul>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  And because every decision is signed per-agent (Ed25519) and written to the audit log, "which agent did this?" is never a debate.
+</p>
+
+<hr class="my-12 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Try it now</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  The fastest way to see the loop working is the local demo — it boots a governed toy agent and a live dashboard so you can watch BLOCK/ALLOW decisions stream in:
+</p>
+
+<CodeBlock lang="bash" title="Local governed demo" code={`pip install maref
+maref demo --port 8080
+# open http://localhost:8080 — the dashboard shows the 8-layer
+# defense pipeline, trust scores, and the audit log, all live.`} />
+
+<p class="text-sm text-brand-text-muted">
+  <em>🛡️ Sources: MAREF source — <code class="text-brand-accent-blue">src/maref/integration/mcp_client.py</code> (MCPClient, MCPServerConfig, register_server), <code class="text-brand-accent-blue">src/maref/integration/mcp_bridge.py</code> (MCPBridge.discover_tools / invoke_tool), <code class="text-brand-accent-blue">src/maref/integration/mcp_server.py</code> (MCPServer), <code class="text-brand-accent-blue">src/maref/mcp/router.py</code> (MCPServerAdapter). <a href="/en/integrations/" class="text-brand-accent-blue hover:underline">See all integration options</a>.</em>
+</p>
+
+</BlogLayout>

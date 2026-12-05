@@ -1,0 +1,361 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="China's Agent Industry: From Model Race to Governance Race"
+  description="Governance capability is replacing model capability as the core moat of the AI Agent industry — cross-validated analysis of policy, technology, and investment based on the Longgang 'LongAiQi' incident"
+  date="2026-09-07"
+  author="MAREF Research"
+  tags={["Agent governance", "investment analysis", "policy解读", "MAREF", "AI safety"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  China's AI Agent industry is undergoing a fundamental narrative shift: <strong>from "model capability race" to "governance capability race."</strong>
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  2026 is the foundation year for China's Agent regulatory framework. On May 8, three ministries jointly issued the "Implementation Opinions on Regulated Application and Innovative Development of Intelligent Agents"; on August 31, Document 414 launched the "AI Application Service Provider Cultivation Special Action." The two-layer policy overlay means <strong>"No Governance, No Agent"</strong> is becoming an industry iron rule.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Three Key Numbers</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+  <div class="bg-brand-surface p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold text-brand-gold mb-2">R₀ = 6.33</div>
+    <div class="text-sm text-brand-text-secondary">Error传播 Basic Reproduction Number</div>
+    <div class="text-xs text-brand-text-secondary mt-1">Far exceeds safety threshold of 1.0</div>
+  </div>
+  <div class="bg-brand-surface p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold text-brand-gold mb-2">4.7 seconds</div>
+    <div class="text-sm text-brand-text-secondary">Cascade Collapse Median Time</div>
+    <div class="text-xs text-brand-text-secondary mt-1">Human admins can't react in time</div>
+  </div>
+  <div class="bg-brand-surface p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold text-brand-gold mb-2">17x</div>
+    <div class="text-sm text-brand-text-secondary">Local Deviation Amplification</div>
+    <div class="text-xs text-brand-text-secondary mt-1">3% deviation → 52% system deviation</div>
+  </div>
+</div>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">I. Longgang "LongAiQi": Pressure Test Sample</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  On September 4, 2026, Shenzhen's Longgang District launched the "LongAiQi" AI Agent, with core content including:
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+  <li><strong>Trillion Token Subsidy</strong>: Up to 1 billion Tokens per enterprise, 3-month validity</li>
+  <li><strong>¥30 Billion Order Push</strong>: Procurement lists pushed to all attending entrepreneurs via "LongAiQi"</li>
+  <li><strong>TEAS Foundation</strong>: Longgang Data Group's first public release of Trusted Enterprise Agent Service infrastructure</li>
+</ul>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  However, five-dimensional cross-validation revealed <strong>7 fatal-level deficiencies out of 10 compliance requirements</strong>. This is not an isolated case, but a microcosm of China's entire Agent industry transitioning from "technology hotspot" to "policy governance cycle."
+</p>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">The Real Value of 1 Billion Tokens</h3>
+
+<div class="overflow-x-auto mb-6">
+  <table class="min-w-full text-sm text-brand-text-secondary">
+    <thead>
+      <tr class="border-b border-brand-border">
+        <th class="text-left py-2 pr-4">Model</th>
+        <th class="text-left py-2 pr-4">1B Token Value</th>
+        <th class="text-left py-2">% of Compute Voucher Cap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">DeepSeek V4-Flash</td>
+        <td class="py-2 pr-4">¥1,070</td>
+        <td class="py-2">0.005%</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">DeepSeek R1</td>
+        <td class="py-2 pr-4">¥6,325</td>
+        <td class="py-2">0.03%</td>
+      </tr>
+      <tr>
+        <td class="py-2 pr-4">GPT-4o</td>
+        <td class="py-2 pr-4">¥48,562</td>
+        <td class="py-2">0.24%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  <strong>Conclusion</strong>: Token subsidies are not "compute普惠" but <strong>"user acquisition"</strong> — using minimal cost to bind enterprises to the platform, generate data, and create dependency.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">II. Mathematical Nature of Cascade Risk</h2>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">R₀ = 6.33: Errors Explode Exponentially</h3>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  In Multi-Agent systems, error propagation follows the SIR epidemic model. The basic reproduction number R₀ = β/γ determines whether errors will outbreak in the system:
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+  <li><strong>β (Transmission Efficiency)</strong> = Connection Density × Communication Frequency × Information Credibility</li>
+  <li><strong>γ (Detection Capability)</strong> = Verification Mechanism × Knowledge Level × Reasoning Ability</li>
+</ul>
+
+<div class="overflow-x-auto mb-6">
+  <table class="min-w-full text-sm text-brand-text-secondary">
+    <thead>
+      <tr class="border-b border-brand-border">
+        <th class="text-left py-2 pr-4">Scenario</th>
+        <th class="text-left py-2 pr-4">R₀</th>
+        <th class="text-left py-2">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Industrial Era (Manual Service)</td>
+        <td class="py-2 pr-4">0.11</td>
+        <td class="py-2">Safe</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Traditional Software (Automated Systems)</td>
+        <td class="py-2 pr-4">0.43</td>
+        <td class="py-2">Safe</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Multi-Agent Collaboration (1000 Enterprises)</td>
+        <td class="py-2 pr-4">2.67</td>
+        <td class="py-2">Outbreak</td>
+      </tr>
+      <tr>
+        <td class="py-2 pr-4 font-semibold">Multi-Agent + Data Sharing (LongAiQi)</td>
+        <td class="py-2 pr-4 font-semibold">6.33</td>
+        <td class="py-2 font-semibold text-red-500">Severe Outbreak</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">Case Validation</h3>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+  <li><strong>Wind Farm Cluster Cascade Collapse</strong>: 800+ turbines, one threshold error → 720+ units tripped in 3 minutes, ¥800M+ loss</li>
+  <li><strong>2010 Flash Crash</strong>: Autonomous trading algorithm interactions, $1 trillion market cap evaporated in 5 minutes</li>
+  <li><strong>Retry Storm</strong>: 2-second jitter → 47-minute full outage</li>
+</ul>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">III. Governance Capability Ecosystem Gap</h2>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">9 Frameworks Governance Capability Comparison</h3>
+
+<div class="overflow-x-auto mb-6">
+  <table class="min-w-full text-sm text-brand-text-secondary">
+    <thead>
+      <tr class="border-b border-brand-border">
+        <th class="text-left py-2 pr-4">Dimension</th>
+        <th class="text-left py-2 pr-4">MAREF</th>
+        <th class="text-left py-2 pr-4">LangGraph</th>
+        <th class="text-left py-2">Closed Platforms (Avg)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Formal Verification</td>
+        <td class="py-2 pr-4">TLA+ 5 invariants</td>
+        <td class="py-2 pr-4">None</td>
+        <td class="py-2">None</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">State Machine Governance</td>
+        <td class="py-2 pr-4">10-state Gray Code</td>
+        <td class="py-2 pr-4">Graph state machine</td>
+        <td class="py-2">Vendor-specific</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Circuit Breaker</td>
+        <td class="py-2 pr-4">CircuitBreaker+HALT</td>
+        <td class="py-2 pr-4">Conditional routing</td>
+        <td class="py-2">Yes</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Zero-Trust Identity</td>
+        <td class="py-2 pr-4">per-agent Ed25519</td>
+        <td class="py-2 pr-4">Tool binding</td>
+        <td class="py-2">Cloud IAM</td>
+      </tr>
+      <tr>
+        <td class="py-2 pr-4">National Crypto Compliance</td>
+        <td class="py-2 pr-4">SM2/SM3/SM4-GCM</td>
+        <td class="py-2 pr-4">None</td>
+        <td class="py-2">None</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  <strong>Conclusion</strong>: All mainstream Agent frameworks' governance capabilities currently fail to meet national regulatory requirements — they only differ in how much they fail by.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">IV. Investment Framework</h2>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">Value Chain Distribution</h3>
+
+<pre class="bg-brand-surface p-4 rounded-lg text-sm text-brand-text-secondary overflow-x-auto mb-6"><code>Upstream: Infrastructure (40-50% value capture)
+├── Zhipu AI/DeepSeek (Model services)
+├── Huawei Cloud/Alibaba Cloud/Tencent Cloud (Compute centers)
+└── Longgang Data Group (Data assets)
+
+Midstream: Security Governance (60-80% margin, new high-value segment) ⭐
+├── MAREF (Open-source governance framework)
+├── Garak (Red team testing)
+├── Prediction Guard (Runtime governance)
+└── Compliance audit services (CMA/CNAS qualifications)
+
+Downstream: Application Scenarios (10-15% value capture)
+├── Government (LongAiQi)
+├── Finance/Healthcare/Manufacturing
+└── Consumer/Education</code></pre>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">Investment Ratings</h3>
+
+<div class="overflow-x-auto mb-6">
+  <table class="min-w-full text-sm text-brand-text-secondary">
+    <thead>
+      <tr class="border-b border-brand-border">
+        <th class="text-left py-2 pr-4">Segment</th>
+        <th class="text-left py-2 pr-4">Rating</th>
+        <th class="text-left py-2">Core Logic</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4 font-semibold">Security Governance</td>
+        <td class="py-2 pr-4 text-green-500 font-semibold">Strong Buy</td>
+        <td class="py-2">Policy-mandated demand + high margin (60-80%) + supply scarcity</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4 font-semibold">Compliance Audit</td>
+        <td class="py-2 pr-4 text-green-500 font-semibold">Strong Buy</td>
+        <td class="py-2">2,000 provider mandatory evaluation + qualification barrier</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Compute Infrastructure</td>
+        <td class="py-2 pr-4 text-blue-500">Buy</td>
+        <td class="py-2">Compute vouchers + Token subsidies + domestic substitution</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">Model Services</td>
+        <td class="py-2 pr-4 text-blue-500">Buy</td>
+        <td class="py-2">Zhipu AI/DeepSeek benefits, price war compresses margin</td>
+      </tr>
+      <tr>
+        <td class="py-2 pr-4">Token Economy</td>
+        <td class="py-2 pr-4 text-red-500">Avoid</td>
+        <td class="py-2">1B Tokens only worth ¥0.1-4.9K, subsidies unsustainable</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">V. Action Recommendations</h2>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">For Enterprises: Three Questions Before Accepting Government Agents</h3>
+
+<ol class="list-decimal pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+  <li><strong>Does this Agent have audit logs?</strong> Is every operation signature-traced and accountable?</li>
+  <li><strong>Does this Agent have circuit breakers?</strong> Can abnormal behavior be automatically blocked in seconds?</li>
+  <li><strong>Who signs responsibility when something goes wrong?</strong> Is it a "model for reference only" disclaimer, or a named authorized person's legal liability?</li>
+</ol>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  <strong>If you can't answer all three, don't accept it.</strong>
+</p>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">For Investors: Remember This Formula</h3>
+
+<blockquote class="border-l-4 border-brand-gold pl-4 italic text-brand-text-secondary mb-6">
+  Governance Capability = Future Admission Threshold
+</blockquote>
+
+<h3 class="text-xl font-bold tracking-tight mt-8 mb-3">For Technologists: Capability Transformation</h3>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  The most scarce positions in the next three years won't be "model tuning engineers," but:
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+  <li><strong>FDE Frontline Deployment Engineers</strong> (explicitly cultivated by Document 414)</li>
+  <li><strong>Security Governance Architects</strong> (design behavior fences, circuit breakers, permission boundaries)</li>
+  <li><strong>Compliance Auditors</strong> (CMA/CNAS qualifications, third-party evaluation)</li>
+  <li><strong>Agent Red Team Test Engineers</strong> (Garak-class tools, 120+ vulnerability categories)</li>
+</ul>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Salary increases for these positions are expected to exceed <strong>50%</strong>.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-3">Key Catalyst Timeline</h2>
+
+<div class="overflow-x-auto mb-6">
+  <table class="min-w-full text-sm text-brand-text-secondary">
+    <thead>
+      <tr class="border-b border-brand-border">
+        <th class="text-left py-2 pr-4">Time</th>
+        <th class="text-left py-2 pr-4">Event</th>
+        <th class="text-left py-2">Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">2026 Q4</td>
+        <td class="py-2 pr-4">AI application service provider national standards released</td>
+        <td class="py-2 text-green-500">Strong catalyst: non-compliant products eliminated</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">2026 Q4-2027 Q1</td>
+        <td class="py-2 pr-4">First intelligent agent registration platform online</td>
+        <td class="py-2 text-green-500">Strong catalyst: digital ID system lands</td>
+      </tr>
+      <tr class="border-b border-brand-border">
+        <td class="py-2 pr-4">2027 H1</td>
+        <td class="py-2 pr-4">2,000 provider resource pool acceptance</td>
+        <td class="py-2">Medium catalyst: head concentration, tail elimination</td>
+      </tr>
+      <tr>
+        <td class="py-2 pr-4">Any Time</td>
+        <td class="py-2 pr-4">Major Agent security incident</td>
+        <td class="py-2 text-red-500">Black swan: regulation may fully tighten</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="my-8 border-brand-border" />
+
+<p class="text-sm text-brand-text-secondary italic mt-8">
+  Disclaimer: This report is based on public information and investment research models, and does not constitute investment advice. The AI Agent industry is in a period of rapid change, with significant uncertainties in policy implementation, technology maturity, and market landscape.
+</p>
+
+<p class="text-sm text-brand-text-secondary italic mt-2">
+  Related frameworks: <a href="https://maref.cc" class="text-brand-gold hover:underline">MAREF</a> | 
+  <a href="https://github.com/maref-org/maref" class="text-brand-gold hover:underline">GitHub</a> | 
+  <a href="/en/blog/greater-bay-ai-agent-economic-map" class="text-brand-gold hover:underline">GBA Report</a>
+</p>
+
+</BlogLayout>

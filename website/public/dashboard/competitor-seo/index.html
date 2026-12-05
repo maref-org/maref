@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAREF 竞品 SEO 对标仪表盘</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0d0d0d; color: #e8e8e8; line-height: 1.6; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+        header { margin-bottom: 32px; border-bottom: 1px solid #2a2a2a; padding-bottom: 16px; }
+        h1 { font-size: 28px; font-weight: 600; background: linear-gradient(90deg, #d4a843, #f5e6a0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #888; margin-top: 4px; font-size: 14px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+        .card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 20px; transition: border-color 0.2s; }
+        .card:hover { border-color: #3a3a3a; }
+        .card.maref { border-color: #d4a843; }
+        .card h3 { font-size: 14px; color: #888; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card .value { font-size: 36px; font-weight: 700; color: #fff; }
+        .card .value.good { color: #4ade80; }
+        .card .value.warn { color: #fbbf24; }
+        .card .label { font-size: 12px; color: #666; margin-top: 4px; }
+        
+        .chart-container { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+        .chart-container h2 { font-size: 18px; margin-bottom: 16px; color: #e8e8e8; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #2a2a2a; }
+        th { color: #888; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { color: #e8e8e8; }
+        tr:hover td { background: #1a1a1a; }
+        tr.maref-row { background: rgba(212, 168, 67, 0.1); }
+        td.good { color: #4ade80; }
+        td.warn { color: #fbbf24; }
+        td.bad { color: #f87171; }
+        
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+        .metric { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 16px; }
+        .metric .name { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .metric .val { font-size: 24px; font-weight: 700; color: #fff; }
+        
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #2a2a2a; color: #666; font-size: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MAREF 竞品 SEO 对标仪表盘</h1>
+            <div class="subtitle">最后更新: {{LAST_UPDATED}} | 数据来源: Lighthouse CI + GitHub API</div>
+        </header>
+        
+        <div class="grid">
+            <div class="card maref">
+                <h3>MAREF 综合评分</h3>
+                <div class="value">{{MAREF_SCORE}}</div>
+                <div class="label">Performance: {{MAREF_PERF}} | SEO: {{MAREF_SEO}}</div>
+            </div>
+            <div class="card">
+                <h3>GitHub Stars</h3>
+                <div class="value">{{MAREF_STARS}}</div>
+                <div class="label">Forks: {{MAREF_FORKS}} | Issues: {{MAREF_ISSUES}}</div>
+            </div>
+            <div class="card">
+                <h3>竞品平均 Performance</h3>
+                <div class="value">{{AVG_PERF}}</div>
+                <div class="label">差距: {{PERF_GAP}}</div>
+            </div>
+            <div class="card">
+                <h3>竞品平均 SEO</h3>
+                <div class="value">{{AVG_SEO}}</div>
+                <div class="label">差距: {{SEO_GAP}}</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h2>历史趋势</h2>
+            <canvas id="trendChart" height="300"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <h2>竞品对比</h2>
+            <table id="comparisonTable">
+                <thead>
+                    <tr>
+                        <th>指标</th>
+                        <th>MAREF</th>
+                        {% for comp in COMPETITORS %}
+                        <th>{{comp.name}}</th>
+                        {% endfor %}
+                        <th>竞品平均</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="maref-row">
+                        <td>Performance</td>
+                        <td>{{MAREF_PERF}}</td>
+                        {% for comp in COMPETITORS %}
+                        <td>{{comp.lighthouse.performance}}</td>
+                        {% endfor %}
+                        <td>{{AVG_PERF}}</td>
+                    </tr>
+                    <tr class="maref-row">
+                        <td>SEO</td>
+                        <td>{{MAREF_SEO}}</td>
+                        {% for comp in COMPETITORS %}
+                        <td>{{comp.lighthouse.seo}}</td>
+                        {% endfor %}
+                        <td>{{AVG_SEO}}</td>
+                    </tr>
+                    <tr class="maref-row">
+                        <td>GitHub Stars</td>
+                        <td>{{MAREF_STARS}}</td>
+                        {% for comp in COMPETITORS %}
+                        <td>{{comp.github.stars}}</td>
+                        {% endfor %}
+                        <td>{{AVG_STARS}}</td>
+                    </tr>
+                    <tr class="maref-row">
+                        <td>GitHub Forks</td>
+                        <td>{{MAREF_FORKS}}</td>
+                        {% for comp in COMPETITORS %}
+                        <td>{{comp.github.forks}}</td>
+                        {% endfor %}
+                        <td>{{AVG_FORKS}}</td>
+                    </tr>
+                    <tr class="maref-row">
+                        <td>Open Issues</td>
+                        <td>{{MAREF_ISSUES}}</td>
+                        {% for comp in COMPETITORS %}
+                        <td>{{comp.github.issues}}</td>
+                        {% endfor %}
+                        <td>{{AVG_ISSUES}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="chart-container">
+            <h2>关键页面状态</h2>
+            <div class="metrics-grid">
+                {% for page, code in MAREF_PAGES.items() %}
+                <div class="metric">
+                    <div class="name">{{page}}</div>
+                    <div class="val {% if code == 200 %}good{% elif code == 301 %}warn{% else %}bad{% endif %}">{{code}}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="footer">
+            数据来源: Lighthouse CI (每周一) + GitHub API | 自动更新 | MAREF 开源治理框架
+        </div>
+    </div>
+    
+    <script>
+        const trendData = {{TREND_DATA}};
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: trendData.dates,
+                datasets: [
+                    {
+                        label: 'MAREF Performance',
+                        data: trendData.maref_performance,
+                        borderColor: '#d4a843',
+                        backgroundColor: 'rgba(212, 168, 67, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'MAREF SEO',
+                        data: trendData.maref_seo,
+                        borderColor: '#4ade80',
+                        backgroundColor: 'rgba(74, 222, 128, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: '竞品平均 Performance',
+                        data: trendData.avg_performance,
+                        borderColor: '#fbbf24',
+                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                        tension: 0.3,
+                        fill: true,
+                        borderDash: [5, 5]
+                    },
+                    {
+                        label: '竞品平均 SEO',
+                        data: trendData.avg_seo,
+                        borderColor: '#60a5fa',
+                        backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                        tension: 0.3,
+                        fill: true,
+                        borderDash: [5, 5]
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#aaa', font: { size: 12 } } },
+                    tooltip: { backgroundColor: '#1a1a1a', titleColor: '#fff', bodyColor: '#e8e8e8' }
+                },
+                scales: {
+                    x: { grid: { color: '#2a2a2a' }, ticks: { color: '#888', font: { size: 11 } } },
+                    y: { grid: { color: '#2a2a2a' }, ticks: { color: '#888', font: { size: 11 } }, min: 0, max: 100 }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+</html>

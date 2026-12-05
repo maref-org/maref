@@ -1,0 +1,84 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="Proving Agents Converge: Lyapunov Stability for Recursive Self-Evolution"
+  description="Self-evolving agents need a brake. MAREF uses a Lyapunov-style stability function to prove — not hope — that defense improves round over round: FNR down 60%, FPR down 66.7%, with automatic saturation detection at round ~175."
+  date="2026-08-15"
+  author="MAREF Engineering"
+  tags={["Lyapunov", "convergence", "self-evolution", "formal methods", "TLA+"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  Recursive self-evolution is the most powerful — and the most dangerous — idea in agent governance. Let a system improve its own defenses and it can get better every round. But let it improve without a brake and it can oscillate, over-fit, or diverge entirely. MAREF's answer is borrowed from control theory: a <strong>Lyapunov-style stability function</strong> that makes convergence a monitored property, not a wish.
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  This is the third post in a series drawn from the <a href="/en/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF technical whitepaper</a> and the <a href="/en/whitepaper/convergence/" class="text-brand-accent-blue hover:underline">Convergence Whitepaper</a>.
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Self-Evolution Needs a Brake</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The naive approach to self-evolution is: update the policy, measure, repeat. The failure mode isn't theoretical — a policy that optimizes one metric can silently degrade another. Error rate drops while false positives explode. The system looks like it's improving while it's actually destabilizing.
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  MAREF models the system state as a vector of the metrics that actually matter: <span style="font-family: var(--font-family-code);">S<sub>t</sub> = (FNR<sub>t</sub>, FPR<sub>t</sub>, E<sub>t</sub>, W<sub>t</sub>, η<sub>t</sub>)</span> — false negatives, false positives, error entropy, policy weights, and learning rate. Then it tracks whether this vector is heading toward a stable basin.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">The Lyapunov Idea</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Control theory's classic stability test uses a Lyapunov candidate function V(S) that is positive everywhere and decreases along the system trajectory. MAREF applies the same shape as a heuristic: a weighted sum of the metrics, <span style="font-family: var(--font-family-code);">V(S<sub>t</sub>) = 2.0·FNR<sub>t</sub> + 1.0·FPR<sub>t</sub> + 0.1·E<sub>t</sub> + 1.0·KL(W<sub>t</sub> ‖ W*)</span>, where KL measures policy drift from the target distribution.
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The formal claim, from the convergence whitepaper: with a learning rate η<sub>t</sub> ≤ 0.005, the policy trajectory forms a contraction mapping toward W*, converging to a stable basin within O(1/ε) rounds. Two safety layers — the CircuitBreaker and the OscillationFixLoop — sit beneath the update step to prevent divergence. It's the difference between "we believe it converges" and "there is a Lyapunov function that says the error metric is going down."
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">The 200-Round Numbers</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Reproducible from the public benchmark suite. Over 200 evolution rounds:
+</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-sm border-collapse" style="border: 1px solid var(--color-brand-border);">
+    <thead>
+      <tr>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Metric</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Initial</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Final</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">Improvement</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">FNR</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.10</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.04</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">−60%</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">FPR</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.06</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.02</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">−66.7%</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">KL Drift</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.02</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.005</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">−75%</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">Saturation</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">—</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">Round ~175</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">Auto-pause</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Saturation Detection: When to Stop Improving</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  Knowing when to <em>stop</em> is as important as knowing how to improve. MAREF detects saturation when <span style="font-family: var(--font-family-code);">|gain<sub>t</sub>| &lt; 0.003</span> for five consecutive windows, and auto-pauses evolution to prevent over-optimization. The system keeps the gains it has earned instead of grinding into a worse local optimum. The convergence whitepaper reports the same saturation point around round 175 across runs, with a Pareto-frontier analysis showing the trade-off surface between accuracy and safety.
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Monitored, Not Assumed</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  The difference between MAREF's self-evolution and a naive loop is the difference between "we hope it's getting better" and "there's a stability function, a convergence theorem, and 200 rounds of reproducible data." The Lyapunov-style monitoring is runtime telemetry — you can watch the indicator in <span style="font-family: var(--font-family-code);">maref status</span> — and the full proof sketch, empirical tables, and TLA+ checks are in the <a href="/en/whitepaper/convergence/" class="text-brand-accent-blue hover:underline">Convergence Whitepaper</a>. Watch the concept in 40 seconds in <a href="/en/video/#shorts" class="text-brand-accent-blue hover:underline">E09: Self-Evolving Defense</a>.
+</p>
+
+<div class="glass-card my-10 p-6">
+  <h3 class="text-lg font-semibold text-brand-text-primary mb-2">Watch convergence yourself.</h3>
+  <p class="text-sm text-brand-text-secondary mb-4">
+    Install MAREF, run the demo, and watch the stability indicator in real time. Open source, Apache 2.0, no GPU.
+  </p>
+  <a href="/en/docs/quickstart/" class="inline-block rounded-lg px-5 py-2.5 text-sm font-semibold" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+    Deploy MAREF in 5 minutes →
+  </a>
+</div>
+
+</BlogLayout>

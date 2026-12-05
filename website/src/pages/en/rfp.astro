@@ -1,0 +1,281 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "Enterprise RFP: AI Agent Governance Framework Selection";
+const description = "A structured RFP evaluation framework for enterprise procurement of AI agent governance solutions — criteria, scoring, and how MAREF maps to each requirement.";
+const canonical = "/en/rfp";
+
+const dimensions = [
+  {
+    id: "security",
+    name: "Security Governance",
+    description: "How does the framework prevent agents from executing unauthorized actions? Can it enforce least-privilege permissions across multiple agent frameworks, and can it stop an agent mid-run before it does damage?",
+    score: 5,
+    scoreLabel: "Production-grade",
+    rubric: [
+      { level: 1, text: "No permission system; agents can call any tool or API without restriction." },
+      { level: 3, text: "Basic role-based access control, but no per-tool or per-action granularity. No runtime sandboxing." },
+      { level: 5, text: "Per-agent least-privilege permissions, tool-level allow/deny, runtime sandbox isolation, and circuit breakers that stop out-of-control agents mid-execution." },
+    ],
+    mar: "MAREF provides a 4-tier sandbox mode (READ_ONLY → WORKSPACE_WRITE → DANGER_FULL), per-agent identity badges, tool-call governance with allow/deny policies, and circuit breakers that detect and halt destructive action sequences. The TrustBoundaryManager enforces isolation across frameworks.",
+  },
+  {
+    id: "compliance",
+    name: "Compliance & Audit",
+    description: "Can the framework produce a defensible audit trail that would survive a regulatory investigation? Does it map to known compliance frameworks (EU AI Act, GB/T, ISO 27001)?",
+    score: 5,
+    scoreLabel: "Audit-ready",
+    rubric: [
+      { level: 1, text: "No audit trail. Agent actions are not recorded or are ephemeral." },
+      { level: 3, text: "Basic text logs exist, but they can be silently altered. No cryptographic integrity protection. No identity binding." },
+      { level: 5, text: "Tamper-evident audit chain with per-action cryptographic signatures. Offline verification on customer infrastructure. Retention aligned with regulatory requirements. Compliance framework mapping." },
+    ],
+    mar: "Every action is Ed25519-signed and Merkle-linked into a tamper-evident chain. The offline verification CLI can prove integrity on your own infrastructure without shipping data to a third party. Log retention is aligned with the 6-month EU AI Act requirement. SM2/SM3/SM4-GCM support is available for Chinese domestic compliance. Human review lanes keep high-risk decisions supervised.",
+  },
+  {
+    id: "formal-verification",
+    name: "Formal Verification",
+    description: "Does the framework provide machine-checked guarantees about its safety properties? Can invariants be proven rather than just tested?",
+    score: 3,
+    scoreLabel: "Invariant enforcement",
+    rubric: [
+      { level: 1, text: "No verification. Safety relies entirely on manual review." },
+      { level: 3, text: "Runtime invariant enforcement and snapshot-based regression testing that catches safety regressions automatically." },
+      { level: 5, text: "Full TLA+ or similar model checking with formal proofs of safety invariants. Properties are proven, not just tested." },
+    ],
+    mar: "MAREF enforces the model-visible⟺logged invariant (every model-visible action must be logged; every logged action must be model-visible) at runtime via the LoggabilityChecker. Keyless snapshot replay provides machine-checked regression testing of governance behavior. Full TLA+ model checking is on the roadmap.",
+  },
+  {
+    id: "cryptography",
+    name: "Cryptography Capabilities",
+    description: "What cryptographic primitives are supported for signing, hashing, and encryption? Are domestic standards supported for deployments in regulated markets?",
+    score: 5,
+    scoreLabel: "Full suite",
+    rubric: [
+      { level: 1, text: "No cryptographic protection. Audit data is plaintext." },
+      { level: 3, text: "Basic hashing (SHA-256) and a single signing algorithm. No encryption support." },
+      { level: 5, text: "Multiple signing algorithms, hashing options, and authenticated encryption. Support for international and domestic cryptographic standards (SM2, SM3, SM4-GCM)." },
+    ],
+    mar: "MAREF supports Ed25519 for signing, and the full SM-family suite (SM2 for signatures, SM3 for hashing, SM4-GCM for authenticated encryption) per GB/T 32918, GB/T 32905, and GB/T 32907. All cryptographic operations are available in pure Python with no native library dependencies.",
+  },
+  {
+    id: "integration",
+    name: "Integration Capabilities",
+    description: "Can the framework integrate with existing agent ecosystems via open protocols, or does it require replacing existing infrastructure?",
+    score: 4,
+    scoreLabel: "MCP-native",
+    rubric: [
+      { level: 1, text: "Proprietary API only. Agents must be rewritten to use the framework." },
+      { level: 3, text: "REST API available but no standard protocol support. Integration requires custom adapters." },
+      { level: 5, text: "Open protocol support (MCP, A2A). Framework-agnostic — works with any agent framework without replacement." },
+    ],
+    mar: "MAREF is MCP-native, exposing multiple MCP servers (governance, memory, capability registry) that any MCP-compatible agent can use. Adapter-based connectors allow integration with LangGraph, CrewAI, AutoGen, and custom agents. A2A protocol support is planned. No framework lock-in.",
+  },
+  {
+    id: "cost",
+    name: "Operational Cost",
+    description: "What are the infrastructure requirements and total cost of ownership? Can the framework run in constrained environments?",
+    score: 5,
+    scoreLabel: "Lightweight",
+    rubric: [
+      { level: 1, text: "Requires GPU cluster, dedicated database, and expensive infrastructure." },
+      { level: 3, text: "Moderate server requirements. May need a database or external dependencies." },
+      { level: 5, text: "No GPU required. Pure Python. No external database. Runs on a $5 VPS. Minimal ongoing maintenance." },
+    ],
+    mar: "MAREF is pure Python with no GPU requirement, no external database, and no proprietary infrastructure. It runs on a $5 VPS. The entire framework can be installed via pip and self-hosted with zero licensing cost.",
+  },
+  {
+    id: "open-source",
+    name: "Open Source & Community",
+    description: "Is the source code available for independent security review? Can the solution be forked and self-hosted without vendor lock-in?",
+    score: 4,
+    scoreLabel: "Apache 2.0",
+    rubric: [
+      { level: 1, text: "Closed source. No code access. Full vendor lock-in." },
+      { level: 3, text: "Source available but with restrictive license. Forking and redistribution are limited." },
+      { level: 5, text: "Truly open source (Apache 2.0, MIT, or BSD). Full source on GitHub. Forkable, self-hostable, auditable. Active community with regular releases." },
+    ],
+    mar: "MAREF is Apache 2.0 licensed, with full source on GitHub at github.com/maref-org/maref. The code is auditable, forkable, and self-hostable without any licensing fees. The community is young but growing, with regular releases and security disclosures.",
+  },
+];
+
+const questions = [
+  {
+    dimension: "Security Governance",
+    q: "Q1: How does the framework enforce least-privilege permissions for agents? Can permissions be scoped to individual tools, data sources, or actions?",
+  },
+  {
+    dimension: "Security Governance",
+    q: "Q2: What runtime isolation mechanisms prevent an agent from escaping its sandbox or performing unauthorized system calls?",
+  },
+  {
+    dimension: "Security Governance",
+    q: "Q3: Can the framework detect and stop an agent before it performs a destructive action? What circuit-breaking mechanisms exist, and what is the response time?",
+  },
+  {
+    dimension: "Compliance & Audit",
+    q: "Q4: Is every agent action bound to a unique, auditable identity? How is identity enforced and verified?",
+  },
+  {
+    dimension: "Compliance & Audit",
+    q: "Q5: How is the audit trail protected against tampering? What cryptographic mechanisms are used — signatures, hash chains, or both?",
+  },
+  {
+    dimension: "Compliance & Audit",
+    q: "Q6: What log retention durations are supported? Can the solution meet regulatory retention requirements (6 months, 1 year, or longer) without custom development?",
+  },
+  {
+    dimension: "Formal Verification",
+    q: "Q7: What formal verification or invariant guarantees does the framework provide? Can safety properties be checked automatically at deployment time?",
+  },
+  {
+    dimension: "Formal Verification",
+    q: "Q8: Is there a way to verify the integrity of the audit trail offline, without contacting vendor infrastructure or external services?",
+  },
+  {
+    dimension: "Cryptography",
+    q: "Q9: Which cryptographic algorithms are supported for signing, hashing, and encryption? Are domestic cryptographic standards (SM2, SM3, SM4-GCM) supported?",
+  },
+  {
+    dimension: "Cryptography",
+    q: "Q10: Can the solution operate in a zero-trust or air-gapped environment without phoning home?",
+  },
+  {
+    dimension: "Integration",
+    q: "Q11: Does the framework integrate via open protocols (MCP, A2A) or does it require a proprietary API?",
+  },
+  {
+    dimension: "Integration",
+    q: "Q12: Can it operate alongside existing agent frameworks (LangGraph, CrewAI, AutoGen, etc.) without requiring them to be replaced?",
+  },
+  {
+    dimension: "Cost & Operations",
+    q: "Q13: What are the minimum infrastructure requirements — GPU, memory, storage, OS, database dependencies?",
+  },
+  {
+    dimension: "Cost & Operations",
+    q: "Q14: What is the total cost of ownership over 3 years, including licensing, infrastructure, and ongoing maintenance?",
+  },
+  {
+    dimension: "Open Source",
+    q: "Q15: Is the source code available for independent security review? Under what license? Can it be forked and self-hosted without vendor lock-in?",
+  },
+];
+
+const comparisons = [
+  { criterion: "Security governance", mar: "Production-grade, per-agent sandbox, circuit breakers — deployed in minutes", selfBuilt: "You own every bug; months of engineering to reach production parity", noAction: "No controls in place; incidents discovered late or by customers" },
+  { criterion: "Compliance & audit", mar: "Tamper-evident chain, EU AI Act aligned, offline verification CLI", selfBuilt: "Months of engineering; regulatory tracking is a permanent treadmill", noAction: "Non-compliant; audit failure is a matter of time" },
+  { criterion: "Formal verification", mar: "Runtime invariant enforcement + snapshot golden regression", selfBuilt: "Rarely built — verification is deprioritized vs. features", noAction: "None" },
+  { criterion: "Cryptography", mar: "Ed25519 + SM2/SM3/SM4-GCM, pure Python, no native deps", selfBuilt: "High risk of subtle crypto bugs; audit is expensive", noAction: "N/A" },
+  { criterion: "Integration", mar: "MCP-native, framework-agnostic, adapter-based connectors", selfBuilt: "Bespoke glue code per framework; each integration is a project", noAction: "N/A" },
+  { criterion: "Time to value", mar: "Days — pip install and configure", selfBuilt: "6–18 months for production-grade governance", noAction: "Never" },
+  { criterion: "Maintenance", mar: "Community contributions + self-hosted control", selfBuilt: "Full ownership; no upstream patches for vulnerabilities", noAction: "N/A" },
+  { criterion: "License cost", mar: "$0 — Apache 2.0", selfBuilt: "Engineering salaries (typically $200k+/year per engineer)", noAction: "$0 until the first incident" },
+  { criterion: "Infrastructure", mar: "$5 VPS, pure Python, no external database", selfBuilt: "Variable — often grows with complexity", noAction: "N/A" },
+];
+---
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 800px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      Enterprise RFP:<br />
+      <span class="text-brand-accent-blue">AI Agent Governance Framework Selection</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">
+      A structured evaluation framework for enterprise procurement teams evaluating AI agent governance solutions. Seven dimensions, objective scoring criteria, and a ready-to-use RFP question template.
+    </p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Why a Structured Evaluation</h2>
+      <p class="text-brand-text-secondary mb-4">
+        Agent governance is not a feature you bolt on — it's a system-level capability that touches security, compliance, operations, and architecture. Without a structured evaluation, procurement teams risk comparing apples to oranges: one vendor's "audit log" is a text file, another's is a cryptographically signed chain.
+      </p>
+      <p class="text-brand-text-secondary mb-4">
+        This framework defines seven evaluation dimensions, each with a 1–5 scoring rubric anchored to objective criteria. Use it to:
+      </p>
+      <ul class="list-disc pl-6 text-brand-text-secondary space-y-2">
+        <li>Compare solutions side-by-side on the same dimensions</li>
+        <li>Identify gaps between vendor claims and actual capabilities</li>
+        <li>Generate a defensible, documented procurement decision</li>
+      </ul>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">The 7 Evaluation Dimensions</h2>
+      <p class="text-brand-text-secondary mb-8">Each dimension is scored 1 (worst) to 5 (best). MAREF's self-assessment is included as a baseline for your evaluation.</p>
+
+      {dimensions.map((d) => (
+        <div class="mb-12 pb-8" style="border-bottom: 1px solid rgba(201, 168, 76, 0.15);">
+          <div class="flex items-baseline justify-between mb-2">
+            <h3 class="text-xl font-bold text-snow-sheet">{d.name}</h3>
+            <span class="shrink-0 ml-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold" style="background-color: rgba(201, 168, 76, 0.15); color: var(--color-brand-accent-cyan);">
+              MAREF: {d.score}/{d.scoreLabel}
+            </span>
+          </div>
+          <p class="text-brand-text-secondary mb-4">{d.description}</p>
+
+          <details class="mb-4 text-sm">
+            <summary class="text-fog-veil cursor-pointer hover:text-snow-sheet transition-colors">Scoring rubric</summary>
+            <ul class="mt-3 space-y-2 pl-4 text-brand-text-secondary">
+              {d.rubric.map((r) => (
+                <li><strong class="text-snow-sheet">{r.level}:</strong> {r.text}</li>
+              ))}
+            </ul>
+          </details>
+
+          <div class="p-4 rounded-lg text-sm" style="background-color: rgba(201, 168, 76, 0.06); border: 1px solid rgba(201, 168, 76, 0.2);">
+            <strong class="text-brand-accent-cyan">MAREF:</strong>
+            <span class="text-brand-text-secondary"> {d.mar}</span>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">RFP Question Template</h2>
+      <p class="text-brand-text-secondary mb-6">Include these 15 questions in your RFP to surface vendor capabilities across all seven dimensions.</p>
+
+      {questions.map((q) => (
+        <div class="mb-4 p-4 rounded-lg" style="background-color: rgba(201, 168, 76, 0.04); border: 1px solid rgba(201, 168, 76, 0.1);">
+          <p class="text-sm text-fog-veil mb-1 uppercase tracking-wider">{q.dimension}</p>
+          <p class="text-brand-text-secondary">{q.q}</p>
+        </div>
+      ))}
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">Comparison: MAREF vs. Self-Built vs. No Action</h2>
+      <p class="text-brand-text-secondary mb-6">How the three approaches compare across the criteria that matter to enterprise procurement.</p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20">Criterion</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">Self-Built</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">No Action</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            {comparisons.map((c) => (
+              <tr>
+                <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet font-medium">{c.criterion}</td>
+                <td class="py-3 pr-4 border-b border-fog-veil/10">{c.mar}</td>
+                <td class="py-3 pr-4 border-b border-fog-veil/10">{c.selfBuilt}</td>
+                <td class="py-3 pr-4 border-b border-fog-veil/10">{c.noAction}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+    <Footer {locale} />
+</BaseLayout>

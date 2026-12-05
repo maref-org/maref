@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
+
+const title = "The ROI of Agent Governance";
+const description = "A framework for quantifying what an ungoverned agent fleet costs your organization — incidents, compliance, remediation, and trust. No invented numbers; the input costs are yours to fill in.";
+const canonical = "/en/roi";
+---
+
+<BaseLayout {title} {description} {canonical}>
+<NavBar locale="en" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 720px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      The ROI of <span class="text-brand-accent-blue">governance.</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">A framework for costing ungoverned agents — the inputs are yours, because your blast radius is yours.</p>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Start with the base rate</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        AvePoint's State of AI 2026 report (Osterman Research) found <strong>88.4% of organizations had already experienced an AI agent security incident</strong>. If you run agents at any scale, the question is not whether you'll have an incident — it's how many, and how much each one costs you.
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        Governance doesn't eliminate risk. It converts <em>unquantified</em> risk into <em>measured, bounded, attributable</em> risk. That conversion is what the ROI calculation below prices.
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">The cost side: what ungoverned agents cost</h2>
+      <div class="glass-card overflow-x-auto my-6">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-brand-text-muted">
+              <th class="p-3 border-b border-brand-border">Cost dimension</th>
+              <th class="p-3 border-b border-brand-border">What to count</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="p-3 border-b border-brand-border">Incident response</td>
+              <td class="p-3 border-b border-brand-border">Engineering hours per containment × incidents per year. Ungoverned agents extend both.</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">Data exposure</td>
+              <td class="p-3 border-b border-brand-border">Records leaked × breach cost per record, plus notification and credit-monitoring obligations.</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">Compliance</td>
+              <td class="p-3 border-b border-brand-border">Audit findings, failed certifications, and the engineering time to prove "who did what."</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">Remediation &amp; rework</td>
+              <td class="p-3 border-b border-brand-border">Rolling back bad agent actions, rebuilding corrupted state, restoring from backups.</td>
+            </tr>
+            <tr>
+              <td class="p-3 border-b border-brand-border">Trust &amp; velocity</td>
+              <td class="p-3 border-b border-brand-border">The slower approvals, the frozen deployments, the human reviewers rubber-stamping because they can't audit — that's a tax on every feature.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">The benefit side: what governance buys</h2>
+      <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
+        <li><strong>Prevention</strong> — the policy decision tree and safety gates block the incident before it happens. The first dollar saved is the incident that never occurs.</li>
+        <li><strong>Attribution</strong> — every decision is Ed25519-signed per agent. "Which agent did this?" becomes a query, not an investigation. That alone compresses incident-response hours.</li>
+        <li><strong>Audit-readiness</strong> — a tamper-evident audit trail means compliance questions get answers in minutes, not weeks.</li>
+        <li><strong>Faster safe velocity</strong> — when blast radius is bounded and rollback is atomic, teams can ship agents they'd otherwise be afraid to.</li>
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">A framework, not a magic number</h2>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        We deliberately don't publish a single "average ROI" figure. Your blast radius, your tooling, your headcount, your compliance burden — they're all different. The honest model is: <strong>governance cost ≈ marginal; ungoverned-agent cost ≈ your own incidents.</strong>
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+        MAREF itself is Apache-2.0 open source and runs in a few hundred MB — the implementation cost is engineering time, not license fees. You can measure the delta on your own workload with our
+        <a href="/en/blog/performance-benchmarks-are-public/" class="text-brand-accent-blue hover:underline">public, reproducible benchmarks</a>.
+      </p>
+      <p class="text-base text-brand-text-secondary leading-relaxed">
+        If you'd like help building the model for your specific stack, we'll walk it through with you — with your numbers, not ours.
+      </p>
+    </section>
+
+    <section class="glass-card mb-12 p-6">
+      <h2 class="text-2xl font-bold tracking-tight mb-4">Build your own model</h2>
+      <p class="text-brand-text-secondary mb-6">
+        Contact us and we'll work through your cost dimensions together. No sales deck required.
+      </p>
+      <a href="mailto:admin@maref.cc?subject=ROI%20Model" class="inline-block py-3 px-6 rounded-lg font-medium text-white transition-colors" style="background-color: var(--color-brand-accent-blue);">Contact us</a>
+    </section>
+  </main>
+
+  <Footer {locale} />
+</BaseLayout>

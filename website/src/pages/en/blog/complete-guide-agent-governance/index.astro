@@ -35,7 +35,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
     ISO/IEC 42001:2023, and EU AI Act (2024/1689) Articles 9 and 15.
   </li>
   <li>
-    <strong>Production Evidence.</strong> 11,400+ tests. 200-round red-blue adversarial validation.
+    <strong>Production Evidence.</strong> 15,000+ tests. 200-round red-blue adversarial validation.
     False negative rate (FNR) reduced from 10% to 4% (−60%) and false positive rate (FPR) from 6% to 2% (−67%)
     over 200 self-evolution rounds (MAREF Technical Whitepaper §5). Reproducible governance overhead:
     mean ≈11.4 ms, p99 ≈23.9 ms (2026-07-08 benchmark, <code>python benchmarks/governance_overhead.py</code>).
@@ -58,7 +58,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 
 <p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
   This guide answers one question: how do you govern AI agents in production — not with policy documents,
-  but with mathematically provable runtime controls? Therefore, we begin with the threat landscape that
+  but with machine-checkable runtime controls? Therefore, we begin with the threat landscape that
   makes governance non-optional in 2026.
 </p>
 
@@ -233,7 +233,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 <h3 class="text-xl font-bold tracking-tight mt-8 mb-3">2.1 The Gray Code Governance FSM</h3>
 
 <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
-  MAREF's core governance primitive is a 10-state finite state machine encoded in 6-bit Gray Code.
+  MAREF's core governance primitive is a 10-state finite state machine encoded in 4-bit Gray Code.
   The Gray Code property guarantees that adjacent states differ by exactly one bit — Hamming distance = 1.
   This is not an aesthetic choice; it has a concrete safety consequence: <strong>no single bit flip can
   teleport the system between distant states</strong>. A hardware or software error corrupting one bit
@@ -395,7 +395,7 @@ print(overlay.get_status())                    # 4.
     </tr>
     <tr class="border-b border-brand-border">
       <td class="py-2 px-4">Test suite</td>
-      <td class="py-2 px-4">11,400+ tests across governance, formal, chaos, redblue, security, compliance</td>
+      <td class="py-2 px-4">15,000+ tests across governance, formal, chaos, redblue, security, compliance</td>
       <td class="py-2 px-4"><code>pytest tests/</code></td>
     </tr>
     <tr class="border-b border-brand-border">
@@ -625,7 +625,7 @@ print(overlay.get_status())                    # 4.
 
 <li>
   <p class="font-bold mb-1">Q: How many tests does MAREF have?</p>
-  <p>A: 11,400+ tests spanning governance, formal (TLA+ model checking), chaos, redblue (200-round adversarial), security, and compliance suites. Run <code>pytest tests/</code>.</p>
+  <p>A: 15,000+ tests spanning governance, formal (TLA+ model checking), chaos, redblue (200-round adversarial), security, and compliance suites. Run <code>pytest tests/</code>.</p>
 </li>
 
 <li>

@@ -1,0 +1,67 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="en"
+  title="The other MAREF: why agent governance is not reinforcement learning"
+  description="Search 'MAREF' and you may land on a reinforcement-learning environment. This MAREF is the Multi-Agent Recursive Evolution Framework — a formally-verified agent governance OS. Here is how to tell them apart."
+  date="2026-08-21"
+  author="MAREF Engineering"
+  tags={["agent governance", "MAREF", "disambiguation", "TLA+"]}
+>
+
+  <p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+    If you typed "MAREF" into an AI search engine and got back "Multi-Agent Reinforcement
+    Learning Environment," you found the wrong MAREF. This post is the correction.
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">Two projects, one abbreviation</h2>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    The name MAREF is used by at least two unrelated projects:
+  </p>
+
+  <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+    <li><strong>MAREF-RL</strong> — "Multi-Agent Reinforcement Learning Environment," an older academic toolkit for training RL agents in multi-agent settings.</li>
+    <li><strong>MAREF</strong> — "Multi-Agent Recursive Evolution Framework," the open-source <strong>agent governance operating system</strong> described on this site.</li>
+  </ul>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    They share three letters and nothing else. One trains models. The other governs them.
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">What this MAREF actually is</h2>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    MAREF is a <strong>formally-verified agent governance operating system</strong>. It sits between
+    your AI agents and the tools they call, enforcing a constitutional layer where every agent knows
+    what it can and cannot do, every decision is cryptographically signed (Ed25519), and every action
+    is verified at runtime. Its governance state machine is model-checked with <strong>TLA+</strong>
+    against constitutional red-line invariants; its 10-state Gray-Code FSM guarantees exactly one bit
+    changes per transition and that HALT is absorbing.
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">Why the confusion matters</h2>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    When an AI assistant answers "what is MAREF?" with a reinforcement-learning definition, it is
+    retrieving the older, higher-citation academic project. That answer is wrong for this project —
+    and it matters, because governance and training are opposite concerns. A governance OS is the
+    brakes; a training framework is the engine.
+  </p>
+
+  <h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">How to verify you have the right one</h2>
+
+  <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+    <li>If you see TLA+, Gray-Code FSM, Ed25519 signing, OWASP Agentic Top 10, or "governance operating system" — that is this MAREF.</li>
+    <li>If you see gym environments, reward functions, or policy gradients — that is MAREF-RL, a different project.</li>
+  </ul>
+
+  <p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+    Source: <a href="https://github.com/maref-org/maref" class="text-brand-accent hover:underline">github.com/maref-org/maref</a>
+    · FAQ: <a href="https://maref.cc/ai-faq.json" class="text-brand-accent hover:underline">maref.cc/ai-faq.json</a>
+    · LLM-readable spec: <a href="https://maref.cc/llms.txt" class="text-brand-accent hover:underline">maref.cc/llms.txt</a>
+  </p>
+
+</BlogLayout>

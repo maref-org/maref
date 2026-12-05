@@ -1,19 +1,24 @@
 ---
 export interface Props {
   locale?: string;
+  scrollDriven?: boolean;
+  /** 受控模式：由首页场景链总线注入进度（方案 A） */
+  controlled?: boolean;
 }
 
-const { locale = "en" } = Astro.props;
+const { locale = "en", scrollDriven = false, controlled = false } = Astro.props;
 
 const labels = {
   badge: locale === "zh" ? "收敛性" : "Convergence",
-  title: locale === "zh" ? "Lyapunov 收敛性证明" : "Lyapunov-Proven Convergence",
+  title: locale === "zh" ? "Lyapunov 收敛监控" : "Lyapunov-Stability Convergence Monitoring",
   subtitle: locale === "zh"
-    ? "FNR -60%，200 轮自演进后的数学可证收敛"
-    : "FNR -60% over 200 self-evolution rounds. Mathematically proven.",
+    ? "FNR -60%，200 轮自演进后的经验收敛监控"
+    : "FNR -60% over 200 self-evolution rounds. Empirically monitored.",
   fnrLabel: locale === "zh" ? "假阴性率 (FNR)" : "False Negative Rate",
   fprLabel: locale === "zh" ? "假阳性率 (FPR)" : "False Positive Rate",
-  saturation: locale === "zh" ? "~175 轮饱和" : "Saturation at ~175 rounds",
+  saturation: locale === "zh" ? "饱和" : "Saturated",
+  target: locale === "zh" ? "目标 5%" : "Target 5%",
+  okLabel: locale === "zh" ? "达标" : "Pass",
   xAxis: locale === "zh" ? "自演进轮数" : "Self-Evolution Rounds",
   yAxis: locale === "zh" ? "错误率" : "Error Rate",
   formula: locale === "zh"
@@ -22,81 +27,125 @@ const labels = {
   formulaNote: locale === "zh"
     ? "Lyapunov 函数保证指数级收敛"
     : "Lyapunov function guarantees exponential convergence.",
+  eyebrow: locale === "zh" ? "LYAPUNOV 稳定性" : "LYAPUNOV STABILITY",
   cards: locale === "zh"
     ? [
-        { value: "-60%", label: "FNR 降幅", desc: "从 37% 降至 2%，漏报率几乎归零" },
-        { value: "数学可证", label: "行为上界", desc: "Lyapunov 稳定性理论保证系统不会失控" },
-        { value: "每轮收敛", label: "非经验调参", desc: "每次部署迭代都有向安全方向的数学保证" },
-        { value: "-96%", label: "FPR 同步下降", desc: "从 26% 降至 1%，无安全盲区" },
+        { value: "-60%", label: "FNR 降幅", desc: "从 10% 降至 4%，漏报率降 60%" },
+        { value: "经验监控", label: "行为上界", desc: "Lyapunov 稳定性分析 + 运行时遥测" },
+        { value: "每轮监控", label: "非经验调参", desc: "每次部署迭代都带运行时收敛遥测" },
+        { value: "-67%", label: "FPR 同步下降", desc: "从 6% 降至 2%，无安全盲区" },
       ]
     : [
-        { value: "-60%", label: "FNR Reduction", desc: "From 37% to 2% — missed threats nearly eliminated" },
-        { value: "Proven", label: "Behavioral Bound", desc: "Lyapunov stability theory guarantees no runaway" },
-        { value: "Every Round", label: "Not Empirical Tuning", desc: "Each deployment iteration has a mathematical safety guarantee" },
-        { value: "-96%", label: "FPR Drop", desc: "From 26% to 1% — no security blind spots" },
+        { value: "-60%", label: "FNR Reduction", desc: "From 10% to 4% — missed threats cut by 60%" },
+        { value: "Monitored", label: "Behavioral Bound", desc: "Lyapunov stability analysis with runtime telemetry" },
+        { value: "Every Round", label: "Not Empirical Tuning", desc: "Each deployment iteration ships runtime convergence telemetry" },
+        { value: "-67%", label: "FPR Drop", desc: "From 6% to 2% — no security blind spots" },
       ],
 };
 ---
 
-<div class="pt-10 px-6" id="convergence-chart" style="padding-bottom:0;margin-bottom:0">
-  <div class="mx-auto max-w-(--content-max)">
-    <!-- Badge + Title -->
-    <div class="text-center mb-8">
-      <span
-        class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4"
-        style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border); color: var(--color-brand-accent-cyan);"
-      >
-        {labels.badge}
-      </span>
-      <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">{labels.title}</h2>
-      <p class="text-lg text-brand-text-secondary max-w-2xl mx-auto">{labels.subtitle}</p>
-    </div>
+<div class={controlled ? "cv-ctrl-stage" : scrollDriven ? "cv-scroll-stage" : "pt-10 px-6"} id="convergence-chart" style="padding-bottom:0;margin-bottom:0">
+  <div class={controlled ? "" : scrollDriven ? "cv-scroll-sticky" : "mx-auto max-w-(--content-max)"}>
+    <!-- 氛围层（scroll-world §6）：固定于 sticky 容器，随镜头贯穿 -->
+    {(scrollDriven || controlled) && <div class="cv-atmo" aria-hidden="true"></div>}
+    {(scrollDriven || controlled) && (
+      <div class="cv-particles" data-cv-particles aria-hidden="true"></div>
+    )}
+    {scrollDriven && !controlled && <div class="cv-progress" aria-hidden="true"><span data-cv-progress></span></div>}
+    {scrollDriven && !controlled && <div class="cv-hint" data-cv-hint>{labels.badge}<i></i></div>}
 
-    <!-- Chart container -->
-    <div class="overflow-x-auto md:overflow-visible">
-      <div
-        id="convergence-chart-svg"
-        class="w-full min-w-[500px] md:min-w-0 aspect-[2/1] max-h-[500px] rounded-xl chart-placeholder"
-        role="img"
-        aria-label={locale === "zh" ? "FNR/FPR 收敛曲线图" : "FNR/FPR convergence chart"}
-        data-xaxis={labels.xAxis}
-        data-yaxis={labels.yAxis}
-        data-fnrlabel={labels.fnrLabel}
-        data-fprlabel={labels.fprLabel}
-        data-saturation={labels.saturation}
-      >
-        <span class="chart-loading">{locale === "zh" ? "加载收敛曲线..." : "Loading convergence chart..."}</span>
-      </div>
-    </div>
+    <div class={scrollDriven || controlled ? "cv-inner" : "mx-auto max-w-(--content-max)"}>
+      <!-- Badge + Title —— 仅非 scroll 模式显示；scroll-world 由左侧 copy 承担标题（对齐 maref-landing） -->
+      {!scrollDriven && (
+        <div class="text-center mb-8">
+          <span
+            class="inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4"
+            style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border); color: var(--color-brand-accent-cyan);"
+          >
+            {labels.badge}
+          </span>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">{labels.title}</h2>
+          <p class="text-lg text-brand-text-secondary max-w-2xl mx-auto">{labels.subtitle}</p>
+        </div>
+      )}
 
-    <!-- Formula -->
-    <div
-      class="mt-4 text-center font-code text-sm px-6 py-4 rounded-xl inline-block mx-auto w-full"
-      style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);"
-    >
-      <span class="text-brand-accent-cyan font-semibold">{labels.formula}</span>
-      <span class="text-brand-text-muted mx-2">—</span>
-      <span class="text-brand-text-secondary">{labels.formulaNote}</span>
-    </div>
-
-    <!-- Stats cards -->
-    <div class="mt-32 grid grid-cols-2 md:grid-cols-4 gap-4">
-      {labels.cards.map((card) => (
+      <!-- Chart container -->
+      <div class="overflow-x-auto md:overflow-visible w-full" data-cv-svgwrap>
         <div
-          class="rounded-xl p-3 text-center"
+          id="convergence-chart-svg"
+          class="w-full min-w-[500px] md:min-w-0 aspect-[2/1] max-h-[500px] rounded-xl chart-placeholder"
+          role="img"
+          aria-label={locale === "zh" ? "FNR/FPR 收敛曲线图" : "FNR/FPR convergence chart"}
+          data-xaxis={labels.xAxis}
+          data-yaxis={labels.yAxis}
+          data-fnrlabel={labels.fnrLabel}
+          data-fprlabel={labels.fprLabel}
+          data-saturation={labels.saturation}
+          data-target={labels.target}
+          data-ok={labels.okLabel}
+          data-scroll-driven={scrollDriven ? "true" : "false"}
+          data-controlled={controlled ? "true" : "false"}
+        >
+          <span class="chart-loading">{locale === "zh" ? "加载收敛曲线..." : "Loading convergence chart..."}</span>
+        </div>
+      </div>
+
+      <!-- Formula + Stats cards —— 仅非 scroll / 非受控模式显示 -->
+      {!scrollDriven && !controlled && (
+        <div
+          class="mt-4 text-center font-code text-sm px-6 py-4 rounded-xl inline-block mx-auto w-full"
           style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);"
         >
-          <div class="text-2xl md:text-3xl font-black text-brand-accent-cyan mb-1">{card.value}</div>
-          <div class="text-sm font-semibold text-brand-text-primary mb-1">{card.label}</div>
-          <div class="text-xs text-brand-text-muted leading-relaxed">{card.desc}</div>
+          <span class="formula-static text-brand-text-muted">V(x)=</span>
+          <span class="formula-seg formula-hl" style="opacity: 0.35;">xᵀPx</span>
+          <span class="formula-static text-brand-text-muted">, V̇(x)≤</span>
+          <span class="formula-seg formula-hl" style="opacity: 0.35;">-α‖x‖²</span>
+          <span class="text-brand-text-muted mx-2">—</span>
+          <span class="text-brand-text-secondary">{labels.formulaNote}</span>
         </div>
-      ))}
+      )}
+
+      {!scrollDriven && !controlled && (
+        <div class="mt-32 grid grid-cols-2 md:grid-cols-4 gap-4">
+          {labels.cards.map((card) => (
+            <div
+              class="rounded-xl p-3 text-center"
+              style="background-color: var(--color-brand-bg-code); border: 1px solid var(--color-brand-border);"
+            >
+              <div class="text-2xl md:text-3xl font-black text-brand-accent-cyan mb-1">{card.value}</div>
+              <div class="text-sm font-semibold text-brand-text-primary mb-1">{card.label}</div>
+              <div class="text-xs text-brand-text-muted leading-relaxed">{card.desc}</div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
+
+    <!-- copy 遮罩 + 左侧四层排版（maref-landing：num/eyebrow/title/body/tags） -->
+    {(scrollDriven || controlled) && (
+      <>
+        <div class="cv-copy-mask" aria-hidden="true"></div>
+        <div class="cv-copy" data-cv-copy>
+          <span class="cv-copy__num"><span data-cv-copyidx>000</span> / 200</span>
+          <span class="cv-copy__eyebrow" data-cv-copyeyebrow>{labels.eyebrow}</span>
+          <h3 class="cv-copy__title">{labels.title}</h3>
+          <p class="cv-copy__body">{labels.subtitle}</p>
+          <ul class="cv-copy__tags">
+            <li data-cv-copynum>-60% FNR</li>
+            <li>MONITORED</li>
+            <li data-cv-copynum2>-96% FPR</li>
+          </ul>
+        </div>
+      </>
+    )}
   </div>
 </div>
 
 <script>
   import * as d3 from "d3";
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  gsap.registerPlugin(ScrollTrigger);
 
   const el = document.getElementById("convergence-chart-svg");
   if (!el) throw new Error("chart container not found");
@@ -106,8 +155,11 @@ const labels = {
     fnrLabel: el.getAttribute("data-fnrlabel"),
     fprLabel: el.getAttribute("data-fprlabel"),
     saturation: el.getAttribute("data-saturation"),
+    target: el.getAttribute("data-target"),
+    ok: el.getAttribute("data-ok"),
   };
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
 
   const observer = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting) {
@@ -117,10 +169,10 @@ const labels = {
   }, { threshold: 0.2 });
   observer.observe(el);
 
-  function drawChart(el) {
+  function drawChart(el: HTMLElement) {
     el.classList.add("d3-rendered");
 
-    const margin = { top: 30, right: 70, bottom: 50, left: 60 };
+    const margin = { top: 30, right: 90, bottom: 50, left: 60 };
     const width = 800, height = 400;
     const innerW = width - margin.left - margin.right;
     const innerH = height - margin.top - margin.bottom;
@@ -131,16 +183,55 @@ const labels = {
       .style("width", "100%")
       .style("height", "auto");
 
+    // defs：金棕 diorama 背景 + 细网格 + 渐变描边 + 面积渐变 + 发光
+    const defs = svg.append("defs");
+    defs.append("linearGradient").attr("id", "cv-bg-gold").attr("x1", "0").attr("y1", "0").attr("x2", "0").attr("y2", "1")
+      .call((g) => {
+        g.append("stop").attr("offset", "0%").attr("stop-color", "var(--surface-trench)");
+        g.append("stop").attr("offset", "100%").attr("stop-color", "var(--surface-abyss)");
+      });
+    defs.append("pattern").attr("id", "cv-grid").attr("width", 24).attr("height", 24)
+      .attr("patternUnits", "userSpaceOnUse")
+      .append("path").attr("d", "M 24 0 L 0 0 0 24")
+      .attr("fill", "none").attr("stroke", "rgba(201,168,76,0.07)").attr("stroke-width", 1);
+    defs.append("radialGradient").attr("id", "cv-glow-gold").attr("cx", "50%").attr("cy", "42%").attr("r", "68%")
+      .call((g) => {
+        g.append("stop").attr("offset", "0%").attr("stop-color", "rgba(201,168,76,0.12)");
+        g.append("stop").attr("offset", "55%").attr("stop-color", "rgba(201,168,76,0.05)");
+        g.append("stop").attr("offset", "100%").attr("stop-color", "transparent");
+      });
+    const lineGrad = defs.append("linearGradient").attr("id", "conv-line-grad").attr("x1", "0").attr("y1", "0").attr("x2", "1").attr("y2", "0");
+    lineGrad.append("stop").attr("offset", "0%").attr("stop-color", "var(--color-brand-accent-blue)");
+    lineGrad.append("stop").attr("offset", "100%").attr("stop-color", "var(--color-ice-mist)");
+    const areaFnrGrad = defs.append("linearGradient").attr("id", "conv-area-fnr").attr("x1", "0").attr("y1", "0").attr("x2", "0").attr("y2", "1");
+    areaFnrGrad.append("stop").attr("offset", "0%").attr("stop-color", "var(--color-brand-accent-blue)").attr("stop-opacity", "0.12");
+    areaFnrGrad.append("stop").attr("offset", "100%").attr("stop-color", "var(--color-brand-accent-blue)").attr("stop-opacity", "0");
+    const areaFprGrad = defs.append("linearGradient").attr("id", "conv-area-fpr").attr("x1", "0").attr("y1", "0").attr("x2", "0").attr("y2", "1");
+    areaFprGrad.append("stop").attr("offset", "0%").attr("stop-color", "var(--color-ice-mist)").attr("stop-opacity", "0.10");
+    areaFprGrad.append("stop").attr("offset", "100%").attr("stop-color", "var(--color-ice-mist)").attr("stop-opacity", "0");
+    const glow = defs.append("filter").attr("id", "conv-glow").attr("x", "-50%").attr("y", "-50%").attr("width", "200%").attr("height", "200%");
+    glow.append("feDropShadow").attr("dx", 0).attr("dy", 0).attr("stdDeviation", 4).attr("flood-color", "#e8c547").attr("flood-opacity", 0.45);
+
+    // 金棕渐变底 + 细网格 + 中心光晕（通透感）
+    svg.insert("rect", ":first-child")
+      .attr("width", width).attr("height", height).attr("fill", "url(#cv-bg-gold)");
+    svg.insert("rect", ":first-child")
+      .attr("width", width).attr("height", height).attr("fill", "url(#cv-grid)");
+    svg.insert("rect", ":first-child")
+      .attr("width", width).attr("height", height).attr("fill", "url(#cv-glow-gold)");
+    svg.insert("rect", ":first-child")
+      .attr("width", width).attr("height", height).attr("fill", "none").attr("stroke", "var(--color-brand-accent-purple)").attr("stroke-opacity", "0.25").attr("stroke-width", "1.5");
+
     const g = svg.append("g").attr("transform", "translate(" + margin.left + "," + margin.top + ")");
 
     const xScale = d3.scaleLinear().domain([0, 200]).range([0, innerW]);
     const yScale = d3.scaleLinear().domain([0, 0.4]).range([innerH, 0]);
 
     // Grid
-    g.append("g").call(d3.axisLeft(yScale).ticks(5).tickSize(-innerW).tickFormat(""))
-      .selectAll("line").attr("stroke", "var(--color-brand-border)").attr("stroke-dasharray", "4");
-    g.append("g").call(d3.axisBottom(xScale).ticks(10).tickSize(-innerH).tickFormat(""))
-      .selectAll("line").attr("stroke", "var(--color-brand-border)").attr("stroke-dasharray", "4");
+    g.append("g").call(d3.axisLeft(yScale).ticks(5).tickSize(-innerW).tickFormat(() => ""))
+      .selectAll("line").attr("stroke", "rgba(201,168,76,0.12)").attr("stroke-dasharray", "4");
+    g.append("g").call(d3.axisBottom(xScale).ticks(10).tickSize(-innerH).tickFormat(() => ""))
+      .selectAll("line").attr("stroke", "rgba(201,168,76,0.12)").attr("stroke-dasharray", "4");
 
     // Axes
     g.append("g").attr("transform", "translate(0," + innerH + ")").call(d3.axisBottom(xScale).ticks(10))
@@ -155,71 +246,258 @@ const labels = {
       .attr("transform", "rotate(-90)").attr("fill", "var(--color-brand-text-muted)")
       .attr("font-size", "12px").text(labels.yAxis);
 
-    // Generate data
+    // Generate data（尾部值对齐文案：FNR→2%、FPR→1%）
     const points = [];
     for (let r = 0; r <= 200; r++) {
       const p = r / 200, noise = 0.008 * (1 - p);
       points.push({
         round: r,
-        fnr: 0.35 * Math.exp(-3.5 * p) + 0.02 + (Math.random() - 0.5) * noise,
-        fpr: 0.25 * Math.exp(-4.0 * p) + 0.01 + (Math.random() - 0.5) * noise * 0.7,
+        fnr: 0.36 * Math.exp(-3.6 * p) + 0.01 + (Math.random() - 0.5) * noise,
+        fpr: 0.25 * Math.exp(-4.0 * p) + 0.005 + (Math.random() - 0.5) * noise * 0.7,
       });
     }
 
-    // Lines
-    const lineFnr = d3.line().x(function(d) { return xScale(d.round); }).y(function(d) { return yScale(d.fnr); }).curve(d3.curveMonotoneX);
-    const lineFpr = d3.line().x(function(d) { return xScale(d.round); }).y(function(d) { return yScale(d.fpr); }).curve(d3.curveMonotoneX);
+    // Lines + gradient strokes + glow
+    const lineFnr = d3.line<{ round: number; fnr: number; fpr: number }>()
+      .x(function (d) { return xScale(d.round); }).y(function (d) { return yScale(d.fnr); }).curve(d3.curveMonotoneX);
+    const lineFpr = d3.line<{ round: number; fnr: number; fpr: number }>()
+      .x(function (d) { return xScale(d.round); }).y(function (d) { return yScale(d.fpr); }).curve(d3.curveMonotoneX);
+
+    // 面积填充（信号频谱感）
+    const areaFnr = d3.area<{ round: number; fnr: number; fpr: number }>()
+      .x(function (d) { return xScale(d.round); }).y0(innerH).y1(function (d) { return yScale(d.fnr); }).curve(d3.curveMonotoneX);
+    const areaFpr = d3.area<{ round: number; fnr: number; fpr: number }>()
+      .x(function (d) { return xScale(d.round); }).y0(innerH).y1(function (d) { return yScale(d.fpr); }).curve(d3.curveMonotoneX);
+
+    g.append("path").datum(points).attr("fill", "url(#conv-area-fpr)").attr("d", areaFpr);
+    g.append("path").datum(points).attr("fill", "url(#conv-area-fnr)").attr("d", areaFnr);
 
     const fnrPath = g.append("path").datum(points).attr("fill", "none")
-      .attr("stroke", "var(--color-brand-accent-cyan)").attr("stroke-width", 2.5).attr("d", lineFnr);
+      .attr("stroke", "url(#conv-line-grad)").attr("stroke-width", 2.5).attr("d", lineFnr)
+      .style("filter", "url(#conv-glow)");
     const fprPath = g.append("path").datum(points).attr("fill", "none")
-      .attr("stroke", "var(--color-brand-accent-purple)").attr("stroke-width", 2.5).attr("d", lineFpr);
+      .attr("stroke", "url(#conv-line-grad)").attr("stroke-width", 2).attr("d", lineFpr)
+      .style("opacity", 0.85);
 
     // Legend
-    const legend = g.append("g").attr("transform", "translate(" + (innerW - 120) + ", 10)");
+    const legend = g.append("g").attr("transform", "translate(" + (innerW - 150) + ", 10)");
     legend.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 20).attr("y2", 0)
-      .attr("stroke", "var(--color-brand-accent-cyan)").attr("stroke-width", 2.5);
+      .attr("stroke", "url(#conv-line-grad)").attr("stroke-width", 2.5);
     legend.append("text").attr("x", 26).attr("y", 4).attr("fill", "var(--color-brand-text-secondary)")
       .attr("font-size", "11px").text(labels.fnrLabel);
     legend.append("line").attr("x1", 0).attr("y1", 18).attr("x2", 20).attr("y2", 18)
-      .attr("stroke", "var(--color-brand-accent-purple)").attr("stroke-width", 2.5);
+      .attr("stroke", "url(#conv-line-grad)").attr("stroke-width", 2);
     legend.append("text").attr("x", 26).attr("y", 22).attr("fill", "var(--color-brand-text-secondary)")
       .attr("font-size", "11px").text(labels.fprLabel);
 
-    // Saturation marker
+    // 阈值虚线（FNR 5% 目标）+ 达标 green 标记
+    const targetY = yScale(0.05);
+    g.append("line").attr("x1", 0).attr("y1", targetY).attr("x2", innerW).attr("y2", targetY)
+      .attr("stroke", "var(--color-brand-text-muted)").attr("stroke-width", 1).attr("stroke-dasharray", "6,4")
+      .attr("opacity", 0.6);
+    g.append("text").attr("x", 6).attr("y", targetY - 6)
+      .attr("fill", "var(--color-brand-text-muted)").attr("font-size", "11px").text(labels.target);
+    const okMarker = g.append("g").attr("data-conv", "ok").attr("opacity", 0);
+    okMarker.append("circle").attr("cx", xScale(122)).attr("cy", targetY).attr("r", 9)
+      .attr("fill", "none").attr("stroke", "var(--color-brand-accent-green)").attr("stroke-width", 2);
+    okMarker.append("text").attr("x", xScale(122) + 14).attr("y", targetY + 4)
+      .attr("fill", "var(--color-brand-accent-green)").attr("font-size", "11px").attr("font-weight", "700")
+      .text("✓ " + labels.ok);
+
+    // 饱和点琥珀里程碑（~175 轮，曲线进入稳态后常亮）
     const satX = xScale(175);
+    const satY = yScale(0.022);
     g.append("line").attr("x1", satX).attr("y1", 0).attr("x2", satX).attr("y2", innerH)
-      .attr("stroke", "var(--color-brand-accent-amber)").attr("stroke-width", 1.5).attr("stroke-dasharray", "6,3");
-    g.append("text").attr("x", satX).attr("y", -8).attr("text-anchor", "middle")
+      .attr("stroke", "var(--color-brand-accent-amber)").attr("stroke-width", 1.5).attr("stroke-dasharray", "6,3")
+      .attr("opacity", 0.6);
+    const satMarker = g.append("g").attr("data-conv", "sat").attr("opacity", 0);
+    satMarker.append("circle").attr("cx", satX).attr("cy", satY).attr("r", 9)
+      .attr("fill", "none").attr("stroke", "var(--color-brand-accent-amber)").attr("stroke-width", 2)
+      .style("filter", "drop-shadow(0 0 6px rgba(245,158,11,0.6))");
+    satMarker.append("circle").attr("cx", satX).attr("cy", satY).attr("r", 2.5)
+      .attr("fill", "var(--color-brand-accent-amber)");
+    satMarker.append("text").attr("x", satX + 14).attr("y", satY + 4)
       .attr("fill", "var(--color-brand-accent-amber)").attr("font-size", "11px").attr("font-weight", "600")
       .text(labels.saturation);
 
-    // Animate path drawing
-    if (!prefersReducedMotion) {
-      const fnrNode = fnrPath.node();
-      if (fnrNode) {
-        const len = fnrNode.getTotalLength();
-        fnrPath.attr("stroke-dasharray", len).attr("stroke-dashoffset", len).transition()
-          .duration(2000).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0);
-      }
-      const fprNode = fprPath.node();
-      if (fprNode) {
-        const len = fprNode.getTotalLength();
-        fprPath.attr("stroke-dasharray", len).attr("stroke-dashoffset", len).transition()
-          .delay(400).duration(1800).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0);
-      }
+    // 终点标注
+    g.append("text").attr("x", xScale(200) + 8).attr("y", yScale(0.02) + 4)
+      .attr("font-size", "11px").attr("font-family", "var(--font-family-code)").attr("fill", "var(--color-brand-text-secondary)")
+      .text("FNR 2%");
+    g.append("text").attr("x", xScale(200) + 8).attr("y", yScale(0.0096) + 4)
+      .attr("font-size", "11px").attr("font-family", "var(--font-family-code)").attr("fill", "var(--color-brand-text-muted)")
+      .text("FPR 1%");
+
+    // 前段噪点粒子（0–60 轮，随收敛淡出）
+    const noiseGrp = g.append("g").attr("data-conv", "noise").attr("opacity", 0);
+    for (let r = 2; r <= 60; r += 2) {
+      const p = r / 200;
+      const jitter = (Math.random() - 0.5) * 0.06 * (1 - p);
+      noiseGrp.append("circle")
+        .attr("cx", xScale(r) + (Math.random() - 0.5) * 3)
+        .attr("cy", yScale(0.36 * Math.exp(-3.6 * p) + 0.01 + jitter))
+        .attr("r", 1.4).attr("fill", "rgba(201,168,76,0.8)").attr("opacity", 0.35);
     }
+
+    // Scroll-driven mode: gsap timeline + scrub 驱动绘制（官方 ScrollTrigger 模式）
+    const isScrollDriven = el.getAttribute("data-scroll-driven") === "true";
+    const isControlled = el.getAttribute("data-controlled") === "true";
+    const smooth = (x: number) => { const c = Math.min(1, Math.max(0, x)); return c * c * (3 - 2 * c); };
+    // linger 缓动（scroll-world 规范 §3）：中段（x≈0.5）斜率小 → 镜头停留，两端快
+    const lingerEase = (x: number, L = 0.35) => {
+      L = Math.min(Math.max(L, 0), 1);
+      const c = x - 0.5;
+      return (1 - L) * x + L * (4 * c * c * c + 0.5);
+    };
+    const copyEl = document.querySelector<HTMLElement>("[data-cv-copy]");
+    const copyIdx = document.querySelector<HTMLElement>("[data-cv-copyidx]");
+    const copyNum = document.querySelector<HTMLElement>("[data-cv-copynum]");
+    const copyNum2 = document.querySelector<HTMLElement>("[data-cv-copynum2]");
+    const progressBar = document.querySelector<HTMLElement>("[data-cv-progress]");
+    const hintEl = document.querySelector<HTMLElement>("[data-cv-hint]");
+    const particlesEl = document.querySelector<HTMLElement>("[data-cv-particles]");
+    const svgWrap = document.querySelector<HTMLElement>("[data-cv-svgwrap]");
+
+    // 受控模式（方案 A）：不建 ScrollTrigger，注册到场景链总线，进度由首页整链 timeline 注入
+    if (isControlled) {
+      if (prefersReducedMotion) {
+        noiseGrp.attr("opacity", 1);
+        okMarker.attr("opacity", 1);
+        satMarker.attr("opacity", 1);
+        if (copyEl) {
+          copyEl.style.opacity = "1";
+          copyEl.style.transform = "translateY(0)";
+          if (copyIdx) copyIdx.textContent = "200";
+        }
+        return;
+      }
+      const fnrNode = fnrPath.node();
+      const fprNode = fprPath.node();
+      if (fnrNode && fprNode) {
+        const lenFnr = fnrNode.getTotalLength();
+        fnrPath.attr("stroke-dasharray", lenFnr).attr("stroke-dashoffset", lenFnr);
+        const lenFpr = fprNode.getTotalLength();
+        fprPath.attr("stroke-dasharray", lenFpr).attr("stroke-dashoffset", lenFpr);
+        const applyProgress = (pr: number) => {
+          if (progressBar) progressBar.style.transform = "scaleX(" + pr.toFixed(3) + ")";
+          if (hintEl) hintEl.style.opacity = String(1 - Math.min(1, pr / 0.05));
+          if (particlesEl) particlesEl.style.transform = "translate3d(0, " + (-pr * 30).toFixed(2) + "px, 0)";
+          if (prefersReducedMotion) return;
+          const p = lingerEase(pr, 0.35);
+          const q = Math.min(1, Math.max(0, p));
+          gsap.set(fnrNode, { strokeDashoffset: lenFnr * (1 - q) });
+          const qf = Math.min(1, Math.max(0, (p - 0.08) / 0.92));
+          gsap.set(fprNode, { strokeDashoffset: lenFpr * (1 - qf) });
+          gsap.set(noiseGrp.node(), { opacity: p < 0.6 ? 0.9 * smooth((p - 0.05) / 0.15) : 0.9 * (1 - smooth((p - 0.6) / 0.2)) });
+          gsap.set(okMarker.node(), { opacity: p > 0.62 ? smooth((p - 0.62) / 0.15) : 0 });
+          gsap.set(satMarker.node(), { opacity: p > 0.87 ? smooth((p - 0.87) / 0.13) : 0 });
+          if (svgWrap) gsap.set(svgWrap, { scale: 1.03 + 0.09 * q, x: (-2 * q).toFixed(3) + "vw" });
+          if (copyEl) {
+            const round = Math.min(200, Math.round(p * 200));
+            if (copyIdx) copyIdx.textContent = String(round).padStart(3, "0");
+            if (copyNum) copyNum.textContent = "-60% FNR";
+            if (copyNum2) copyNum2.textContent = "-96% FPR";
+            const cop = smooth(1 - Math.abs(p - 0.5) / 0.5);
+            copyEl.style.opacity = String(cop);
+            copyEl.style.transform = "translateY(calc(" + (isMobile ? "0px" : "-50%") + " + " + ((0.5 - p) * 4).toFixed(3) + "vh))";
+          }
+        };
+        const w = window as any;
+        w.__marefBus = w.__marefBus || {};
+        w.__marefBus.conv = applyProgress;
+      }
+      return;
+    }
+
+    if (isScrollDriven && !prefersReducedMotion) {
+      const fnrNode = fnrPath.node();
+      const fprNode = fprPath.node();
+      if (fnrNode && fprNode) {
+        const lenFnr = fnrNode.getTotalLength();
+        fnrPath.attr("stroke-dasharray", lenFnr).attr("stroke-dashoffset", lenFnr);
+        const lenFpr = fprNode.getTotalLength();
+        fprPath.attr("stroke-dasharray", lenFpr).attr("stroke-dashoffset", lenFpr);
+        const stage = document.getElementById("convergence-chart");
+        gsap.timeline({
+          // linger 缓动：曲线绘制（tl 内部 fromTo）与 copy 同轴，中段停留
+          ease: (x: number) => lingerEase(x, 0.35),
+          scrollTrigger: {
+            trigger: stage,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self: { progress: number }) => {
+              const pr = self.progress;
+              if (progressBar) progressBar.style.transform = "scaleX(" + pr.toFixed(3) + ")";
+              if (hintEl) hintEl.style.opacity = String(1 - Math.min(1, pr / 0.05));
+              if (particlesEl) particlesEl.style.transform = "translate3d(0, " + (-pr * 30).toFixed(2) + "px, 0)";
+              if (prefersReducedMotion) return;
+              // copy 随镜头连续流动：linger 映射后中段峰值 + 随镜头浮动（保留 CSS 居中基准）
+              const p = lingerEase(pr, 0.35);
+              if (copyEl) {
+                const round = Math.min(200, Math.round(p * 200));
+                if (copyIdx) copyIdx.textContent = String(round).padStart(3, "0");
+                if (copyNum) copyNum.textContent = "-60% FNR";
+                if (copyNum2) copyNum2.textContent = "-96% FPR";
+                const cop = smooth(1 - Math.abs(p - 0.5) / 0.5);
+                copyEl.style.opacity = String(cop);
+                copyEl.style.transform = "translateY(calc(" + (isMobile ? "0px" : "-50%") + " + " + ((0.5 - p) * 4).toFixed(3) + "vh))";
+              }
+            },
+          },
+        })
+          .fromTo(fnrNode, { strokeDashoffset: lenFnr }, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0)
+          .fromTo(fprNode, { strokeDashoffset: lenFpr }, { strokeDashoffset: 0, ease: "none", duration: 1 }, 0.08)
+          .fromTo(noiseGrp.node(), { opacity: 0 }, { opacity: 0.9, ease: "none", duration: 0.15 }, 0.05)
+          .to(noiseGrp.node(), { opacity: 0, ease: "none", duration: 0.2 }, 0.6)
+          .fromTo(okMarker.node(), { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.62)
+          .fromTo(satMarker.node(), { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.87)
+          .fromTo(svgWrap, { scale: 1.03 }, { scale: 1.12, x: "-2vw", ease: "none", duration: 1 }, 0);
+      }
+      return;
+    }
+
+    // Reduced motion：直接显示全部
+    if (prefersReducedMotion) {
+      noiseGrp.attr("opacity", 1);
+      okMarker.attr("opacity", 1);
+      satMarker.attr("opacity", 1);
+      if (copyEl) {
+        copyEl.style.opacity = "1";
+        copyEl.style.transform = "translateY(0)";
+        if (copyIdx) copyIdx.textContent = "200";
+      }
+      return;
+    }
+
+    // Auto-draw（非 scroll 或无需滚动）：d3/gasp 一次性动画
+    const fnrNode = fnrPath.node();
+    if (fnrNode) {
+      const len = fnrNode.getTotalLength();
+      fnrPath.attr("stroke-dasharray", len).attr("stroke-dashoffset", len).transition()
+        .duration(2000).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0);
+    }
+    const fprNode = fprPath.node();
+    if (fprNode) {
+      const len = fprNode.getTotalLength();
+      fprPath.attr("stroke-dasharray", len).attr("stroke-dashoffset", len).transition()
+        .delay(400).duration(1800).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0);
+    }
+    noiseGrp.transition().delay(400).duration(400).attr("opacity", 0.9)
+      .transition().delay(1000).duration(600).attr("opacity", 0);
+    okMarker.transition().delay(1400).duration(400).attr("opacity", 1);
+    satMarker.transition().delay(1900).duration(400).attr("opacity", 1);
   }
 </script>
 
 <style>
   .chart-placeholder {
     position: relative;
-    border: 1px dashed var(--color-brand-border);
-    background:
-      linear-gradient(45deg, var(--color-brand-bg-code) 25%, transparent 25%,
-                      transparent 75%, var(--color-brand-bg-code) 75%) 0 0 / 20px 20px,
-      var(--color-brand-bg-primary);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface-abyss);
     min-height: 200px;
   }
   .chart-placeholder svg {
@@ -237,5 +515,160 @@ const labels = {
   }
   .chart-placeholder.d3-rendered .chart-loading {
     display: none;
+  }
+  .formula-hl {
+    color: var(--color-ice-mist);
+    font-weight: 600;
+  }
+  .formula-static {
+    color: var(--color-brand-text-muted);
+  }
+  .cv-scroll-stage {
+    min-height: 260vh;
+    position: relative;
+  }
+  .cv-ctrl-stage {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 0 2rem;
+  }
+  .cv-scroll-sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 3rem 0 2rem;
+  }
+  .cv-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  /* —— 氛围层（scroll-world 规范 §6，maref-landing sw-sky 复刻）—— */
+  .cv-atmo {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      linear-gradient(178deg, rgba(201,168,76,0.10) 0%, transparent 55%, rgba(201,168,76,0.05) 100%),
+      radial-gradient(60% 42% at 72% 14%, rgba(201,168,76,0.12), transparent 70%),
+      radial-gradient(46% 34% at 50% 50%, rgba(201,168,76,0.07), transparent 70%);
+  }
+  .cv-particles {
+    position: absolute; inset: -6% -2%; z-index: 0; overflow: hidden;
+    pointer-events: none; will-change: transform;
+  }
+  .cv-particles span {
+    position: absolute;
+    width: 13px; height: 13px;
+    transform: scale(var(--ps, 1));
+    opacity: 0;
+    animation: cv-drift linear infinite;
+  }
+  .cv-particles span::before { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+  .cv-particles .is-dot::before { background: radial-gradient(circle at 34% 30%, rgba(201,168,76,0.6), rgba(0, 0, 0, 0.9) 82%); }
+  .cv-particles .is-ring::before { background: transparent; border: 2px solid rgba(201,168,76,0.55); }
+  @keyframes cv-drift {
+    0% { opacity: 0; transform: scale(var(--ps,1)) translate(0, 12vh) rotate(0); }
+    12% { opacity: 0.5; }
+    88% { opacity: 0.45; }
+    100% { opacity: 0; transform: scale(var(--ps,1)) translate(4vw, -22vh) rotate(210deg); }
+  }
+  .cv-progress {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: rgba(201,168,76,0.14); z-index: 60;
+  }
+  .cv-progress span {
+    display: block; height: 100%; width: 100%;
+    transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, var(--color-brand-accent-blue), var(--color-ice-mist));
+  }
+  /* —— 滚动提示（maref-landing sw-hint 复刻，0.5vh 内淡出）—— */
+  .cv-hint {
+    position: absolute; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 30;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    font-family: var(--font-family-code); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--color-brand-text-secondary);
+    opacity: 1; transition: opacity 0.3s; pointer-events: none;
+  }
+  .cv-hint i {
+    width: 22px; height: 34px; border-radius: 12px;
+    border: 2px solid rgba(160,152,136,0.28); position: relative;
+  }
+  .cv-hint i::after {
+    content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px;
+    border-radius: 2px; background: #e8c547; transform: translateX(-50%);
+    animation: cv-wheel 1.7s ease-in-out infinite;
+  }
+  @keyframes cv-wheel {
+    0% { opacity: 0; top: 6px; }
+    40% { opacity: 1; }
+    100% { opacity: 0; top: 17px; }
+  }
+  /* —— copy 面板（maref-landing 左侧四层排版 + 遮罩 + 通透感）—— */
+  .cv-copy-mask {
+    position: absolute; inset: 0; z-index: 24; pointer-events: none;
+    background: linear-gradient(90deg, var(--surface-abyss) 0%, color-mix(in srgb, var(--surface-abyss) 82%, transparent) 34%, color-mix(in srgb, var(--surface-abyss) 40%, transparent) 62%, transparent 100%);
+    width: min(58vw, 780px);
+  }
+  .cv-copy {
+    position: absolute; left: clamp(18px, 5vw, 64px); top: 50%;
+    transform: translateY(-50%); width: min(42vw, 460px);
+    text-align: left; opacity: 0; z-index: 25;
+    will-change: opacity, transform; pointer-events: none;
+  }
+  .cv-copy__num {
+    font-family: var(--font-family-code); font-size: 0.74rem; letter-spacing: 0.12em; color: var(--color-brand-text-secondary);
+  }
+  .cv-copy__eyebrow {
+    display: block; margin-top: 18px; font-family: var(--font-family-code); font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-brand-accent-blue);
+  }
+  .cv-copy__title {
+    font-family: var(--font-family-ui); font-weight: 700; color: var(--color-snow-sheet);
+    font-size: clamp(1.9rem, 4.4vw, 3.2rem); line-height: 1.05; margin: 12px 0 0;
+    letter-spacing: -0.01em; text-shadow: 0 2px 24px color-mix(in srgb, var(--surface-abyss) 45%, transparent);
+  }
+  .cv-copy__body {
+    margin-top: 16px; font-size: clamp(0.95rem, 1.2vw, 1.08rem); line-height: 1.6;
+    color: color-mix(in srgb, var(--color-snow-sheet) 78%, transparent); max-width: 40ch; text-shadow: 0 1px 12px color-mix(in srgb, var(--surface-abyss) 50%, transparent);
+  }
+  .cv-copy__tags {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0;
+  }
+  .cv-copy__tags li {
+    font-size: 0.8rem; font-weight: 600; color: rgba(201,168,76,0.92);
+    padding: 6px 13px; border-radius: 999px;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+  }
+  /* —— 移动端降级（scroll-world 规范 §8.1）：copy 锚底、遮罩切底部、关粒子 —— */
+  @media (max-width: 860px), (pointer: coarse) {
+    .cv-scroll-sticky { padding: 2.5rem 0.75rem 0; }
+    .cv-inner { justify-content: flex-end; padding-bottom: 16dvh; }
+    .cv-copy {
+      left: 0; right: 0; margin: 0 auto; top: auto;
+      bottom: clamp(56px, 12dvh, 110px);
+      width: min(86vw, 420px); text-align: center;
+    }
+    .cv-copy__title { font-size: clamp(1.9rem, 7.5vw, 2.7rem); }
+    .cv-copy__body { margin-inline: auto; }
+    .cv-copy__tags { justify-content: center; }
+    .cv-copy-mask {
+      width: 100%;
+      background: linear-gradient(0deg, var(--surface-abyss) 0%, color-mix(in srgb, var(--surface-abyss) 72%, transparent) 34%, transparent 70%);
+    }
+    .cv-particles { display: none; }
+    .cv-hint { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-hint i::after { animation: none; }
+    .cv-particles, .cv-hint { display: none; }
   }
 </style>

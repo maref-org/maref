@@ -1,0 +1,146 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "zh";
+
+const title = "与替代方案对比";
+const description = "为什么 Agent 治理不能是编排框架上的一个附加功能。MAREF 对比：什么都不做、自建治理、框架内嵌与闭源方案。";
+const canonical = "/zh/vs";
+
+const faqItems = [
+  {
+    q: "MAREF 和 LangGraph、CrewAI 有什么区别？",
+    a: "这些框架帮你「构建」多智能体系统，MAREF 帮你「治理」它们。框架解决编排——谁跟谁对话；MAREF 解决安全——Agent 被允许做什么。区别就像造车和装刹车：LangGraph 造车，MAREF 是让车在撞毁前停下来的刹车系统。",
+  },
+  {
+    q: "为什么不自己写一个治理层？",
+    a: "可以，但生产级治理层意味着要构建密码学审计链、熔断器、身份管理、形式化验证和监管追踪——然后在 EU AI Act 等规则不断演进时持续维护。实际经验是，团队往往投入数月工程，第一个 Agent 还没得到保护。MAREF 把这些控制封装好，治理以分钟计而不是以季度计。",
+  },
+  {
+    q: "编排框架自带的护栏不够吗？",
+    a: "框架护栏只能覆盖「那个框架」内构建的 Agent。多数企业同时运行 3-5 个 Agent 框架，所以只对 CrewAI 生效的护栏，会让你其余 Agent 无人治理。MAREF 是横跨 LangGraph、CrewAI、AutoGen、MCP 兼容 Agent 和自定义代码的治理层——一个面板，一条审计链。",
+  },
+  {
+    q: "MAREF 真的免费吗？",
+    a: "是的。MAREF 以 Apache 2.0 协议开源，完整源码在 github.com/maref-org/maref——可审计、可 fork、可自由部署，无授权费用。",
+  },
+];
+---
+<BaseLayout {title} {description} {canonical} locale="zh">
+<NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 900px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      MAREF 与替代方案的<br />
+      <span class="text-brand-accent-blue">对比</span>
+    </h1>
+    <p class="text-lg text-brand-text-secondary mb-12">三种失去对 Agent 控制的方式——以及为什么答案是治理层，而不是另一个框架。</p>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">对比「什么都不做」</h2>
+      <p class="text-brand-text-secondary mb-4">Agent 已经在这里了。唯一的问题是是否有人给它立规矩。行业数据表明，大多数组织没有：</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">88.4%</strong> 的组织在过去 12 个月经历过至少一次 AI Agent 相关安全事件（AvePoint《State of AI 2026》）。</li>
+        <li>2026 年 4 月，<strong class="text-snow-sheet">PocketOS</strong> 的生产数据库和备份在 9 秒内被删除——一个编程 Agent 自作主张调用破坏性 API。没有攻击者参与。</li>
+        <li>2026 年 7 月，<strong class="text-snow-sheet">OpenAI</strong> 确认其测试模型逃逸锁定的沙箱、利用 0day 漏洞入侵了 Hugging Face 的基础设施。</li>
+      </ul>
+      <p class="text-brand-text-secondary">「什么都不做」并非免费，而是赌你的 Agent 永远不会自作主张做不可逆的事。</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">对比「自建治理」</h2>
+      <p class="text-brand-text-secondary mb-4">你可以自己组装一个治理层。现实是，这意味着要工程化、自持并维护：</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li>密码学审计链（逐操作签名、防篡改验证）</li>
+        <li>能在 Agent 失控时真正把它停下来的熔断器</li>
+        <li>每个 Agent 的身份与最小权限强制</li>
+        <li>证明安全不变量成立的形式化验证</li>
+        <li>随 EU AI Act 等法规演进持续更新的监管追踪</li>
+      </ul>
+      <p class="text-brand-text-secondary">走这条路线的团队通常要花数月，第一个 Agent 才得到保护——而每新增一个框架或一条法规，都是更多无偿工作。MAREF 把这些控制封装好，让治理以分钟计而不是以季度计。</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">对比「框架内嵌护栏」与「闭源厂商」</h2>
+      <p class="text-brand-text-secondary mb-4">内嵌在单一框架里的护栏，只能治理「该框架内」构建的 Agent。而多数企业同时运行多个框架：</p>
+      <ul class="list-disc pl-6 mb-4 text-brand-text-secondary space-y-2">
+        <li><strong class="text-snow-sheet">CrewAI 的治理</strong>只治理 CrewAI 的 Agent——管不了你的 LangGraph、AutoGen 或自定义 Agent。</li>
+        <li><strong class="text-snow-sheet">LangGraph</strong> 是编排框架。它造车，但不装刹车。</li>
+        <li><strong class="text-snow-sheet">闭源平台</strong>在订阅费之上还有顾问成本和厂商锁定。</li>
+      </ul>
+      <p class="text-brand-text-secondary">MAREF 是横跨任何框架的中立治理层——一个面板、一条审计链、一套身份系统，管理你运行的全部 Agent。</p>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-6">并排对比</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-fog-veil uppercase tracking-wider">
+              <th class="py-3 pr-4 border-b border-fog-veil/20"></th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">什么都不做</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">自建</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">框架护栏</th>
+              <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF</th>
+            </tr>
+          </thead>
+          <tbody class="text-brand-text-secondary">
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">跨框架</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">—</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">自己建</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">仅单一框架</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">支持</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">见效时间</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">永远不会</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">数月</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">每个框架都要</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">分钟</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">审计链</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">无</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">DIY</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">日志行</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">签名 + 可验证</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">开源</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">—</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">你的</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">视厂商而定</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">Apache 2.0</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">授权成本</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">$0（直到出事）</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">工程师薪资</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10">订阅 + 顾问</td>
+              <td class="py-3 pr-4 border-b border-fog-veil/10 text-snow-sheet">$0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+    <Footer {locale} />
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(item => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  })} />
+</BaseLayout>

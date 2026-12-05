@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
 import NavBar from "@/components/ui/NavBar.astro";
+
+const locale = "en";
 
 const title = "Free Forever";
 const description = "MAREF is 100% free and open source under Apache 2.0 license. No hidden fees, no enterprise tiers — governance for everyone, forever.";
@@ -14,7 +17,7 @@ const canonical = "/en/free";
     <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">MAREF is <span class="text-brand-accent-green">100% Free Forever</span></h1>
     <p class="text-lg text-brand-text-secondary mb-12">No hidden fees, no enterprise tiers — governance for everyone, forever.</p>
 
-    <div class="mb-12 p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
+    <div class="glass-card mb-12 p-6">
       <div class="flex items-center gap-4 mb-4">
         <div class="p-3 rounded-lg" style="background-color: var(--color-brand-accent-green);">
           <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -32,10 +35,10 @@ const canonical = "/en/free";
     <section class="mb-12">
       <h2 class="text-2xl font-bold tracking-tight mb-6">Community Edition</h2>
       
-      <div class="p-6 rounded-2xl mb-8" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
+      <div class="glass-card p-6 mb-8">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-xl font-bold">MAREF Free</h3>
-          <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--color-brand-accent-green); color: #0a0a0b;">FREE</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--color-brand-accent-green); color: var(--color-brand-bg-primary);">FREE</span>
         </div>
         <p class="text-brand-text-secondary mb-6">
           Everything you need to govern your agents. No restrictions, no time limits.
@@ -100,7 +103,7 @@ const canonical = "/en/free";
       </div>
     </section>
 
-    <section class="mb-12 p-6 rounded-2xl" style="background-color: var(--surface-abyss); border: 1px solid var(--color-brand-border);">
+    <section class="glass-card mb-12 p-6">
       <h2 class="text-2xl font-bold tracking-tight mb-4">Ready to get started?</h2>
       <p class="text-brand-text-secondary mb-6">
         Install MAREF in 5 minutes. No credit card required, no account needed.
@@ -112,19 +115,5 @@ const canonical = "/en/free";
     </section>
   </main>
 
-  <footer class="py-12" style="background-color: var(--surface-trench);">
-    <div class="mx-auto max-w-(--content-max) px-6">
-      <div class="flex flex-col gap-4 text-center text-sm text-fog-veil">
-        <p>MAREF — Multi-Agent Recursive Evolution Framework</p>
-        <p>
-          <a href="https://github.com/maref-org/maref" target="_blank" rel="noopener noreferrer" class="hover:text-snow-sheet transition-colors">GitHub</a>
-          <span class="mx-2">·</span>
-          <a href="/en/privacy/" class="hover:text-snow-sheet transition-colors">Privacy</a>
-          <span class="mx-2">·</span>
-          <a href="mailto:admin@maref.cc" class="hover:text-snow-sheet transition-colors">Contact</a>
-        </p>
-        <p>Apache-2.0 License</p>
-      </div>
-    </div>
-  </footer>
+  <Footer {locale} />
 </BaseLayout>

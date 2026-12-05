@@ -1,0 +1,253 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "中国Agent治理政策专题 | 从模型竞赛到治理竞赛";
+const description = "深度解读中国AI Agent治理政策框架：414号文、智能体规范应用实施意见、龙岗事件分析。投资研究+政策解读+技术治理。";
+const canonical = "/zh/topics/china-agent-governance";
+
+const keyData = [
+  { value: "500亿", label: "2026年Agent服务市场TAM" },
+  { value: "1500亿", label: "2028年基准情景TAM" },
+  { value: "60-80%", label: "安全治理服务毛利率" },
+  { value: "CAGR 73%", label: "市场年复合增长率" },
+];
+
+const investmentRatings = [
+  { name: "安全治理", rating: "强烈买入", score: "9.0", logic: "政策强制需求+高毛利+供给稀缺" },
+  { name: "合规审计", rating: "强烈买入", score: "8.5", logic: "2000家服务商强制评测+资质壁垒" },
+  { name: "算力基础设施", rating: "买入", score: "8.5", logic: "算力券+Token补贴双刺激+国产替代" },
+  { name: "模型服务", rating: "买入", score: "7.0", logic: "智谱AI/DeepSeek受益，价格战压缩毛利" },
+  { name: "Agent框架", rating: "持有", score: "5.5", logic: "LangGraph/CrewAI生态成熟，治理层薄弱" },
+  { name: "系统集成", rating: "持有", score: "5.0", logic: "项目制收入，毛利低，回款周期长" },
+  { name: "Token经济", rating: "回避", score: "3.0", logic: "10亿Token仅值0.1-4.9万元，补贴不可持续" },
+];
+
+const policyFramework = [
+  {
+    level: "顶层",
+    name: "国家战略（2024-2025）",
+    items: ["十五五规划纲要：明确人工智能+行动", "国务院关于深入实施人工智能+行动的意见"],
+    impact: "为Agent产业提供政策期权——即使短期亏损，长期有政策兜底",
+  },
+  {
+    level: "中层",
+    name: "行业规范 + 培育行动（2026）",
+    items: ["智能体规范应用与创新发展实施意见（2026.5.8）", "工信厅科函〔2026〕414号（2026.8.31）"],
+    impact: "无治理，不Agent成为行业铁律",
+  },
+  {
+    level: "底层",
+    name: "地方执行（2026-2027）",
+    items: ["深圳龙岗龙爱企事件", "各省市先导区服务商资源池建设"],
+    impact: "政策落地速度远快于治理能力建设速度",
+  },
+];
+
+const longgangEvent = {
+  title: "龙岗龙爱企事件分析",
+  stats: [
+    { value: "1000+", label: "企业Agent部署" },
+    { value: "千亿", label: "Token补贴" },
+    { value: "300亿", label: "订单现场推送" },
+    { value: "7/10", label: "致命级合规缺失" },
+  ],
+  risks: [
+    "R₀ = 6.33：错误传播基本再生数，远超安全阈值1.0",
+    "4.7秒：级联崩塌中位时间，人类管理员来不及反应",
+    "17倍：局部偏差放大倍数，单Agent 3%偏差经多Agent传播后达52%",
+  ],
+};
+
+const timeline = [
+  { date: "2024-2025", event: "国家战略：十五五规划+人工智能+行动" },
+  { date: "2026-05-08", event: "智能体规范应用与创新发展实施意见发布" },
+  { date: "2026-08-31", event: "工信厅科函〔2026〕414号发布" },
+  { date: "2026-12-01", event: "首批服务商资源池报送截止" },
+  { date: "2026年底", event: "全国服务商突破2000家" },
+  { date: "2027年底", event: "全国服务商不少于3000家" },
+];
+
+const risks = [
+  "政策执行力度不及预期：地方「重数量轻质量」，2000家资源池含金量不均",
+  "重大安全事故：如龙岗级联崩塌事件发生，可能导致监管全面收紧",
+  "技术成熟度不足：MAREF等治理框架仍处于实验阶段，大规模生产验证缺失",
+  "Vendor Lock-in：闭源平台治理能力强但锁定度高",
+  "国际竞争：EU AI Act执行力度强于中国，可能形成合规壁垒",
+];
+---
+
+<BaseLayout {title} {description} {canonical} locale="zh">
+  <NavBar locale="zh" />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 1000px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+      中国Agent治理政策专题
+    </h1>
+    <p class="text-xl text-brand-text-secondary mb-8">
+      从模型竞赛到治理竞赛
+    </p>
+
+    <div class="bg-surface-secondary rounded-xl p-8 mb-12">
+      <p class="text-brand-text-secondary mb-4">
+        <strong class="text-snow-sheet">核心观点</strong>：中国Agent产业正从技术热点进入政策治理周期。414号文将治理要求转化为商业机会，安全治理从成本项变为收入项。
+      </p>
+      <p class="text-brand-text-secondary">
+        <strong class="text-snow-sheet">报告日期</strong>：2026年9月7日 | <strong class="text-snow-sheet">评级覆盖</strong>：AI应用服务产业链
+      </p>
+    </div>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">关键数据</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        {keyData.map((item) => (
+          <div class="bg-surface-secondary rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold text-brand-gold mb-2">{item.value}</div>
+            <div class="text-sm text-brand-text-secondary">{item.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">投资评级</h2>
+      <div class="bg-surface-secondary rounded-xl p-6 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-brand-text-secondary border-b border-surface-primary">
+              <th class="pb-3 font-semibold">细分领域</th>
+              <th class="pb-3 font-semibold">评级</th>
+              <th class="pb-3 font-semibold">评分</th>
+              <th class="pb-3 font-semibold">核心逻辑</th>
+            </tr>
+          </thead>
+          <tbody>
+            {investmentRatings.map((item) => (
+              <tr class="border-b border-surface-primary">
+                <td class="py-4 font-semibold text-snow-sheet">{item.name}</td>
+                <td class="py-4">
+                  <span class={`px-2 py-1 rounded text-xs font-semibold ${
+                    item.rating === '强烈买入' ? 'bg-green-500/20 text-green-400' :
+                    item.rating === '买入' ? 'bg-blue-500/20 text-blue-400' :
+                    item.rating === '持有' ? 'bg-yellow-500/20 text-yellow-400' :
+                    'bg-red-500/20 text-red-400'
+                  }`}>
+                    {item.rating}
+                  </span>
+                </td>
+                <td class="py-4 text-brand-gold font-bold">{item.score}</td>
+                <td class="py-4 text-brand-text-secondary">{item.logic}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">政策框架：三层叠加模型</h2>
+      <div class="space-y-6">
+        {policyFramework.map((layer) => (
+          <div class="bg-surface-secondary rounded-xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3 py-1 bg-brand-gold/20 text-brand-gold rounded-full text-sm font-semibold">
+                {layer.level}
+              </span>
+              <h3 class="text-xl font-bold text-snow-sheet">{layer.name}</h3>
+            </div>
+            <ul class="space-y-2 mb-4">
+              {layer.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-gold mt-1">•</span>
+                  <span class="text-brand-text-secondary">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="text-sm text-brand-gold bg-surface-primary rounded-lg p-3">
+              投研影响：{layer.impact}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">龙岗事件分析</h2>
+      <div class="bg-surface-secondary rounded-xl p-8">
+        <h3 class="text-2xl font-bold text-snow-sheet mb-6">{longgangEvent.title}</h3>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {longgangEvent.stats.map((stat) => (
+            <div class="bg-surface-primary rounded-lg p-4 text-center">
+              <div class="text-2xl font-bold text-amber-400 mb-1">{stat.value}</div>
+              <div class="text-xs text-brand-text-secondary">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <h4 class="font-semibold text-snow-sheet mb-4">风险指标</h4>
+        <div class="space-y-3">
+          {longgangEvent.risks.map((risk) => (
+            <div class="flex items-start gap-3 bg-surface-primary rounded-lg p-4">
+              <svg class="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
+              <span class="text-brand-text-secondary text-sm">{risk}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">政策时间线</h2>
+      <div class="relative">
+        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-gold/30"></div>
+        <div class="space-y-6">
+          {timeline.map((item, i) => (
+            <div class="flex gap-6 items-start">
+              <div class="relative z-10 w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-sm font-bold text-snow-dark">
+                {i + 1}
+              </div>
+              <div class="bg-surface-secondary rounded-xl p-5 flex-1">
+                <div class="text-brand-gold font-semibold mb-1">{item.date}</div>
+                <div class="text-snow-sheet">{item.event}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold tracking-tight mb-8">风险提示</h2>
+      <div class="bg-surface-secondary rounded-xl p-6">
+        <div class="space-y-3">
+          {risks.map((risk, i) => (
+            <div class="flex items-start gap-3">
+              <span class="text-amber-400 font-bold">{i + 1}.</span>
+              <span class="text-brand-text-secondary">{risk}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <div class="bg-gradient-to-r from-brand-gold/20 to-transparent rounded-xl p-8 border border-brand-gold/30">
+        <h2 class="text-2xl font-bold text-snow-sheet mb-4">深入研究</h2>
+        <p class="text-brand-text-secondary mb-6">
+          本专题基于龙岗「龙爱企」事件的五维交叉验证（理论×案例×实验×数据×现状），覆盖中国AI Agent产业政策框架、技术治理生态、产业链投资机会。
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/zh/case-studies/maref-414-policy" class="px-6 py-3 bg-brand-gold text-snow-dark font-semibold rounded-lg hover:opacity-90 transition-opacity">
+            MAREF × 414号政策
+          </a>
+          <a href="/zh/blog" class="px-6 py-3 bg-surface-secondary text-snow-sheet font-semibold rounded-lg hover:bg-surface-primary transition-colors">
+            查看博客
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

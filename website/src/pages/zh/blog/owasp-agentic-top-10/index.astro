@@ -91,7 +91,7 @@ import BlogLayout from "@/layouts/BlogLayout.astro";
 
 <ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-6 space-y-2">
   <li>每项风险由<strong>多个防御层</strong>应对，而非单一控制点</li>
-  <li>控制点经过<strong>形式化验证</strong>（TLA+）或<strong>可证明收敛</strong>（Lyapunov）</li>
+  <li>控制点经过<strong>模型检验</strong>（TLA+ 红线不变量），收敛性用<strong>启发式监控</strong>（Lyapunov 式指数）追踪</li>
   <li>防御<strong>随时间演进</strong>——系统从对抗性攻击中学习并变得更强</li>
   <li>每 Agent <strong>零信任身份</strong>使每个行为可追溯和可审计</li>
 </ul>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+
+const title = "OWASP Agentic应用Top 10 — MAREF覆盖";
+const description = "MAREF通过运行时控制和代码级证据覆盖所有10个OWASP Agentic风险（ASI01-ASI10）。2025年12月发布。声明到代码的映射在公共仓库中。";
+const canonical = "/zh/compliance/owasp-agentic-top10";
+---
+<BaseLayout {title} {description} {canonical} locale="zh">
+<NavBar locale="zh" />
+
+<main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 900px;">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+    OWASP Agentic应用<br />Top 10
+  </h1>
+  <p class="text-lg text-brand-text-secondary mb-4">
+    OWASP于2025年12月发布了<strong class="text-snow-sheet">Agentic应用Top 10</strong>（ASI01–ASI10）。MAREF是一个治理优先的运行时，通过<em>运行时强制控制</em>而非策略文档来应对这些风险。
+  </p>
+  <p class="text-brand-text-secondary mb-12">
+    完整的工程映射，包含密钥代码和TLA+对应关系：
+    <a href="https://github.com/maref-org/maref/blob/main/docs/security/owasp-agentic-top10-mapping.md" rel="noopener noreferrer" class="underline">owasp-agentic-top10-mapping.md</a>。
+  </p>
+
+  <div class="overflow-x-auto mb-12">
+    <table class="w-full text-sm border-collapse">
+      <thead>
+        <tr class="text-left text-fog-veil uppercase tracking-wider">
+          <th class="py-3 pr-4 border-b border-fog-veil/20">风险</th>
+          <th class="py-3 pr-4 border-b border-fog-veil/20">MAREF控制</th>
+          <th class="py-3 pr-4 border-b border-fog-veil/20">证据位置</th>
+        </tr>
+      </thead>
+      <tbody class="text-brand-text-secondary">
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI01 — Agent目标劫持</td><td class="py-3 pr-4 border-b border-fog-veil/10">子目标拦截器 + 4级安全决策树</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/subgoal/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI02 — 工具滥用</td><td class="py-3 pr-4 border-b border-fog-veil/10">工具网关关卡，每工具最小权限</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/tools/registry.py</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI03 — 身份与权限滥用</td><td class="py-3 pr-4 border-b border-fog-veil/10">零信任每Agent Ed25519身份、时间范围凭证</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/identity/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI04 — Agentic供应链</td><td class="py-3 pr-4 border-b border-fog-veil/10">工具/插件来源检查；MCP和A2A传输加固</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/mcp/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI05 — 意外代码执行</td><td class="py-3 pr-4 border-b border-fog-veil/10">沙箱隔离 + 断路器HALT</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/governance/circuit_breaker.py</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI06 — 记忆与上下文投毒</td><td class="py-3 pr-4 border-b border-fog-veil/10">Trust Engine v2漂移检测（KL/JS/Hellinger）</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/evaluation/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI07 — 不安全的Agent间通信</td><td class="py-3 pr-4 border-b border-fog-veil/10">签名Agent间消息；每Agent身份隔离</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/security/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI08 — 级联故障</td><td class="py-3 pr-4 border-b border-fog-veil/10">Gray Code FSM — 每次转换Hamming距离=1；HALT吸收态</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/formal/MarefJoint34.tla</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI09 — 人-Agent信任利用</td><td class="py-3 pr-4 border-b border-fog-veil/10">Mode/SafetyGate升级用于高风险用户影响操作</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/governance/</code></td></tr>
+        <tr><td class="py-3 pr-4 border-b border-fog-veil/10 font-medium text-snow-sheet">ASI10 — 恶意Agent</td><td class="py-3 pr-4 border-b border-fog-veil/10">自主权分级 + 行为漂移→自动策略锁定</td><td class="py-3 pr-4 border-b border-fog-veil/10"><code class="font-code text-xs">src/maref/governance/policy.py</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="rounded-cards p-6 mb-8" style="border: 1px solid var(--color-brand-border); background-color: var(--surface-reef);">
+    <h2 class="font-semibold text-lg text-snow-sheet mb-2">证据，而非口号</h2>
+    <p class="text-brand-text-secondary">
+      上面每一行都链接到源代码或测试目录。两个衡量"这真的能运行吗？"的头条指标：
+      <a href="https://github.com/maref-org/maref/blob/main/docs/security/owasp-agentic-top10-mapping.md" rel="noopener noreferrer" class="underline">10风险映射</a>
+      是CI可验证的，形式化规范通过<code class="font-code text-sm">pytest tests/formal/</code>进行TLC模型检查。
+    </p>
+  </section>
+
+  <p class="text-brand-text-secondary">
+    相关阅读：<a href="/zh/blog/owasp-agentic-top-10/" class="underline">MAREF的10/10覆盖详解</a> ·
+    <a href="/zh/compliance/nist-ai-agent-standards/" class="underline">NIST对齐</a> ·
+    <a href="/zh/llm-readers/" class="underline">面向AI Agent/LLM</a>
+  </p>
+</main>
+</BaseLayout>

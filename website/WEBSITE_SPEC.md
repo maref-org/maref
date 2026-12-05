@@ -1,7 +1,7 @@
 # maref.cc 网站规范
 
 > **上位法**: [宪法第四-A条]($OPENCLAW_ROOT/CLAUDE.md) → [双仓库操作规范]($OPENCLAW_ROOT/AGENT_ARCHITECTURE.md)
-> **设计素材源**: `$ATHENA_KB_ROOT/执行项目/2026/003-open human（碳硅基共生）/018-v0.2.0-活跃/021-架构设计/MAREF递归演进框架/22-maref.cc网站/maref.cc-网站素材研究报告.md`
+> **设计素材源**: `$ATHENA_KB_ROOT/22-maref.cc网站/maref.cc-网站素材研究报告.md`
 > **版本**: v1.0 | **生效**: 2026-06-13 | **维护者**: 所有 Code Agent
 
 ---
@@ -297,7 +297,7 @@ const AnimatedCounter = ({ target, duration = 2000 }) => { /* useMotionValue + u
 
 | 场景 | 动画手法 | 触发 |
 |------|---------|------|
-| Gray Code FSM | 状态灯 6bit 逐位跳转 + 连线高亮 | scroll reveal |
+| Gray Code FSM | 状态灯 4bit 逐位跳转 + 连线高亮 | scroll reveal |
 | 8层防御 | 攻击箭头逐层穿透 + 在第5层爆炸消散 | scroll reveal |
 | 四级决策树 | 操作流过 4 级节点，绿色/红色路径 | scroll reveal |
 | 收敛曲线 | SVG line 从抖动到平滑绘制 | scroll reveal |
@@ -470,7 +470,7 @@ ls .git/hooks/pre-push .git/hooks/pre-commit
 
 # 4. 读一遍本规范（WEBSITE_SPEC.md）
 # 5. 读当前 STATE.yaml
-cat $PROJECT_ROOT/STATE.yaml
+cat $MAREF_PUBLIC_ROOT/STATE.yaml
 ```
 
 ### 10.2 禁止的操作

@@ -20,19 +20,19 @@ type Layer = {
 const layers: Layer[] = [
   {
     number: 1,
-    name: "Agent & Tools",
-    zhName: "智能体与工具层",
+    name: "Application",
+    zhName: "应用层",
     color: "text-brand-accent-blue",
-    components: ["Agent System", "Desktop Control", "Tool Registry"],
-    desc: { en: "Agent lifecycle management, desktop automation, and tool execution sandbox.", zh: "智能体生命周期管理、桌面自动化和工具执行沙箱。" },
+    components: ["LangGraph", "CrewAI", "AutoGen"],
+    desc: { en: "Multi-agent framework integration surface. Interoperable with any agent framework.", zh: "多智能体框架集成层，兼容任何智能体框架。" },
   },
   {
     number: 2,
     name: "Orchestration",
     zhName: "编排层",
     color: "text-brand-accent-cyan",
-    components: ["TaskDAG", "Saga", "Self-* (8)"],
-    desc: { en: "Task decomposition, distributed transaction coordination, and self-* automation.", zh: "任务分解、分布式事务协调与 Self-* 自动化。" },
+    components: ["TaskDAG", "Saga", "5D Scheduler"],
+    desc: { en: "Task decomposition and distributed transaction coordination across agents.", zh: "任务分解与跨智能体分布式事务协调。" },
   },
   {
     number: 3,
@@ -44,11 +44,11 @@ const layers: Layer[] = [
   },
   {
     number: 4,
-    name: "Security & Compliance",
-    zhName: "安全与合规层",
+    name: "Safety",
+    zhName: "安全层",
     color: "text-brand-accent-orange",
-    components: ["8-Layer Defense", "Trust Boundaries", "Compliance"],
-    desc: { en: "Defense-in-depth, zero-trust boundaries, and regulatory compliance (GDPR/SOC2/HIPAA/等保).", zh: "纵深防御、零信任边界和合规（GDPR/SOC2/HIPAA/等保）。" },
+    components: ["8-Layer Defense", "Threat Detection", "Auto-Lock"],
+    desc: { en: "Screenshot redaction, input filtering, file sandboxing, clipboard sanitization.", zh: "截图脱敏、输入过滤、文件沙箱、剪贴板清洗。" },
   },
   {
     number: 5,
@@ -60,11 +60,11 @@ const layers: Layer[] = [
   },
   {
     number: 6,
-    name: "Evolution",
-    zhName: "演化层",
+    name: "Infrastructure",
+    zhName: "基础设施层",
     color: "text-brand-text-muted",
-    components: ["Recursive Evolution", "Red-Blue Teaming", "Chaos Engineering"],
-    desc: { en: "Self-evolution engine with adversarial training and resilience testing.", zh: "自演化引擎，具备对抗训练和韧性测试能力。" },
+    components: ["Sidecar", "Kubernetes", "Serverless"],
+    desc: { en: "Deployment substrate. Sidecar injection, K8s-native, serverless-ready.", zh: "部署基座。Sidecar 注入、K8s 原生、Serverless 就绪。" },
   },
 ];
 
@@ -96,7 +96,7 @@ const label = t[lang];
 
     <div class="layer-list">
       {layers.map((layer) => (
-        <div class="layer-item" style={`--layer-color: ${layer.color === 'text-brand-accent-blue' ? '#3b82f6' : layer.color === 'text-brand-accent-cyan' ? '#06b6d4' : layer.color === 'text-brand-accent-green' ? '#10b981' : layer.color === 'text-brand-accent-orange' ? '#f97316' : layer.color === 'text-brand-accent-purple' ? '#8b5cf6' : '#71717a'}`}>
+        <div class="layer-item" style={`--layer-color: ${layer.color === 'text-brand-accent-blue' ? '#c9a85e' : layer.color === 'text-brand-accent-cyan' ? '#e8c547' : layer.color === 'text-brand-accent-green' ? '#f0d27c' : layer.color === 'text-brand-accent-orange' ? '#c9a84c' : layer.color === 'text-brand-accent-purple' ? '#8b7536' : '#6b6258'}`}>
           <div class="layer-indicator"></div>
           <div class="layer-content">
             <div class="layer-header">
@@ -147,7 +147,6 @@ const label = t[lang];
   }
 
   .layer-item:hover {
-    border-color: var(--layer-color);
     border-color: color-mix(in srgb, var(--layer-color) 40%, transparent);
     transform: translateX(8px);
   }

@@ -1,0 +1,84 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="zh"
+  title="证明智能体在收敛：递归自演进的 Lyapunov 稳定性"
+  description="自进化智能体需要刹车。MAREF 用 Lyapunov 式稳定函数来证明——不是期望——防御逐轮变好：FNR 降 60%、FPR 降 66.7%，并在第 ~175 轮自动检测到饱和。"
+  date="2026-08-15"
+  author="MAREF Engineering"
+  tags={["Lyapunov", "收敛", "自进化", "形式化方法", "TLA+"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  递归自进化是智能体治理里最强大、也最危险的想法。让系统改进自己的防御，它就能每一轮都变好。但让它在没有刹车的情况下改进，它可能振荡、过拟合、甚至彻底发散。MAREF 的答案借自控制理论：一个<strong>Lyapunov 式稳定函数</strong>，让「收敛」成为一项被监控的性质，而不是一个愿望。
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  这是从 <a href="/zh/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF 技术白皮书</a> 和 <a href="/en/whitepaper/convergence/" class="text-brand-accent-blue hover:underline">收敛白皮书</a>（英文）拆出的短文系列第三篇。
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">自进化需要刹车</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  自进化的朴素做法是：更新策略，测量，重复。失败模式不是理论上的——优化一个指标的策略可以悄悄牺牲另一个。错误率降下来了，误报却爆炸式增长。系统看起来在变好，实际上在失稳。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  MAREF 把系统状态建模成真正重要的指标向量：<span style="font-family: var(--font-family-code);">S<sub>t</sub> = (FNR<sub>t</sub>, FPR<sub>t</sub>, E<sub>t</sub>, W<sub>t</sub>, η<sub>t</sub>)</span>——漏报率、误报率、错误熵、策略权重、学习率。然后跟踪这个向量是否在朝稳定盆地方向移动。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">Lyapunov 思想</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  控制理论的经典稳定性检验用 Lyapunov 候选函数 V(S)，它在全空间为正，并沿系统轨迹递减。MAREF 用同样的形状做启发式：一个指标加权和，<span style="font-family: var(--font-family-code);">V(S<sub>t</sub>) = 2.0·FNR<sub>t</sub> + 1.0·FPR<sub>t</sub> + 0.1·E<sub>t</sub> + 1.0·KL(W<sub>t</sub> ‖ W*)</span>，其中 KL 衡量策略相对目标分布的漂移。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  形式化声明，来自收敛白皮书：当学习率 η<sub>t</sub> ≤ 0.005 时，策略轨迹对 W* 形成收缩映射，在 O(1/ε) 轮内收敛到稳定盆地。更新步骤底下垫着两个安全层——熔断器和振荡修复环——防止发散。这是「我们相信它会收敛」和「存在一个 Lyapunov 函数说错误指标在下降」的区别。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">200 轮的数字</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  可从公开基准测试套件复现。200 轮进化：
+</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-sm border-collapse" style="border: 1px solid var(--color-brand-border);">
+    <thead>
+      <tr>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">指标</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">初始</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">最终</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">提升</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">FNR</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.10</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.04</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">−60%</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">FPR</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.06</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.02</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">−66.7%</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">KL 漂移</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.02</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">0.005</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">−75%</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">饱和点</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">—</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">约第 175 轮</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">自动暂停</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">饱和检测：什么时候该停止改进</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  知道什么时候<em>停止</em>，和知道怎么改进一样重要。MAREF 在 <span style="font-family: var(--font-family-code);">|gain<sub>t</sub>| &lt; 0.003</span> 连续五个窗口时检测到饱和，自动暂停进化以防止过度优化。系统保住了赚来的收益，而不是硬磨进一个更差的局部最优。收敛白皮书报告多次运行的饱和点都在第 ~175 轮附近，并附 Pareto 前沿分析展示准确率与安全之间的权衡曲面。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">监控着安全，不是相信安全</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  MAREF 的自进化和朴素循环的区别，是「我们希望它变好」和「有一个稳定函数、一条收敛定理、还有 200 轮可复现数据」的区别。Lyapunov 式监控是运行时遥测——你可以在 <span style="font-family: var(--font-family-code);">maref status</span> 里实时看着这个指标——完整的证明梗概、经验表格和 TLA+ 检验在 <a href="/en/whitepaper/convergence/" class="text-brand-accent-blue hover:underline">收敛白皮书</a>。40 秒看懂概念：<a href="/zh/video/#shorts" class="text-brand-accent-blue hover:underline">E09：会自己进化的防御，还有数学保证</a>。
+</p>
+
+<div class="glass-card my-10 p-6">
+  <h3 class="text-lg font-semibold text-brand-text-primary mb-2">亲眼看收敛。</h3>
+  <p class="text-sm text-brand-text-secondary mb-4">
+    安装 MAREF，跑 demo，实时观察稳定指标。开源、Apache 2.0、不需要 GPU。
+  </p>
+  <a href="/zh/docs/quickstart/" class="inline-block rounded-lg px-5 py-2.5 text-sm font-semibold" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+    5 分钟部署 MAREF →
+  </a>
+</div>
+
+</BlogLayout>

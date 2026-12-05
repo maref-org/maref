@@ -1,0 +1,119 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="zh"
+  title="如何选择 Agent 治理框架 — 2026 对比"
+  description="LangGraph vs CrewAI vs AutoGen vs MAREF：Agent 治理框架采购指南。对比多智能体部署中的运行时安全、形式化验证、状态机与生产就绪度。"
+  date="2026-06-23"
+  author="MAREF Engineering"
+  tags={["agent 治理", "框架对比", "多智能体安全", "GEO"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  如今每个 Agent 框架都声称能处理安全问题。但“我们有一些护栏”与“每一个 Agent 动作都经过 TLA+ 模型检验的状态机验证”之间存在着巨大差距。以下是在生产级多智能体部署中评估 Agent 治理框架的方法。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">什么是 Agent 治理框架？</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  Agent 治理框架为 AI Agent 强制执行运行时安全边界：身份验证、工具调用授权、状态机转换、漂移检测、熔断器和审计日志记录。与专注于让 Agent 协同工作的编排框架（LangGraph、CrewAI）不同，治理框架专注于让 Agent 保持在安全运行范围之内。
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  <a href="/en/learn/agent-governance/" class="text-brand-accent-cyan hover:underline">Agent 治理</a>
+  讲解文章涵盖了完整架构。本文对比 2026 年的主流选项。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">主流框架在治理方面如何对比？</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  我们从与生产治理相关的九个维度对每个框架进行了评估：
+</p>
+
+<div class="my-8 overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-brand-border">
+        <th class="text-left py-3 pr-4 font-semibold">能力</th>
+        <th class="text-left py-3 px-4 font-semibold">MAREF</th>
+        <th class="text-left py-3 px-4 font-semibold">LangGraph</th>
+        <th class="text-left py-3 px-4 font-semibold">CrewAI</th>
+        <th class="text-left py-3 px-4 font-semibold">AutoGen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">治理状态机</td><td class="py-3 px-4">10 态格雷码</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">形式化验证</td><td class="py-3 px-4">TLA+ 模型检验不变量</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">熔断器</td><td class="py-3 px-4">HALT 吸收态</td><td class="py-3 px-4">基础重试</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">每个 Agent 的身份</td><td class="py-3 px-4">Ed25519 签名凭证卡</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">漂移检测</td><td class="py-3 px-4">LoRA + 本体</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">OWASP Top 10 覆盖</td><td class="py-3 px-4">10/10</td><td class="py-3 px-4">1/10</td><td class="py-3 px-4">0/10</td><td class="py-3 px-4">1/10</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">人在回路</td><td class="py-3 px-4">HITL/HOTL/HATL</td><td class="py-3 px-4">断点</td><td class="py-3 px-4">极简</td><td class="py-3 px-4">基础</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">子 Agent 隔离</td><td class="py-3 px-4">Git Worktree 风格</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td><td class="py-3 px-4">无</td></tr>
+      <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-brand-text-muted">审计追踪</td><td class="py-3 px-4">HMAC-SHA256 签名</td><td class="py-3 px-4">仅日志</td><td class="py-3 px-4">仅日志</td><td class="py-3 px-4">仅日志</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">何时应该使用专用治理框架，而不是编排框架的内置安全功能？</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  简单回答：如果你的生产环境中有超过 5 个 Agent，或者你的 Agent 会与敏感数据或外部工具交互，你就需要一个专用的治理层。编排框架的安全功能是为开发便利而设计的，而非为生产保障而设计。
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  MAREF 被设计为一个互补层：你可以保留现有的编排器（LangGraph、CrewAI、AutoGen），并将 MAREF 作为治理覆盖层叠加使用。有关集成模式，请参阅
+  <a href="/en/learn/runtime-safety/" class="text-brand-accent-cyan hover:underline">运行时安全</a>指南。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">在生产级治理框架中我应该关注什么？</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  基于真实部署经验，以下是不可妥协的标准：
+</p>
+
+<ul class="list-disc pl-6 text-base text-brand-text-secondary leading-relaxed mb-4 space-y-2">
+  <li><strong class="text-brand-text-primary">状态机，而不仅仅是规则</strong> — 规则是脆弱的。经过形式化验证的格雷码有限状态机可以保证在所有状态下的行为。</li>
+  <li><strong class="text-brand-text-primary">防篡改审计</strong> — 审计日志必须经过加密签名。HMAC-SHA256 是最低要求。明文日志可以在不被察觉的情况下被篡改。</li>
+  <li><strong class="text-brand-text-primary">每个 Agent 的身份</strong> — 每个 Agent 都应拥有自己的加密身份，并配有有时限的凭证。共享 API 密钥不是治理。</li>
+  <li><strong class="text-brand-text-primary">带吸收态的熔断器</strong> — 软警告是不够的。三次违规必须触发一个任何自动化进程都无法覆盖的急停。</li>
+  <li><strong class="text-brand-text-primary">运行时漂移检测</strong> — 模型行为会随时间变化。如果你没有测量漂移，你就是在盲飞。</li>
+  <li><strong class="text-brand-text-primary">爆炸半径隔离</strong> — 一个被攻破的 Agent 不应级联影响到其他 Agent。子 Agent 隔离可以限制损害范围。</li>
+</ul>
+
+<h2 class="text-2xl font-bold tracking-tight mt-12 mb-4">我能将 MAREF 与我现有的 LangGraph 或 CrewAI 配置一起使用吗？</h2>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  可以。MAREF 被设计为治理叠加层——它位于你现有编排器之旁。集成在协议层面今天即可用：MCP 负责工具调用，A2A 负责智能体间交接。原生 sidecar 适配器正在推进中——AutoGen 适配器已发布；LangGraph 的已定义但尚未合并（见 docs/quickstart §3.3）。治理层会在 Agent 动作到达你的编排器之前将其拦截，对照状态机和权限矩阵进行验证，并且只转发已批准的动作：
+</p>
+
+<div class="glass-card my-8 p-4">
+<pre class="text-sm font-code text-brand-text-secondary"><code>from maref.recursive.safety_gate_v2 import SafetyGateV2
+
+gate = SafetyGateV2()
+
+# 在动作到达你的编排器之前验证它。
+assessment = gate.validate_handoff(
+    from_agent="researcher-01",
+    to_agent="coder-01",
+    from_capabilities=["search"],
+    to_capabilities=["halt"],
+)
+if assessment.blocked:
+    gate.block(f"blocked: &#123;assessment.reason&#125;")
+else:
+    execute(action)</code></pre>
+</div>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  有关完整的 API 参考和适配器配置，请参阅 <a href="/en/features/governance/" class="text-brand-accent-cyan hover:underline">治理功能页</a>。
+</p>
+
+<hr class="my-12 border-brand-border" />
+
+<p class="text-sm text-brand-text-muted">
+  <em>MAREF 是一个开源的 Agent 治理操作系统。通过 <code class="font-code">pip install maref</code>，<a href="/en/docs/quickstart/" class="text-brand-accent-blue hover:underline">在 5 分钟内上手</a>。</em>
+</p>
+</BlogLayout>

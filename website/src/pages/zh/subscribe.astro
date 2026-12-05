@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/ui/Footer.astro";
+import NavBar from "@/components/ui/NavBar.astro";
+import NewsletterForm from "@/components/NewsletterForm.astro";
+
+const locale = "zh";
+const title = "订阅更新";
+const description = "订阅 MAREF 的产品更新、版本发布与治理研究文章。";
+const canonical = "/zh/subscribe";
+---
+
+<BaseLayout {title} {description} {canonical} locale="zh">
+  <NavBar locale={locale} />
+
+  <main class="mx-auto px-6 pt-[16rem] pb-24" style="max-width: 640px;">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">订阅更新</h1>
+    <p class="text-brand-text-secondary leading-relaxed">
+      产品更新、版本发布与治理研究文章。低频发送，不用于广告，可随时退订。
+    </p>
+
+    <NewsletterForm locale={locale} />
+
+    <p class="mt-10 text-sm text-brand-text-muted leading-relaxed">
+      我们只在你主动提交时收集邮箱，用于发送上述内容；不会出售或共享给第三方。
+      详见 <a href="/zh/privacy" class="text-brand-accent-blue hover:underline">隐私政策</a>。
+    </p>
+  </main>
+
+  <Footer locale={locale} />
+</BaseLayout>

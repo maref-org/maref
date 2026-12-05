@@ -1,0 +1,54 @@
+---
+import ScrollTimeline from "./ScrollTimeline";
+
+export interface Props {
+  locale?: string;
+}
+
+const { locale = "zh" } = Astro.props;
+
+interface Milestone {
+  year: string;
+  title: string;
+  desc: string;
+}
+
+const content: Record<string, { eyebrow: string; title: string; subtitle: string; milestones: Milestone[] }> = {
+  zh: {
+    eyebrow: "Timeline · Technology Evolution",
+    title: "从测试到智能体：一条技术演进之路",
+    subtitle: "向下滚动，让时间线横向流动——每一站都是一个改变机器如何「思考」的瞬间。",
+    milestones: [
+      { year: "1950", title: "图灵测试", desc: "图灵提出：机器能否通过对话让人无法分辨真假。" },
+      { year: "1956", title: "达特茅斯会议", desc: "「人工智能」一词诞生，一个领域正式开启。" },
+      { year: "1997", title: "Deep Blue", desc: "计算机首次在标准规则下战胜国际象棋世界冠军。" },
+      { year: "2011", title: "Watson", desc: "系统在《危险边缘》中击败人类选手，自然语言理解登台。" },
+      { year: "2016", title: "AlphaGo", desc: "深度学习在围棋这一「直觉型」棋盘上击败世界冠军。" },
+      { year: "2017", title: "Transformer", desc: "注意力机制发布，成为现代大语言模型的基石。" },
+      { year: "2020", title: "GPT-3", desc: "千亿参数规模展示出「少样本学习」的涌现能力。" },
+      { year: "2022", title: "生成式 AI", desc: "文本、图像、代码的生成能力进入大众视野。" },
+      { year: "2026", title: "智能体时代", desc: "模型从「回答问题」走向「自主执行任务」。" },
+    ],
+  },
+  en: {
+    eyebrow: "Timeline · Technology Evolution",
+    title: "From Test to Agents: An Evolution Roadmap",
+    subtitle: "Scroll down to let the timeline flow sideways — each stop is a moment that changed how machines think.",
+    milestones: [
+      { year: "1950", title: "Turing Test", desc: "Turing asked whether a machine could converse indistinguishably from a human." },
+      { year: "1956", title: "Dartmouth", desc: "The term \"artificial intelligence\" is coined; a field begins." },
+      { year: "1997", title: "Deep Blue", desc: "A computer beats the chess world champion under standard rules." },
+      { year: "2011", title: "Watson", desc: "A system wins Jeopardy!, putting natural-language understanding on stage." },
+      { year: "2016", title: "AlphaGo", desc: "Deep learning beats a world champion at the intuitive game of Go." },
+      { year: "2017", title: "Transformer", desc: "Attention is all you need — the cornerstone of modern LLMs." },
+      { year: "2020", title: "GPT-3", desc: "Hundreds of billions of parameters reveal emergent few-shot ability." },
+      { year: "2022", title: "Generative AI", desc: "Text, image, and code generation go mainstream." },
+      { year: "2026", title: "Agent Era", desc: "Models move from answering questions to executing tasks." },
+    ],
+  },
+};
+
+const t = content[locale] || content.zh;
+---
+
+<ScrollTimeline client:visible content={t} />

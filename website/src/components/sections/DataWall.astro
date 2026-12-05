@@ -7,16 +7,16 @@ const { locale = "en" } = Astro.props;
 
 const metrics = {
   en: [
-    { value: "4300+", label: "Tests", color: "text-brand-accent-blue" },
-    { value: "82%", label: "Coverage", color: "text-brand-accent-cyan" },
-    { value: "4", label: "Decision Tiers", color: "text-brand-accent-green" },
-    { value: "100%", label: "Red Line Block Rate", color: "text-brand-accent-blue" },
+    { value: "10", label: "Governance states", color: "text-brand-accent-blue" },
+    { value: "<10ms", label: "Safety gate P99", color: "text-brand-accent-cyan" },
+    { value: ">100/s", label: "Audit throughput", color: "text-brand-accent-green" },
+    { value: ">500/s", label: "FSM transitions", color: "text-brand-accent-blue" },
   ],
   zh: [
-    { value: "4300+", label: "测试用例", color: "text-brand-accent-blue" },
-    { value: "82%", label: "覆盖率", color: "text-brand-accent-cyan" },
-    { value: "4", label: "决策层级", color: "text-brand-accent-green" },
-    { value: "100%", label: "红线阻止率", color: "text-brand-accent-blue" },
+    { value: "10", label: "治理状态", color: "text-brand-accent-blue" },
+    { value: "<10ms", label: "安全门 P99", color: "text-brand-accent-cyan" },
+    { value: ">100/s", label: "审计吞吐", color: "text-brand-accent-green" },
+    { value: ">500/s", label: "FSM 转移速率", color: "text-brand-accent-blue" },
   ],
 };
 

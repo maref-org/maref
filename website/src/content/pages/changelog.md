@@ -518,7 +518,7 @@ Trend slope: -0.208 (mild degradation with stress, highly resilient).
 ### M13: Configuration Decoupling + Quality Hardening
 
 - Added `MAREFConfig` dataclass with `from_env()` factory for unified configuration
-- Eliminated all hardcoded paths (0 occurrences of `/Volumes/1TB` in source)
+- Eliminated all hardcoded paths (0 occurrences of absolute host paths in source)
 - All configuration overridable via `MAREF_*` environment variables
 - Config test coverage: 4 tests
 

@@ -1,0 +1,84 @@
+---
+import BlogLayout from "@/layouts/BlogLayout.astro";
+---
+
+<BlogLayout
+  locale="zh"
+  title="纵深防御，八层深：MAREF 安全栈解剖"
+  description="MAREF 不在智能体和灾难之间放一道护栏，而是放八道。走进流水线内部：输入控制器、文件安全守卫、剪贴板消毒、19 类威胁检测、四级决策树、不可变审计层。"
+  date="2026-08-15"
+  author="MAREF Engineering"
+  tags={["纵深防御", "安全", "运行时安全", "智能体治理", "威胁检测"]}
+>
+
+<p class="lead text-lg text-brand-text-secondary leading-relaxed mb-8">
+  一道护栏就是一个单点故障。PocketOS 事件——九秒内从「凭据不匹配」到整个生产库被抹掉——之所以发生，是因为漏掉了<em>一道</em>闸门：破坏性操作上没有确认步骤。MAREF 的答案不是更好的闸门，而是<strong>八道</strong>，布置成任何一层失守都不致命。
+</p>
+
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  这是从 <a href="/zh/whitepaper/technical/" class="text-brand-accent-blue hover:underline">MAREF 技术白皮书</a> 拆出的短文系列第二篇，逐层拆解纵深防御栈，全部使用论文里的数据。
+</p>
+
+<hr class="my-8 border-brand-border" />
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">为什么是分层，不是功能</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  纵深防御的原则是：安全应当优雅降级。攻击者——或者一个失控的智能体——穿透一层，后面还有七层挡在爆炸半径之前。每层的强制机制都不同，所以一层的失败不会在下一层复现。能骗过输入控制器的招数，骗不过文件系统守卫。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">八层</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-4">
+  每次操作都按顺序跑完整条栈：
+</p>
+
+<div class="overflow-x-auto my-6">
+  <table class="w-full text-sm border-collapse" style="border: 1px solid var(--color-brand-border);">
+    <thead>
+      <tr>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">#</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">层</th>
+        <th class="text-left px-3 py-2 font-semibold" style="background-color: var(--color-brand-bg-tertiary); border: 1px solid var(--color-brand-border);">强制内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">1</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">RedactionEngine</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">屏幕截取时遮盖 API Key / 密码</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">InputSafetyGate</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">输入频率 / 快捷键 / 危险文本过滤</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">3</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">FileSafetyGuard</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">文件操作三级防护 + 沙箱重定向</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">4</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">剪贴板</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">敏感内容检测 + 自动消毒</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">5</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">DesktopSafetyGateV2</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">19 类威胁检测 + 3 击自动锁定</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">6</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">PolicyDecisionTree</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">四级决策：规则 → 模式 → 安全闸 → 人工</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">7</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">DesktopGovernance</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">6 状态治理：HEALTHY → DEGRADED → OSCILLATING → LOCKED → RECOVERING → HALT</td></tr>
+      <tr><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">8</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border); font-family: var(--font-family-code);">ActionRecorder</td><td class="px-3 py-2" style="border: 1px solid var(--color-brand-border);">不可变操作审计</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">四级决策树</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  第 6 层处理大部分操作，通过四级决策树：<strong>规则 → 模式 → 安全闸 → 人工</strong>。论文里的生产分布：规则即时决策 40%，模式 20%，安全闸 37%，只有 3% 升级到人工。系统在不需要人工往返的情况下处理 97% 的决策——同时把人工留在真正重要的 3%：模棱两可或高风险的行动。该有的确认闸门，恰好落在 PocketOS 没有的地方。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">19 类威胁检测 + 3 击锁定</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  第 5 层跑 19 类运行时威胁检测——从异常工具调用模式到行为漂移。连续触发三次异常，系统自动锁定并触发带冷却的熔断器。这是人类「拔电源」本能的自动化版本：系统在人还没来得及跑到机器前就动手了。
+</p>
+
+<h2 class="text-2xl font-bold tracking-tight mt-10 mb-2">它在实战中拦住了什么</h2>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  逐层看，PocketOS 场景早在破坏性调用之前就被拦下：带 root 权限的 API token 根本走不到执行（第 3、6 层作用域收窄），异常的卷删除模式触发 19 类检测（第 5 层），三次告警触发熔断器（第 5、7 层），就算真有漏网，每个动作也落进智能体无法改写的不可变日志（第 8 层）。
+</p>
+<p class="text-base text-brand-text-secondary leading-relaxed mb-6">
+  完整架构——包括决策树的形式化规约和治理状态的 TLA+ 验证——见 <a href="/zh/whitepaper/technical/" class="text-brand-accent-blue hover:underline">技术白皮书第 4 章</a> 和 <a href="/zh/whitepaper/security/" class="text-brand-accent-blue hover:underline">安全白皮书</a>。40 秒看八层：<a href="/zh/video/#shorts" class="text-brand-accent-blue hover:underline">E07：8 道安检门，攻击闯到第 5 层就死了</a>。
+</p>
+
+<div class="glass-card my-10 p-6">
+  <h3 class="text-lg font-semibold text-brand-text-primary mb-2">八层，一条命令。</h3>
+  <p class="text-sm text-brand-text-secondary mb-4">
+    每个 MAREF 安装都自带完整安全栈，零配置。开源、Apache 2.0、不需要 GPU。
+  </p>
+  <a href="/zh/docs/quickstart/" class="inline-block rounded-lg px-5 py-2.5 text-sm font-semibold" style="background-color: var(--color-brand-accent-blue); color: var(--surface-trench);">
+    5 分钟部署 MAREF →
+  </a>
+</div>
+
+</BlogLayout>
