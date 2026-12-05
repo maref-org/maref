@@ -28,5 +28,8 @@
     "@docusaurus/module-type-aliases": "^3.6.0",
     "@docusaurus/tsconfig": "^3.6.0",
     "typescript": "^5.5.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0"
   }
 }
