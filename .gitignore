@@ -12,11 +12,13 @@ __pycache__/
 build/
 develop-eggs/
 dist/
-downloads/
+/downloads/
 eggs/
 .eggs/
-lib/
+/lib/
 !gui/src/lib/
+!website/src/lib/
+!website/public/downloads/
 lib64/
 parts/
 sdist/
