@@ -1,5 +1,15 @@
 # MAREF — Agent Governance Operating System
 
+> The governance & trust layer on top of agent interop protocols — **ACPs (GB/Z 185) · A2A · MCP**.
+
+**ACPs gives you identity, discovery, interaction. MAREF gives you trust, authorization, tamper-proof audit, and circuit breaking.**
+
+- **Identity → Trust**: 5-factor Trust Engine + 4-tier authorization over ACPs identity/CA
+- **Logs → Audit Chain**: turn AMP monitor logs into verifiable (Ed25519 + Merkle) tamper-proof audit
+- **ACL → Runtime**: runtime decision-making and circuit breaking on top of static group ACL
+
+**Sits on top of**: GB/Z 185 (ACPs) · Google A2A · Anthropic MCP
+
 > **Lexsi AI Safety Hackathon 2026 · Track 2a + 2b submission**
 > Write-up: [`docs/lexsi-hackathon/REPORT.md`](docs/lexsi-hackathon/REPORT.md) ·
 > runnable code: [`hackathon/lexsi-track2a/`](hackathon/lexsi-track2a/) ·

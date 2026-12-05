@@ -1,5 +1,15 @@
 # MAREF — Agent 治理操作系统
 
+> 智能体互联协议（**ACPs / GB/Z 185 · A2A · MCP**）之上的治理与信任层。
+
+**ACPs 给你身份、发现、交互；MAREF 给你信任分级、授权决策、防篡改审计与熔断。**
+
+- **身份 → 信任**：在 ACPs 身份/CA 之上做 5 因子 Trust Engine + 4-tier 授权决策
+- **日志 → 审计链**：把 AMP 监控采集的日志变成可验证（Ed25519 + Merkle）防篡改审计链
+- **ACL → 运行时**：在静态群组 ACL 之上做运行时决策与熔断
+
+**协议之上**：GB/Z 185（ACPs）· Google A2A · Anthropic MCP
+
 **M**ulti-**A**gent **R**ecursive **E**ngineering **F**ramework
 
 <p align="center">
