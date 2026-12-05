@@ -1,0 +1,79 @@
+name: Deploy maref.cc (website)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/deploy-maref-cc.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-maref-cc
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+          cache-dependency-path: website/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check Cloudflare credentials
+        run: |
+          if [ -z "${CF_TOKEN:-}" ] || [ -z "${CF_ACCOUNT:-}" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 未配置，生产部署无法执行"
+            exit 1
+          fi
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy to Cloudflare Pages (maref-cc)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: website
+          command: pages deploy dist --project-name=maref-cc --branch main
+
+      - name: Verify production (llms.txt version)
+        run: |
+          set -euo pipefail
+          repo_ver="$(grep -m1 '^- Version:' public/llms.txt | sed 's/^- Version: *//')"
+          for i in $(seq 1 12); do
+            live_ver="$(curl -fsS --max-time 20 -A "Mozilla/5.0 (compatible; maref-deploy-verify)" https://maref.cc/llms.txt | grep -m1 '^- Version:' | sed 's/^- Version: *//' || true)"
+            if [ -n "$live_ver" ] && [ "$live_ver" = "$repo_ver" ]; then
+              echo "OK: maref.cc/llms.txt = $live_ver"
+              exit 0
+            fi
+            echo "propagating: repo=$repo_ver live=${live_ver:-<none>} ($i/12)"
+            sleep 10
+          done
+          echo "::error::部署核验失败: repo=$repo_ver live=${live_ver:-<none>}"
+          exit 1
