@@ -1,11 +1,11 @@
 {
   "payload": {
     "schema": "maref.runtime_attestation/v1",
-    "generated_at": "2026-12-12T18:00:47Z",
+    "generated_at": "2026-12-13T00:00:54Z",
     "source": {
       "component": "maref-meta-monitor",
-      "report_sha256": "38284d3322ec2290c3377cad5030faa0c6ff88ef39da7ade3c2c86054346ee42",
-      "report_timestamp": 1797098194.313644
+      "report_sha256": "224df29dad604a8fd094835d1b459fa4c3829ad6245e709314055b57dcad176d",
+      "report_timestamp": 1797119797.4881349
     },
     "claims": {
       "all_passed": true,
@@ -42,6 +42,6 @@
   "signature": {
     "alg": "ed25519",
     "key_id": "1c650ce065489fd165f20cc14c948a29",
-    "value": "HcK3ZbT1wBixqTycoz4sWokmA8Nrk5dcYIJS2XKNA9lf+nUmJWAAEveOORmZ6jUpiCS+1HqWEs5CSu1xWP+9Cw=="
+    "value": "mhmO8iUhpPAVNDrw6vyCLS2TVTyIcdX7Lz5xx+6McJzxn9r6S0dNy+48jt5OXnHbu0/v/ow/1/0nVf8fgHTlAQ=="
   }
 }
