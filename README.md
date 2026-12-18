@@ -202,6 +202,8 @@ maref serve --port 8000
 open http://localhost:8000
 ```
 
+> **If MAREF catches your agent stepping out of bounds, a star tells us to keep building.** → [⭐ Star MAREF](https://github.com/maref-org/maref/stargazers)
+
 ### The Ruler (AG-Conformance)
 
 `pip install maref` also ships the **ruler**: a runtime-agnostic checker that turns

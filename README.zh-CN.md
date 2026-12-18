@@ -94,6 +94,8 @@ maref serve --port 8000
 open http://localhost:8000
 ```
 
+> **如果 MAREF 拦下过你的 Agent 越界调用，给我们一颗星，让我们继续把它做好。** → [⭐ Star MAREF](https://github.com/maref-org/maref/stargazers)
+
 ### 快速启动示例
 
 **方式一：命令行模式**
