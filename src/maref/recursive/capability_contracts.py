@@ -84,16 +84,16 @@ class CapabilityContract:
         errors: list[str] = []
         required_fields = self.input_schema.get("required", [])
         if isinstance(required_fields, list):
-            for field in required_fields:
-                if isinstance(field, str) and field not in input_data:
-                    errors.append(f"missing required input field: {field}")
+            for field_name in required_fields:
+                if isinstance(field_name, str) and field_name not in input_data:
+                    errors.append(f"missing required input field: {field_name}")
         props = self.input_schema.get("properties", {})
         if isinstance(props, dict):
-            for field, field_schema in props.items():
-                if field in input_data and isinstance(field_schema, dict):
+            for field_name, field_schema in props.items():
+                if field_name in input_data and isinstance(field_schema, dict):
                     expected_type = field_schema.get("type")
-                    if expected_type and not self._check_type(input_data[field], expected_type):
-                        errors.append(f"type mismatch for {field}: expected {expected_type}")
+                    if expected_type and not self._check_type(input_data[field_name], expected_type):
+                        errors.append(f"type mismatch for {field_name}: expected {expected_type}")
         return len(errors) == 0, errors
 
     def validate_output(self, output_data: dict[str, Any]) -> tuple[bool, list[str]]:
@@ -102,9 +102,9 @@ class CapabilityContract:
         errors: list[str] = []
         required_fields = self.output_schema.get("required", [])
         if isinstance(required_fields, list):
-            for field in required_fields:
-                if isinstance(field, str) and field not in output_data:
-                    errors.append(f"missing required output field: {field}")
+            for field_name in required_fields:
+                if isinstance(field_name, str) and field_name not in output_data:
+                    errors.append(f"missing required output field: {field_name}")
         return len(errors) == 0, errors
 
     @staticmethod
