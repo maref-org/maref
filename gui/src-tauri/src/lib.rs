@@ -132,7 +132,7 @@ fn spawn_pet_window(app: tauri::AppHandle, species: String) -> Result<(), String
     let species_clone = species.clone();
     let w = win.clone();
     win.once("tauri://created", move |_| {
-        let _ = w.eval(&format!(
+        let _ = w.eval(format!(
             r#"window.__PET_INIT__ = {{ species: "{}" }};
                window.dispatchEvent(new Event('pet-init'));"#,
             species_clone
@@ -156,7 +156,7 @@ fn move_pet_window(app: tauri::AppHandle, x: f64, y: f64) -> Result<(), String> 
 fn pet_speak_bubble(app: tauri::AppHandle, text: String) -> Result<(), String> {
     if let Some(win) = app.get_webview_window("pet") {
         let escaped = text.replace('"', "\\\"").replace('\n', "\\n");
-        let _ = win.eval(&format!(r#"window.__PET_SPEAK__("{}");"#, escaped));
+        let _ = win.eval(format!(r#"window.__PET_SPEAK__("{}");"#, escaped));
     }
     Ok(())
 }
@@ -172,7 +172,7 @@ fn hide_pet_window(app: tauri::AppHandle) -> Result<(), String> {
 #[tauri::command]
 fn switch_pet_species(app: tauri::AppHandle, species: String) -> Result<(), String> {
     if let Some(win) = app.get_webview_window("pet") {
-        let _ = win.eval(&format!(
+        let _ = win.eval(format!(
             r#"window.__PET_SWITCH__ = {{ species: "{}" }};
                window.dispatchEvent(new Event('pet-switch'));"#,
             species
