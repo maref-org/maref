@@ -92,7 +92,9 @@ class CapabilityContract:
             for field_name, field_schema in props.items():
                 if field_name in input_data and isinstance(field_schema, dict):
                     expected_type = field_schema.get("type")
-                    if expected_type and not self._check_type(input_data[field_name], expected_type):
+                    if expected_type and not self._check_type(
+                        input_data[field_name], expected_type
+                    ):
                         errors.append(f"type mismatch for {field_name}: expected {expected_type}")
         return len(errors) == 0, errors
 
