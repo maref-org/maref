@@ -1,33 +1,33 @@
 {
-  "report_id": "1ed57190-a7ca-45ae-a5a9-d06f32b9d492",
+  "report_id": "d72c7dd0-85cf-479b-87b7-3338d8fd1688",
   "report_version": "1.0",
-  "created_at": "2026-12-19T01:33:10.549786+00:00",
+  "created_at": "2026-12-20T01:18:14.039705+00:00",
   "generated_by": "maref v0.55.4",
   "signer_fingerprint": "cbac8750e6b1db3a",
-  "merkle_root": "5f0a32402e806f59adf7c38317dd0f42c231f9035c801aabd98a462c0663abcb",
+  "merkle_root": "2ee3bdacb059edf4dd8d7e34af5d1ac4b8b868386d610f25f03115e2aeace401",
   "audit_summary": {
-    "total_events": 26984,
+    "total_events": 27268,
     "time_range_start": 1792381511.869832,
-    "time_range_end": 1797643743.216618,
+    "time_range_end": 1797728971.1196952,
     "event_types": {
       "chain_rebaseline": 1,
-      "meta_monitor_heartbeat": 17190,
+      "meta_monitor_heartbeat": 17474,
       "state_transition": 9792,
       "audit_chain_quarantine": 1
     },
     "actor_counts": {
       "operator": 2,
-      "automation": 17307,
+      "automation": 17591,
       "state_machine": 9675
     }
   },
   "system_state": {
     "governance_state": "DEGRADED",
     "active_agents_count": 0,
-    "merkle_tree_size": 26984,
+    "merkle_tree_size": 27268,
     "version": "0.55.4"
   },
-  "previous_report_id": "402e9e21-f304-441f-ad12-242fa6fadb79",
+  "previous_report_id": "1ed57190-a7ca-45ae-a5a9-d06f32b9d492",
   "metadata": {
     "scope": {
       "status": "degraded",
@@ -47,12 +47,12 @@
     },
     "anchor": {
       "run_id": "",
-      "generated_at": "2026-12-18T07:27:11.782607+00:00",
-      "manifest_sha256": "6e0601a0fd1c6bd5ed1733750b12d8e533c71a8e2c1e33f6b17c673ece75c7c3",
-      "audit_sha256": "bce6fa7fa56308b33649148aad656762235b3ecce83d1d70b8b2b96e7e79bbe2",
-      "total_events": 26767,
-      "anchored_events": 26767,
-      "uncovered_events": 0,
+      "generated_at": "2026-12-19T07:11:20.017470+00:00",
+      "manifest_sha256": "c2c28d9504c6ef6045c0ffd739783a7f80b2ad7198966027f1e3d30ab33478e3",
+      "audit_sha256": "fb5a766b94caa7a0ee318a126d4def97d91fa7671e9323e88b60ecfad83a3815",
+      "total_events": 27052,
+      "anchored_events": 27051,
+      "uncovered_events": 1,
       "tsa_url": "https://freetsa.org/tsr",
       "tsa_ca_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
       "batches": [
@@ -214,9 +214,15 @@
         },
         {
           "batch_start_id": "0dd0bfda62214f309783dc867154f309",
-          "batch_end_id": "0dff233628104d6482e270d3de3d2eec",
-          "merkle_root": "2b13af678d2dbc504e8dbfafe13cdb749531d71e35a76d47ca6ac3f50a0c45ea",
-          "event_count": 767
+          "batch_end_id": "0def203fba544b8184999b5440b00773",
+          "merkle_root": "764240298e82f4874ed169632400db0a33729b3c5763a6ef02f74414e7870027",
+          "event_count": 1000
+        },
+        {
+          "batch_start_id": "6c344e147118445fb6319c98462d87f2",
+          "batch_end_id": "58ef513574e049c69a7ef7eb35964e57",
+          "merkle_root": "ebd84df6d1479191dcc39bb6f774463368a809f3736796fda6a501a47e4a6f8f",
+          "event_count": 51
         }
       ]
     },
@@ -224,191 +230,191 @@
       {
         "name": "P0-B-probe-sampler",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-02",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-01",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-06",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-09",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-03",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-05",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "coding-agent-status",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-07-extract",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-07-compile",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-04",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "P-08",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "recursive-overlay-tick",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "audit-heartbeat",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "probe-calibrate",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "threshold-verify",
         "status": "fail",
-        "checked_at": "2026-12-18T22:00:03Z",
+        "checked_at": "2026-12-19T22:00:04Z",
         "exit_code": 1,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "calibration-status",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "calibration-review",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "audit-health",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "evolution-status",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "morning-report",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "agent-coverage",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "evidence-gate",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "threshold-push",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "alert-push",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "proposal-push",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       },
       {
         "name": "gates-summary",
         "status": "pass",
-        "checked_at": "2026-12-18T22:00:06Z",
+        "checked_at": "2026-12-19T22:00:06Z",
         "exit_code": 0,
-        "evidence_sha256": "853ff6f69b4353ae0c84febf9ed59ee6b5e537b87c110e7f27fdcca0869cebc5"
+        "evidence_sha256": "ff2e0c0aa8e3a6226995e49b75cdcda638f5fce8828c7d045490574bd2e45419"
       }
     ],
     "privacy": {
@@ -421,5 +427,5 @@
       ]
     }
   },
-  "signature": "DA1iAFiIvZtPBIEEVUgSHlaZcctK+ExlvW9uRd397V/o0KB0smi3O7VlEvJw0/9Y+lEIarLKavkZe9XSUGpGBg=="
+  "signature": "HyfG/KnxvONIqZsR1pme3RJ8/5p+xDe4+eA8xPoEmCbIa3HEesPhqtRYWsxS5TOIJQsT1z3iBo9s98xRIGmOAw=="
 }
