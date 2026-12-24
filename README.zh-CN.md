@@ -213,6 +213,16 @@ python examples/simple_integration_demo.py
 
 ---
 
+## 社区收录
+
+以下社区维护的 awesome 列表已收录 MAREF（仅作发现入口，不构成认证背书）：
+
+- [awesome-cybersecurity-agentic-ai](https://github.com/raphabot/awesome-cybersecurity-agentic-ai)
+- [awesome-ai-agent-governance](https://github.com/systempromptio/awesome-ai-agent-governance)
+- [ai-governance](https://github.com/garynair/ai-governance)
+
+---
+
 ## 最新 Release
 
 <!-- MAREF_RELEASE_START -->

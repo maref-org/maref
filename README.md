@@ -358,6 +358,16 @@ Independent engineering reviews of MAREF and comparable open-source tooling:
 
 ---
 
+## Community Lists
+
+Listed in community-maintained awesome lists (discovery only — not a certification):
+
+- [awesome-cybersecurity-agentic-ai](https://github.com/raphabot/awesome-cybersecurity-agentic-ai)
+- [awesome-ai-agent-governance](https://github.com/systempromptio/awesome-ai-agent-governance)
+- [ai-governance](https://github.com/garynair/ai-governance)
+
+---
+
 ## Latest Release
 
 <!-- MAREF_RELEASE_START -->
